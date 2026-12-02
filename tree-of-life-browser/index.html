@@ -58,6 +58,7 @@ aside{display:flex;flex-direction:column;gap:14px}
   </div>
   <button id="back" title="Go up one level">⬆ Up</button>
   <button id="star" title="Save to favourites">☆ Save</button>
+  <a id="zoomlink" href="zoom.html" style="text-decoration:none"><button>🔍 Zoom tree</button></a>
 </header>
 <main>
   <section>
@@ -122,6 +123,7 @@ async function show(id) {
   $('filter').value = '';
   renderKids();
   renderLinks(t);
+  $('zoomlink').href = 'zoom.html#ott=' + t.ott_id;
   renderStar();
   loadWiki(t.name);
 }
@@ -147,7 +149,7 @@ function renderLinks(t) {
     [`https://tree.opentreeoflife.org/opentree/argus/ottol@${t.ott_id}`, 'Open Tree of Life (tree view)'],
     [`https://tree.opentreeoflife.org/taxonomy/browse?id=${t.ott_id}`, 'Open Tree taxonomy page'],
     [`http://tolweb.org/${n}`, 'Tree of Life Web Project (tolweb.org)'],
-    [`https://www.onezoom.org/life.html/@=${t.ott_id}`, 'OneZoom zoomable tree'],
+    [`https://www.onezoom.org/life/@${encodeURIComponent(t.name.replace(/ /g,'_'))}=${t.ott_id}`, 'OneZoom zoomable tree'],
     [`https://en.wikipedia.org/wiki/${n}`, 'Wikipedia'],
     [`https://www.inaturalist.org/taxa/search?q=${n}`, 'iNaturalist photos'],
   ].map(([u,l]) => `<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('');

@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Tree of Life Zoom</title>
+<style>
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d2321;--muted:#68716d;--line:#e2e0d8;--accent:#2f7a4f;--accent-soft:#e3f1e8;--chip:#efede6;--sel:rgba(47,122,79,.13)}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--panel:#1d2220;--ink:#e8ece9;--muted:#9aa49f;--line:#2e3532;--accent:#6cc48f;--accent-soft:#1f3a2a;--chip:#28302c;--sel:rgba(108,196,143,.16)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{font-size:20px;text-decoration:none}
+.search{position:relative;flex:1;min-width:160px}
+.search input{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font-size:15px}
+.sugg{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:8px;list-style:none;padding:4px;max-height:300px;overflow:auto;display:none;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.sugg li{padding:7px 10px;border-radius:6px;cursor:pointer}
+.sugg li.on,.sugg li:hover{background:var(--accent-soft)}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:var(--panel)}
+.seg button.on{background:var(--accent);color:#fff}
+button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:14px}
+.opt{font-size:13px;color:var(--muted);display:flex;gap:4px;align-items:center;white-space:nowrap}
+@media (max-width:640px){.search{order:9;flex-basis:100%}}
+#zoomctl{position:fixed;left:12px;bottom:16px;display:flex;flex-direction:column;gap:6px;z-index:4}
+#zoomctl button{width:42px;height:42px;font-size:20px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+#panel{position:fixed;right:12px;top:70px;bottom:12px;width:370px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.18);transform:translateX(115%);transition:transform .25s}
+#panel.open{transform:none}
+@media (max-width:700px){#panel{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52vh;border-radius:16px 16px 0 0;transform:translateY(110%)}}
+#close{position:sticky;top:0;float:right;padding:3px 9px}
+#panel h2{margin:2px 0;font-size:22px}
+#panel h3{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.crumbs{font-size:12px;color:var(--muted);margin-right:40px}
+.crumbs a,.links a,.key a{color:var(--accent);cursor:pointer;text-decoration:none}
+.chip{display:inline-block;background:var(--chip);color:var(--muted);border-radius:99px;padding:0 8px;font-size:12px}
+.chip.x{background:#f6e3e0;color:#9a3b2c}
+ul.apo{margin:0;padding-left:0;list-style:none}
+ul.apo li{padding:3px 0 3px 22px;position:relative}
+ul.apo li:before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:700}
+.note{font-size:13px;background:var(--chip);border-radius:8px;padding:8px 10px}
+.key a{display:block;border:1px solid var(--line);border-radius:8px;padding:6px 9px;margin:5px 0;color:var(--ink)}
+.key a:hover{border-color:var(--accent);background:var(--accent-soft)}
+.key small{display:block;color:var(--muted)}
+.wiki img{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-top:10px}
+.wiki p{font-size:14px;margin:8px 0 0}
+.links a{display:block;font-size:14px;margin:3px 0}
+.muted{color:var(--muted)} .small{font-size:12px} .err{color:#b4412f}
+.tag{font-size:11px;font-weight:800;padding:1px 6px;border-radius:4px}
+.tag.yes{background:#dcfce7;color:#166534}.tag.no{background:#fee2e2;color:#991b1b}
+.qline{font-weight:600;color:var(--accent);margin:4px 0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:99px;font-size:13px;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:.92}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<header id="hdr">
+  <a class="brand" href="index.html" title="Back to list browser">🌳</a>
+  <div class="search">
+    <input id="q" type="text" placeholder="Search any organism or group…" autocomplete="off">
+    <ul id="sugg" class="sugg"></ul>
+  </div>
+  <div class="seg"><button data-mode="tree" class="on">Decision tree</button><button data-mode="frac">Fractal</button></div>
+  <button id="home" title="Back to the root of life">⌂</button>
+  <label class="opt"><input id="hide" type="checkbox" checked> hide extinct</label>
+</header>
+<div id="zoomctl"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button></div>
+<aside id="panel"><button id="close" title="Close">✕</button><div id="pbody"></div></aside>
+<div id="toast"></div>
+<script>
+/* ================= Curated backbone with defining traits (apomorphies) =================
+   n = name (also used to look the group up in Open Tree), c = common name, a = traits,
+   x = note, k = children (a plain string = group loaded live from Open Tree),
+   q = alternative Open Tree lookup name (null = not a formal taxon), col = branch colour */
+const DATA = {n:'Life', c:'all living things', q:'life', col:'#5b6b63',
+ a:['Cells bounded by a lipid membrane','DNA genome, RNA and proteins with a near-universal genetic code','ATP as the energy currency'],
+ x:'These traits were inherited from LUCA, the last universal common ancestor.', k:[
+ {n:'Bacteria', c:'bacteria', col:'#2563eb', a:['Peptidoglycan (murein) cell wall in most','Ester-linked fatty-acid membrane lipids','Protein synthesis starts with formyl-methionine']},
+ {n:'Archaea + Eukaryota', q:null, col:'#64748b', a:['Protein synthesis starts with plain methionine','Histone proteins package the DNA','Complex multi-subunit RNA polymerase with TATA-binding protein'],
+  x:'Many recent studies place eukaryotes inside the archaea (next to the Asgard archaea).', k:[
+  {n:'Archaea', c:'archaea', col:'#9333ea', a:['Ether-linked isoprenoid membrane lipids','No peptidoglycan: walls of S-layer protein or pseudopeptidoglycan']},
+  {n:'Eukaryota', c:'eukaryotes', a:['Nucleus enclosed by a double membrane','Mitochondria (from an engulfed alphaproteobacterium)','Endomembrane system (ER, Golgi)','Actin & microtubule cytoskeleton with motor proteins','Linear chromosomes; mitosis and meiosis'],
+   x:'Where the root of the eukaryote tree lies is still debated.', k:[
+   {n:'Amorphea', a:['Fusion of three pyrimidine-synthesis genes (CAD), a molecular signature'], k:[
+    {n:'Amoebozoa', c:'amoebae & slime moulds', col:'#d97706', a:['Blunt, lobe-shaped pseudopodia (lobopodia)','Tubular mitochondrial cristae']},
+    {n:'Opisthokonta', a:['Single posterior flagellum that pushes the cell','Flat mitochondrial cristae'], k:[
+     {n:'Fungi', c:'fungi', col:'#a16207', a:['Chitin cell walls','Absorptive nutrition: digest food outside the body','Ergosterol in membranes','Growth as thread-like hyphae (in most)']},
+     {n:'Choanozoa', col:'#ea580c', a:['Collar of microvilli around the flagellum'], k:[
+      {n:'Choanoflagellata', q:'Choanoflagellida', c:'choanoflagellates', a:['Free-living collared flagellates, single or colonial']},
+      {n:'Metazoa', c:'animals', a:['Multicellular with specialised cell types','Collagen-based extracellular matrix','Embryo passes through a blastula stage','Sperm with a single flagellum'], k:[
+       {n:'Ctenophora', c:'comb jellies', a:['Eight rows of comb plates made of fused cilia','Colloblasts: sticky prey-capture cells'], x:'Gene-order evidence (2023) places comb jellies as the sister of all other animals.'},
+       {n:'Myriazoa', a:['Supported by shared gene-order (synteny) changes'], k:[
+        {n:'Porifera', c:'sponges', a:['Water-canal system lined with collar cells (choanocytes)','Skeleton of spicules or spongin','No nerves, muscles or gut']},
+        {n:'ParaHoxozoa', a:['Hox and ParaHox developmental genes'], k:[
+         {n:'Placozoa', c:'placozoans', a:['Flat disc of only a few cell types; no organs']},
+         {n:'Cnidaria', c:'jellyfish, corals, anemones', a:['Cnidocytes (stinging cells)','Two cell layers with jelly-like mesoglea','Radial symmetry; polyp and/or medusa forms']},
+         {n:'Bilateria', c:'bilaterians', a:['Bilateral symmetry with head and tail ends','Third germ layer (mesoderm)','Centralised nervous system'], k:[
+          {n:'Xenacoelomorpha', c:'acoel worms', a:['Simple worms with a sac-like gut and no anus'], x:'Position debated: sister to all other bilaterians, or inside the deuterostomes.'},
+          {n:'Nephrozoa', a:['Excretory organs (nephridia)','Through-gut with separate mouth and anus'], k:[
+           {n:'Protostomia', a:['Embryo blastopore usually becomes the mouth','Ventral nerve cord'], k:[
+            {n:'Ecdysozoa', c:'moulting animals', a:['Grow by moulting a cuticle (ecdysis)','No motile cilia on the body surface'], k:[
+             {n:'Nematoda', c:'roundworms', a:['Unsegmented cylindrical body','Only longitudinal body-wall muscles']},
+             {n:'Panarthropoda', a:['Segmented body with paired limbs'], k:[
+              {n:'Tardigrada', c:'water bears', a:['Four pairs of stubby clawed legs','Cryptobiosis: survive almost complete drying']},
+              {n:'Onychophora', c:'velvet worms', a:['Slime glands that squirt glue at prey','Soft unjointed legs (lobopods)']},
+              {n:'Arthropoda', c:'arthropods', col:'#ca8a04', a:['Jointed legs','Chitin exoskeleton moulted to grow','Segments grouped into tagmata (e.g. head, thorax)','Open circulatory system'], k:[
+               {n:'Chelicerata', c:'spiders, scorpions, horseshoe crabs', a:['Chelicerae: pincer-like first appendages','Body in two parts: prosoma + opisthosoma','No antennae']},
+               {n:'Mandibulata', a:['Mandibles (biting jaws)','Antennae'], k:[
+                {n:'Myriapoda', c:'centipedes, millipedes', a:['Long trunk with many leg-bearing segments']},
+                {n:'Pancrustacea', a:['Compound-eye facets with a four-cell crystalline cone','Shared brain architecture'], k:[
+                 {n:'Crustacea', c:'crabs, shrimp, barnacles', a:['Two pairs of antennae','Branched (biramous) limbs'], x:'A grade, not a clade: insects evolved from within the crustaceans.'},
+                 {n:'Hexapoda', c:'six-legged arthropods', a:['Three pairs of legs','Body in head, thorax and abdomen','One pair of antennae'], k:[
+                  {n:'Collembola', c:'springtails', a:['Mouthparts hidden in a head pouch','Spring-loaded jumping organ (furcula)']},
+                  {n:'Insecta', c:'insects', a:['Exposed mouthparts (ectognathous)','Antenna muscles only in the base segment'], k:[
+                   {n:'Archaeognatha', c:'jumping bristletails', a:['Large compound eyes meeting at the top of the head','Hump-backed body; jump with the abdomen']},
+                   {n:'Dicondylia', a:['Mandible hinged at two points'], k:[
+                    {n:'Zygentoma', c:'silverfish', a:['Flattened, scaly, wingless body']},
+                    {n:'Pterygota', c:'winged insects', a:['Wings on the 2nd and 3rd thoracic segments','Adults stop moulting'], k:[
+                     {n:'Palaeoptera', q:null, c:'mayflies, dragonflies', a:['Wings cannot fold back over the body'], x:'May not be a single clade.', k:[{n:'Ephemeroptera', c:'mayflies', a:['Winged sub-adult that moults once more (subimago)']},{n:'Odonata', c:'dragonflies & damselflies', a:['Larva with a hinged, extendable lower lip (mask)']}]},
+                     {n:'Neoptera', a:['Wings fold flat over the abdomen'], k:[
+                      {n:'Polyneoptera & Paraneoptera', q:null, c:'grasshoppers, cockroaches, true bugs…', a:['Incomplete metamorphosis: nymphs resemble adults'], x:'Shown together for simplicity; not one clade.', k:['Orthoptera','Blattodea','Mantodea','Phasmatodea','Dermaptera','Plecoptera','Hemiptera','Psocodea','Thysanoptera']},
+                      {n:'Holometabola', q:'Endopterygota', c:'beetles, flies, bees, butterflies', a:['Complete metamorphosis: larva → pupa → adult','Wings develop inside the larva']}]}]}]}]}]}]}]}]}]}]},
+            {n:'Spiralia', c:'lophotrochozoans', a:['Spiral cleavage of the early embryo','Trochophore larva or lophophore (in many)'], k:[
+             {n:'Platyhelminthes', c:'flatworms', a:['Flattened body without a body cavity','Gut with a single opening (or none)']},
+             {n:'Mollusca', c:'molluscs', a:['Mantle that secretes a shell','Radula: a rasping tongue','Muscular foot']},
+             {n:'Annelida', c:'segmented worms', a:['Body of repeated ring-like segments','Chaetae (bristles)']},
+             {n:'Lophophorata', q:null, c:'lamp shells, moss animals', a:['Lophophore: a crown of ciliated feeding tentacles'], k:['Brachiopoda','Bryozoa','Phoronida']}]}]},
+           {n:'Deuterostomia', a:['Blastopore becomes the anus; mouth forms second','Pharyngeal gill slits (ancestrally)'], k:[
+            {n:'Ambulacraria', a:['Dipleurula-type larva'], k:[
+             {n:'Echinodermata', c:'starfish, sea urchins', a:['Five-part (pentaradial) adult symmetry','Water-vascular system with tube feet','Calcite skeleton of ossicles']},
+             {n:'Hemichordata', c:'acorn worms', a:['Body in three parts: proboscis, collar, trunk']}]},
+            {n:'Chordata', c:'chordates', a:['Notochord','Dorsal hollow nerve cord','Post-anal tail','Endostyle (becomes the thyroid)'], k:[
+             {n:'Cephalochordata', c:'lancelets', a:['Notochord extends to the tip of the head']},
+             {n:'Olfactores', a:['Neural-crest-like and placode-like cells'], k:[
+              {n:'Tunicata', c:'sea squirts', a:['Tunic made of cellulose (tunicin)','Tadpole-like larva; most adults sessile filter-feeders']},
+              {n:'Vertebrata', c:'vertebrates', col:'#dc2626', a:['Skull (cranium) around a brain','Neural crest cells','Vertebrae or vertebral elements','Paired eyes, ears and nostrils from placodes'], k:[
+               {n:'Cyclostomata', c:'hagfish & lampreys', a:['Jawless round mouth with keratin teeth','Pouch-like gills'], k:[{n:'Myxini', c:'hagfish', a:['Slime glands along the body']},{n:'Hyperoartia', c:'lampreys', a:['Sucker-like oral disc']}]},
+               {n:'Gnathostomata', c:'jawed vertebrates', a:['Jaws (from gill arches)','Paired pectoral and pelvic fins','Horizontal semicircular canal in the inner ear','Myelinated nerves'], k:[
+                {n:'Chondrichthyes', c:'sharks, rays, chimaeras', a:['Cartilage skeleton (no true bone)','Tooth-like placoid scales','Claspers in males']},
+                {n:'Osteichthyes', c:'bony vertebrates', a:['Endochondral (replacement) bone','Lungs or a swim bladder','Bony gill cover (operculum)'], k:[
+                 {n:'Actinopterygii', c:'ray-finned fish', a:['Fins supported by bony rays (lepidotrichia)']},
+                 {n:'Sarcopterygii', c:'lobe-finned vertebrates', a:['Fleshy lobed fins with a single upper bone (humerus/femur)','Enamel-covered teeth'], k:[
+                  {n:'Actinistia', c:'coelacanths', a:['Rostral organ for electroreception','Three-lobed tail fin']},
+                  {n:'Rhipidistia', a:['Molecular and fossil evidence unites lungfish and tetrapods'], k:[
+                   {n:'Dipnoi', c:'lungfish', a:['Crushing tooth plates','Air-breathing lungs used as adults']},
+                   {n:'Tetrapoda', c:'four-limbed vertebrates', a:['Limbs with digits (fingers and toes)','Neck: skull freed from the shoulder girdle','Hip girdle braced on the backbone'], k:[
+                    {n:'Amphibia', c:'frogs, salamanders, caecilians', a:['Moist glandular skin used for breathing','Pedicellate (two-part) teeth','Usually an aquatic larval stage']},
+                    {n:'Amniota', c:'amniotes', a:['Amniotic egg with amnion, chorion and allantois','Waterproof keratinised skin','Rib-cage breathing'], k:[
+                     {n:'Mammalia', c:'mammals', col:'#db2777', a:['Hair','Mammary glands: young fed on milk','Three middle-ear bones','Lower jaw of a single bone (dentary)','Diaphragm'], x:'Mammals are the living synapsids (one skull opening behind each eye).', k:[
+                      {n:'Monotremata', c:'platypus & echidnas', a:['Electroreceptive bill or snout','Toothless adults','Lay eggs (an ancestral trait)']},
+                      {n:'Theria', a:['Live birth','Teats (nipples)','External ear flap (pinna)'], k:[
+                       {n:'Marsupialia', c:'marsupials', a:['Very short pregnancy; tiny young finish growing on a teat','Pouch (marsupium) in many','Inward-bent angle of the lower jaw']},
+                       {n:'Placentalia', c:'placental mammals', a:['Long pregnancy with a chorioallantoic placenta','No epipubic bones'], k:[
+                        {n:'Atlantogenata', a:['Molecular clade with southern-continent origins'], k:[
+                         {n:'Afrotheria', c:'elephants, manatees, aardvarks, tenrecs', a:['Molecular clade of African origin','Extra trunk vertebrae (in many)']},
+                         {n:'Xenarthra', c:'sloths, anteaters, armadillos', a:['Extra joints between lower back vertebrae (xenarthry)']}]},
+                        {n:'Boreoeutheria', a:['Molecular clade with northern-continent origins'], k:[
+                         {n:'Euarchontoglires', a:['Molecular clade'], k:[
+                          {n:'Glires', c:'rodents & rabbits', a:['Ever-growing gnawing incisors'], k:[{n:'Rodentia', c:'rodents', a:['A single pair of upper incisors']},{n:'Lagomorpha', c:'rabbits, hares, pikas', a:['Second, peg-like pair of upper incisors']}]},
+                          {n:'Euarchonta', q:null, a:['Molecular clade (support is weak)'], k:['Scandentia','Dermoptera',
+                           {n:'Primates', c:'primates', a:['Grasping hands and feet; opposable big toe','Nails instead of claws on most digits','Forward-facing eyes with stereo vision','Bony bar behind the eye (postorbital bar)'], k:[
+                            {n:'Strepsirrhini', c:'lemurs & lorises', a:['Moist nose (rhinarium)','Toothcomb of lower front teeth','Grooming claw on the 2nd toe']},
+                            {n:'Haplorhini', a:['Dry nose and continuous upper lip','Cannot make vitamin C'], k:[
+                             {n:'Tarsiiformes', c:'tarsiers', a:['Huge eyes, each as large as the brain','Elongated ankle bones for leaping']},
+                             {n:'Simiiformes', c:'monkeys & apes', a:['Fully enclosed bony eye socket','Fused halves of lower jaw and forehead bone'], k:[
+                              {n:'Platyrrhini', c:'New World monkeys', a:['Broad nose with sideways-facing nostrils','Three premolars per jaw quarter','Prehensile tail in some']},
+                              {n:'Catarrhini', c:'Old World monkeys & apes', a:['Narrow, downward-facing nostrils','Two premolars per jaw quarter','Tube-shaped ear bone (ectotympanic)'], k:[
+                               {n:'Cercopithecoidea', c:'Old World monkeys', a:['Bilophodont molars (two cross-ridges)','Sitting pads (ischial callosities)']},
+                               {n:'Hominoidea', c:'apes', a:['No tail','Broad chest and highly mobile shoulders','Y-5 molar cusp pattern'], k:[
+                                {n:'Hylobatidae', c:'gibbons', a:['Very long arms; swing through trees (brachiation)']},
+                                {n:'Hominidae', c:'great apes', a:['Larger body and brain','Slow development and long life'], k:[
+                                 {n:'Pongo', c:'orangutans', a:['Cheek pads in adult males','Mostly solitary and tree-dwelling']},
+                                 {n:'Homininae', c:'African apes', a:['Frontal sinus in the skull','Molecular clade'], k:[
+                                  {n:'Gorilla', c:'gorillas', a:['Largest living primates; silverback males']},
+                                  {n:'Hominini', c:'chimpanzees & humans', a:['Molecular clade: ~98.8% of DNA shared'], k:[
+                                   {n:'Pan', c:'chimpanzees & bonobos', a:['Large sexual swellings in females','Fission–fusion societies']},
+                                   {n:'Homo', c:'humans', a:['Large brain relative to body size','Small face and reduced canine teeth','Habitual upright walking (inherited from earlier hominins)','Complex language and culture']}]}]}]}]}]}]}]}]}]}]},
+                         {n:'Laurasiatheria', a:['Molecular clade'], k:[
+                          {n:'Eulipotyphla', c:'hedgehogs, shrews, moles'},
+                          {n:'Chiroptera', c:'bats', a:['Wings of skin stretched over elongated fingers','Powered flight; echolocation in many']},
+                          {n:'Carnivora', c:'cats, dogs, bears, seals', a:['Carnassials: shearing cheek teeth']},
+                          {n:'Perissodactyla', c:'horses, rhinos, tapirs', a:['Leg axis runs through the middle (3rd) toe']},
+                          {n:'Artiodactyla', c:'even-toed hoofed mammals & whales', a:['Double-pulley ankle bone (astragalus)','Leg axis between the 3rd and 4th toes']},
+                          {n:'Pholidota', c:'pangolins', a:['Overlapping keratin scales']}]}]}]}]}]},
+                     {n:'Reptilia', c:'reptiles, incl. birds', col:'#7c3aed', a:['Beta-keratin in scales (and feathers)','Excrete uric acid, saving water'], k:[
+                      {n:'Lepidosauria', c:'lizards, snakes, tuatara', a:['Skin shed in large pieces or whole','Transverse cloacal slit'], k:[
+                       {n:'Rhynchocephalia', c:'tuatara'},
+                       {n:'Squamata', c:'lizards & snakes', a:['Movable quadrate bone: highly flexible jaw','Paired hemipenes in males']}]},
+                      {n:'Archelosauria', a:['Molecular clade'], k:[
+                       {n:'Testudines', c:'turtles', a:['Shell formed from ribs, vertebrae and skin bone','Toothless beak']},
+                       {n:'Archosauria', a:['Opening in the skull in front of the eye (antorbital fenestra)','Teeth set in sockets','Four-chambered heart'], k:[
+                        {n:'Crocodylia', c:'crocodiles & alligators', a:['Bony secondary palate','Armour of bony plates (osteoderms)']},
+                        {n:'Aves', c:'birds', a:['Feathers (shared with other dinosaurs)','Toothless beak','Fused wishbone (furcula)','Hollow, air-filled bones'], x:'Birds are living dinosaurs.', k:[
+                         {n:'Palaeognathae', c:'ostriches, kiwis, tinamous', a:['Distinctive rigid palate (palaeognathous)']},
+                         {n:'Neognathae', a:['Flexible, jointed palate'], k:[
+                          {n:'Galloanserae', c:'gamebirds & waterfowl'},
+                          {n:'Neoaves', c:'all other birds'}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]}]},
+   {n:'Diaphoretickes', a:['Molecular clade: no single visible trait'], x:'Smaller groups (haptophytes, cryptophytes) are left out for simplicity.', k:[
+    {n:'Archaeplastida', col:'#16a34a', a:['Primary plastids from an engulfed cyanobacterium (two membranes)'], k:[
+     {n:'Glaucophyta', c:'glaucophytes', a:['Plastids keep a peptidoglycan wall (cyanelles)']},
+     {n:'Rhodophyta', c:'red algae', a:['Red phycoerythrin pigments','No flagella at any stage','Floridean starch stored outside the plastid']},
+     {n:'Viridiplantae', c:'green plants', a:['Chlorophylls a and b','Starch stored inside the plastid','Cellulose cell walls'], k:[
+      {n:'Chlorophyta', c:'green algae', a:['Cell division often with a phycoplast']},
+      {n:'Streptophyta', a:['Phragmoplast builds the new cell wall','Plasmodesmata (in complex forms)'], k:[
+       {n:'Charophyte algae', q:null, a:['Freshwater algae; the closest relatives of land plants'], x:'A grade; Zygnematophyceae are closest to land plants.', k:['Charophyceae','Coleochaetophyceae','Zygnematophyceae']},
+       {n:'Embryophyta', c:'land plants', a:['Embryo kept and fed on the parent plant','Waxy cuticle','Multicellular spore-making stage alternating with a gamete-making stage','Spores walled with sporopollenin'], k:[
+        {n:'Bryophytes', q:null, c:'mosses, liverworts, hornworts', a:['Gamete-making plant (gametophyte) is the main stage','Unbranched spore capsule that depends on it'], x:'Mostly ancestral traits, but genomes now support bryophytes as one clade.', k:['Marchantiophyta','Bryophyta','Anthocerotophyta']},
+        {n:'Tracheophyta', c:'vascular plants', a:['Xylem and phloem; lignified water-conducting cells','Dominant, branched spore-making plant (sporophyte)','True roots'], k:[
+         {n:'Lycopodiopsida', c:'clubmosses & quillworts', a:['Microphylls: leaves with one unbranched vein']},
+         {n:'Euphyllophyta', a:['Megaphylls: leaves with branched veins'], k:[
+          {n:'Polypodiopsida', c:'ferns & horsetails', a:['Young leaves uncoil as fiddleheads (in most)','Spread by spores, not seeds']},
+          {n:'Spermatophyta', c:'seed plants', a:['Seeds: embryo + food store + coat','Pollen: sperm delivered without water','Wood from secondary growth (ancestrally)'], k:[
+           {n:'Acrogymnospermae', c:'gymnosperms (conifers, cycads, ginkgo)', a:['Naked seeds on cones or scales']},
+           {n:'Magnoliopsida', c:'flowering plants', a:['Flowers','Ovules enclosed in a carpel → fruit','Double fertilisation producing endosperm'], k:[
+            {n:'Early flowering plants', q:null, c:'water lilies, magnolias, laurels…', a:['Early-branching lineages (a grade)'], x:'Not one clade.', k:['Amborellales','Nymphaeales','Austrobaileyales','Magnoliales','Laurales','Piperales']},
+            {n:'Liliopsida', c:'monocots', a:['One seed leaf (cotyledon)','Parallel leaf veins','Flower parts in threes','Scattered vascular bundles; no true wood']},
+            {n:'eudicotyledons', c:'eudicots', a:['Pollen with three furrows (tricolpate)']}]}]}]}]}]}]}]}]},
+    {n:'SAR', c:'stramenopiles, alveolates, rhizarians', col:'#0d9488', a:['Molecular clade supported by genome data'], k:[
+     {n:'Stramenopiles', c:'diatoms, kelp, water moulds', a:['Flagellum with three-part tubular hairs']},
+     {n:'Alveolata', c:'ciliates, dinoflagellates, malaria parasites', a:['Alveoli: flattened sacs under the cell membrane']},
+     {n:'Rhizaria', c:'forams, radiolarians', a:['Thread-like or net-like pseudopodia']}]}]},
+   {n:'Discoba', c:'euglenids, trypanosomes', col:'#475569', a:['Disc-shaped mitochondrial cristae (in many)','Ventral feeding groove (ancestrally)']}]}]}]};
+
+/* ================= Helpers ================= */
+const API = 'https://api.opentreeoflife.org/v3';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FONT = 'system-ui,-apple-system,Segoe UI,Roboto,sans-serif';
+async function post(path, body) {
+  const r = await fetch(API + path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+const taxCache = new Map();
+function taxon(ott) {
+  if (!taxCache.has(ott)) taxCache.set(ott, post('/taxonomy/taxon_info', {ott_id:+ott, include_children:true, include_lineage:true}).catch(e => { taxCache.delete(ott); throw e; }));
+  return taxCache.get(ott);
+}
+const isExt = f => (f||[]).some(x => /extinct/.test(x));
+const isUnpl = f => (f||[]).some(x => /incertae_sedis|unplaced|environmental|not_otu|barren|hidden|was_container|inconsistent|major_rank_conflict|merged/.test(x));
+const LEAF_RANK = /^(species|subspecies|variety|forma|no rank - terminal)$/;
+let toastT;
+function toast(msg, ms=2600) { const t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('show'), ms); }
+
+/* ================= Node model ================= */
+let uid = 0; const byId = new Map();
+function mk(spec, parent) {
+  if (typeof spec === 'string') spec = {n:spec};
+  const nd = {id:++uid, name:spec.n, common:spec.c||'', apo:spec.a||[], note:spec.x||'', q:spec.q===undefined?spec.n:spec.q,
+    col:spec.col||(parent&&parent.col), parent, cur:true, ott:null, rank:'', flags:[], all:null, kids:[], state:'none'};
+  byId.set(nd.id, nd);
+  if (spec.k) { nd.all = spec.k.map(s => mk(s, nd)); nd.state = 'done'; setKids(nd); }
+  else if (nd.q) nd.state = 'idle';
+  return nd;
+}
+function ottNode(c, p) {
+  const nd = {id:++uid, name:c.name, common:'', apo:[], note:'', q:null, col:p.col, parent:p, cur:false, ott:c.ott_id,
+    rank:c.rank||'', flags:c.flags||[], all:null, kids:[], state: LEAF_RANK.test(c.rank||'') ? 'none' : 'idle'};
+  byId.set(nd.id, nd); return nd;
+}
+const hide = () => $('hide').checked;
+function setKids(nd) {
+  nd.vis = (nd.all||[]).filter(c => c.cur || !hide() || (!isExt(c.flags) && !isUnpl(c.flags)));
+  nd.kids = binar(nd, nd.vis); nd._w = null;
+}
+/* Binary decision tree: every split becomes a yes/no question.
+   Curated groups: the question is the defining trait (apomorphy) of the YES branch; groups with
+   3+ sub-groups become a chain of questions, like a field identification key.
+   Open Tree groups without trait data: split alphabetically and marked as such. */
+function virt(p, group, label) {
+  const v = {id:++uid, name:label, common:'', apo:[], note:'', q:null, col:p.col, parent:p, cur:p.cur, fromOtt:p.fromOtt,
+    virtual:true, ott:null, rank:'', flags:[], all:group, vis:group, kids:[], state:'done'};
+  byId.set(v.id, v); v.kids = binar(v, group); return v;
+}
+const weakTrait = c => !c.apo.length || /^(molecular|supported by)/i.test(c.apo[0]);
+function binar(p, k) {
+  p.question = ''; p.unres = false; let out;
+  if (k.length <= 1) out = k.slice();
+  else if (p.fromOtt) {
+    const h = Math.ceil(k.length/2), A = k.slice(0, h), B = k.slice(h);
+    const g = x => x.length === 1 ? x[0] : virt(p, x, `${x[0].name} … ${x[x.length-1].name}`);
+    out = [g(A), g(B)]; p.unres = true;
+    p.question = `No trait data for these ${k.length} groups: split alphabetically`;
+  } else {
+    const order = [...k.filter(c => !c.apo.length), ...k.filter(c => c.apo.length && weakTrait(c)), ...k.filter(c => !weakTrait(c))];
+    const yes = order[order.length-1], rest = order.slice(0, -1);
+    const no = rest.length === 1 ? rest[0] : virt(p, rest, rest.length <= 3 ? rest.map(c => c.name).join(' or ') : `${rest.length} other groups`);
+    out = [yes, no];
+    const who = yes.name + (yes.common ? ' (' + yes.common + ')' : '');
+    p.question = !yes.apo.length ? `Is it ${who}?` : weakTrait(yes) ? `Is it ${who}? (${yes.apo[0].toLowerCase()})` : yes.apo[0] + '?';
+  }
+  out.forEach((c, i) => { c.idx = i; c.L = null; c.parent = p; c.edge = out.length < 2 ? '' : p.unres ? 'alpha' : i === 0 ? 'yes' : 'no'; });
+  return out;
+}
+const TAGS = {yes:['YES','#16a34a'], no:['NO','#dc2626']};
+const ROOT = mk(DATA, null);
+const pathTo = nd => { const p=[]; for (let x=nd; x; x=x.parent) p.unshift(x); return p; };
+const walk = (nd, f) => { f(nd); (nd.all||[]).forEach(c => walk(c, f)); };
+
+// Resolve curated names to Open Tree ids in one request
+const curatedNodes = []; walk(ROOT, n => { if (n.q) curatedNodes.push(n); });
+const resolveP = (async () => {
+  const names = [...new Set(curatedNodes.map(n => n.q))];
+  const r = await post('/tnrs/match_names', {names, do_approximate_matching:false, context_name:'All life'});
+  const map = {};
+  (r.results||[]).forEach((res, i) => {
+    const ms = res.matches||[]; const m = ms.find(m => !m.is_synonym) || ms[0];
+    if (m && m.taxon) map[res.name ?? names[i]] = m.taxon;
+  });
+  curatedNodes.forEach(n => { const t = map[n.q]; if (t) { n.ott = t.ott_id; n.rank = t.rank||''; } });
+})().catch(() => {});
+async function matchOne(name) {
+  const r = await post('/tnrs/match_names', {names:[name], do_approximate_matching:true, context_name:'All life'});
+  const m = r.results?.[0]?.matches?.[0]; return m?.taxon?.ott_id ?? null;
+}
+
+// Lazy loading of children from Open Tree (max 4 requests at a time)
+let active = 0; const queue = [];
+function expand(nd) { if (nd.state !== 'idle') return; nd.state = 'queued'; queue.push(nd); pump(); }
+function pump() { while (active < 4 && queue.length) { const nd = queue.pop(); if (nd.state !== 'queued') continue; active++; load(nd).finally(() => { active--; pump(); }); } }
+function load(nd) {
+  if (nd.p) return nd.p;
+  nd.state = 'loading'; req();
+  return nd.p = (async () => {
+    if (!nd.ott) { await resolveP; if (!nd.ott) nd.ott = await matchOne(nd.q || nd.name); }
+    if (!nd.ott) throw new Error('not found in Open Tree');
+    const t = await taxon(nd.ott);
+    nd.rank = nd.rank || t.rank || ''; nd.flags = t.flags || nd.flags;
+    nd.all = (t.children||[]).slice().sort((a,b) => a.name.localeCompare(b.name)).map(c => ottNode(c, nd));
+    nd.fromOtt = true; nd.state = nd.all.length ? 'done' : 'none'; setKids(nd);
+  })().catch(e => { nd.state = 'fail'; nd.err = e.message; nd.p = null; })
+     .finally(() => { req(); if (sel === nd) showPanel(nd, false); });
+}
+
+/* ================= Layouts (each child placed by a similarity transform in its parent's frame) =================
+   Every node's own branch runs from (0,0) to (1,0) in its local frame. */
+let mode = 'tree';
+const I = [1,0,0,1,0,0];
+const mul = (A,B) => [A[0]*B[0]+A[2]*B[1], A[1]*B[0]+A[3]*B[1], A[0]*B[2]+A[2]*B[3], A[1]*B[2]+A[3]*B[3], A[0]*B[4]+A[2]*B[5]+A[4], A[1]*B[4]+A[3]*B[5]+A[5]];
+const inv = M => { const d=M[0]*M[3]-M[1]*M[2], a=M[3]/d, b=-M[1]/d, c=-M[2]/d, e=M[0]/d; return [a,b,c,e,-(a*M[4]+c*M[5]),-(b*M[4]+e*M[5])]; };
+const ap = (M,x,y) => [M[0]*x+M[2]*y+M[4], M[1]*x+M[3]*y+M[5]];
+const scl = M => Math.hypot(M[0], M[1]);
+const cw = nd => nd._cw ?? (nd._cw = nd.virtual || (nd.cur && nd.all && !nd.fromOtt) ? (nd.virtual ? 0 : 1) + nd.all.reduce((t, c) => t + cw(c), 0) : 1);
+const fracSpread = n => n < 2 ? 0 : Math.min(2.6, 0.55*n);
+function local(nd) {
+  if (nd.L && nd.Lm === mode) return nd.L;
+  const sib = nd.parent.kids, n = sib.length, i = nd.idx; let L;
+  const share = n === 2 ? cw(sib[i])/(cw(sib[0]) + cw(sib[1])) : 1/n; // bigger lineages get more room
+  if (mode === 'tree') { // decision tree: YES above, NO below, to the right of the decision point
+    let w = 1/n, y = -0.5 + w*(i+0.5);
+    if (n === 2) { const p0 = Math.min(0.7, Math.max(0.3, cw(sib[0])/(cw(sib[0]) + cw(sib[1])))); w = i === 0 ? p0 : 1 - p0; y = i === 0 ? -0.5 + p0/2 : -0.5 + p0 + (1 - p0)/2; }
+    const s = Math.min(0.7, 0.96*w); L = [s,0,0,s,1,y];
+  } else {               // fractal: binary branching, alternating sides so the tree stays upright
+    let th = 0, k = 0.72;
+    if (n === 2) { k = 0.42 + 0.33*Math.sqrt(share); th = (pathTo(nd).length % 2 ? 1 : -1)*(i === 0 ? 1 : -1)*(0.2 + 0.7*(1 - share)); }
+    else if (n > 2) { const sp = fracSpread(n); th = -sp/2 + sp*i/(n-1); k = Math.min(0.66, 1.35/Math.pow(n, 0.7)); }
+    L = [Math.cos(th)*k, Math.sin(th)*k, -Math.sin(th)*k, Math.cos(th)*k, 1, 0];
+  }
+  nd.L = L; nd.Lm = mode; return L;
+}
+function rel(from, to) { // maps to-local coordinates into from-local coordinates
+  const pa = pathTo(from), pb = pathTo(to); let i = 0;
+  while (i < pa.length && i < pb.length && pa[i] === pb[i]) i++;
+  let A = I, B = I;
+  for (let j = i; j < pa.length; j++) A = mul(A, local(pa[j]));
+  for (let j = i; j < pb.length; j++) B = mul(B, local(pb[j]));
+  return mul(inv(A), B);
+}
+const angleSum = nd => pathTo(nd).slice(1).reduce((s, x) => { const L = local(x); return s + Math.atan2(L[1], L[0]); }, 0);
+
+/* ================= Camera & rendering ================= */
+const cv = $('cv'), ctx = cv.getContext('2d');
+let W = 0, H = 0, dpr = 1, css = {};
+let anchor = ROOT, cam = I.slice(), sel = null, hits = [], need = false, anim = null, drawn = 0;
+function readCss() { const cs = getComputedStyle(document.documentElement); for (const k of ['ink','muted','bg','sel','accent']) css[k] = cs.getPropertyValue('--'+k).trim(); }
+function resize() { dpr = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; req(); }
+function req() { if (!need) { need = true; requestAnimationFrame(frame); } }
+function wrap(nd, chars) { // -> {t: trait lines, q: question lines}
+  if (nd._w && nd._w.c === chars) return nd._w;
+  const add = (arr, txt) => { let line = ''; for (const w of txt.split(' ')) { if (line && (line + ' ' + w).length > chars) { arr.push(line); line = '   ' + w; } else line = line ? line + ' ' + w : w; } if (line) arr.push(line); };
+  const t = [], q = [];
+  nd.apo.forEach(a => add(t, '✓ ' + a));
+  if (nd.question && nd.kids.length > 1) add(q, '◆ ' + nd.question);
+  return nd._w = {c:chars, t, q};
+}
+function marker(nd, x, y, s) {
+  if (nd.state === 'done' || nd.state === 'none') return;
+  const r = Math.max(2.5, Math.min(7, s*0.02));
+  ctx.fillStyle = nd.state === 'fail' ? '#b4412f' : nd.col || css.muted;
+  ctx.globalAlpha = nd.state === 'loading' || nd.state === 'queued' ? 0.35 + 0.35*Math.sin(performance.now()/150) : 0.8;
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+}
+function drawTree(nd, M, s) {
+  const x0 = M[4], y0 = M[5], x1 = x0 + M[0], col = nd.col || css.muted;
+  if (nd === sel) { ctx.fillStyle = css.sel; ctx.fillRect(x0, y0 - 0.5*s, s, s); }
+  ctx.strokeStyle = col; ctx.lineWidth = Math.max(0.7, Math.min(5, s*0.01));
+  if (nd.edge === 'alpha') ctx.setLineDash([5, 4]);
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y0);
+  const k = nd.kids;
+  if (k.length > 1) { ctx.moveTo(x1, y0 + local(k[0])[5]*s); ctx.lineTo(x1, y0 + local(k[k.length-1])[5]*s); }
+  ctx.stroke(); ctx.setLineDash([]);
+  if (k.length > 1) { // decision point
+    const r = Math.max(3, Math.min(9, s*0.022)); ctx.fillStyle = nd.unres ? css.muted : css.accent;
+    ctx.beginPath(); ctx.moveTo(x1, y0 - r); ctx.lineTo(x1 + r, y0); ctx.lineTo(x1, y0 + r); ctx.lineTo(x1 - r, y0); ctx.fill();
+  }
+  marker(nd, x1, y0, s);
+  if (s > 8) hits.push({nd, t:'r', x:x0, y:y0 - 0.5*s, w:s, h:s, z:s});
+  if (s < 26) return;
+  const tx = Math.max(x0 + 0.02*s, Math.min(8, x1 - 0.5*s));
+  const fn = Math.min(24, 0.075*s);
+  if (fn >= 6.5) {
+    const yb = y0 - Math.max(3, 0.022*s); let x = tx; ctx.textBaseline = 'alphabetic';
+    const tag = TAGS[nd.edge];
+    if (tag) { ctx.font = `800 ${fn*0.78}px ${FONT}`; ctx.fillStyle = tag[1]; ctx.fillText(tag[0], x, yb); x += ctx.measureText(tag[0]).width + fn*0.4; }
+    const label = (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common ? '  ·  ' + nd.common : '') + (!nd.cur && nd.rank && !/^no rank/.test(nd.rank) ? '  (' + nd.rank + ')' : '');
+    ctx.fillStyle = nd.virtual || isExt(nd.flags) ? css.muted : css.ink; ctx.font = `${nd.virtual ? 'italic 500' : '600'} ${fn}px ${FONT}`;
+    ctx.fillText(label, x, yb, Math.max(10, x1 - x - 4));
+  }
+  const fa = Math.min(16, 0.046*s);
+  if (fa >= 6) {
+    const lh = fa*1.25, w = wrap(nd, Math.max(10, Math.floor((x1 - tx - 4)/(0.5*fa))));
+    let y = y0 + Math.max(4, 0.025*s);
+    const room = Math.floor((y0 + 0.47*s - y)/lh), tl = w.t.slice(0, Math.max(0, room - w.q.length));
+    ctx.textBaseline = 'top';
+    ctx.fillStyle = css.muted; ctx.font = `${fa}px ${FONT}`;
+    for (const L of tl) { ctx.fillText(L, tx, y); y += lh; }
+    ctx.fillStyle = nd.unres ? css.muted : css.accent; ctx.font = `600 ${fa}px ${FONT}`;
+    for (const L of w.q.slice(0, room)) { ctx.fillText(L, tx, y); y += lh; }
+  }
+}
+function drawFrac(nd, M, s, room) {
+  const x0 = M[4], y0 = M[5], x1 = x0 + M[0], y1 = y0 + M[1], col = nd.col || css.muted;
+  ctx.lineCap = 'round';
+  const lw = Math.max(0.6, Math.min(16, s*0.045));
+  if (nd === sel) { ctx.strokeStyle = css.sel; ctx.lineWidth = lw + 14; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke(); }
+  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  marker(nd, x1, y1, s);
+  if (s > 6) hits.push({nd, t:'s', x0, y0, x1, y1, r:Math.max(10, lw), z:s});
+  const fn = Math.min(22, s*0.16, room*0.7);
+  if (fn < 7) return;
+  const left = x1 < x0 - 1, tx = left ? x1 - fn*0.4 : x1 + fn*0.4, ty = y1 - fn*0.35;
+  ctx.font = `600 ${fn}px ${FONT}`; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.textAlign = left ? 'right' : 'left';
+  const label = (TAGS[nd.edge] ? TAGS[nd.edge][0] + ' ▸ ' : '') + (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common && fn > 11 ? ' · ' + nd.common : '');
+  ctx.strokeStyle = css.bg; ctx.lineWidth = 4; ctx.strokeText(label, tx, ty); ctx.fillStyle = css.ink; ctx.fillText(label, tx, ty);
+  const lw2 = ctx.measureText(label).width;
+  hits.push({nd, t:'r', x:left ? tx - lw2 : tx, y:ty - fn, w:lw2, h:fn*1.3, z:s});
+  const fa = fn*0.62;
+  if (fn >= 15) {
+    ctx.font = `${fa}px ${FONT}`; ctx.textBaseline = 'top'; let y = ty + fa*0.4; const w = wrap(nd, 34);
+    for (const [L, q] of [...w.t.slice(0, 3).map(l => [l, 0]), ...w.q.map(l => [l, 1])]) {
+      ctx.strokeText(L, tx, y); ctx.fillStyle = q ? css.accent : css.muted; ctx.fillText(L, tx, y); y += fa*1.25;
+    }
+  }
+  ctx.textAlign = 'left';
+}
+function visible(M, s) {
+  if (mode === 'tree') { const x = M[4], y = M[5]; return x < W && x + 3.4*s > 0 && y - 0.5*s < H && y + 0.5*s > 0; }
+  const r = 3.6*s; return M[4] + r > 0 && M[4] - r < W && M[5] + r > 0 && M[5] - r < H;
+}
+function drawNode(nd, M, room) {
+  const s = scl(M);
+  if (s < 0.6 || !visible(M, s) || ++drawn > 6000) return;
+  if (mode === 'tree') drawTree(nd, M, s); else drawFrac(nd, M, s, room);
+  if (nd.state === 'idle' && s > (mode === 'tree' ? 220 : 120)) expand(nd);
+  const n = nd.kids.length;
+  if (!n) return;
+  const croom = n > 1 ? fracSpread(n)/(n-1) : 3;
+  for (const c of nd.kids) { const CM = mul(M, local(c)); drawNode(c, CM, scl(CM)*croom); }
+}
+function frame() {
+  need = false;
+  if (anim) stepAnim();
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+  hits = []; drawn = 0;
+  // Start drawing a few levels above the anchor so the surrounding branches stay visible.
+  let r = anchor, M = cam;
+  for (let i = 0; i < 60 && r.parent; i++) { const PM = mul(M, inv(local(r))); if (scl(PM) > 3e6) break; r = r.parent; M = PM; }
+  drawNode(r, M, 99);
+  if (anim || queue.length || active) req();
+}
+// Keep the camera anchored to a node near the view so deep zooms stay numerically precise.
+function reanchor() {
+  for (let g = 0; g < 80; g++) {
+    const s = scl(cam);
+    if (s < 40 && anchor.parent) { cam = mul(cam, inv(local(anchor))); anchor = anchor.parent; continue; }
+    if (s > 2500) {
+      let best = null, bm = null, bs = 0;
+      for (const c of anchor.kids) {
+        const M = mul(cam, local(c)), cs = scl(M); if (cs < 40 || cs <= bs) continue;
+        const q = ap(inv(M), W/2, H/2);
+        const inside = mode === 'tree' ? (q[0] >= 0 && q[0] <= 3.4 && q[1] >= -0.5 && q[1] <= 0.5) : Math.hypot(q[0], q[1]) < 3.6;
+        if (inside) { best = c; bm = M; bs = cs; }
+      }
+      if (best) { anchor = best; cam = bm; continue; }
+    }
+    break;
+  }
+}
+function zoomAt(x, y, f) {
+  const nc = mul([f,0,0,f,x - f*x, y - f*y], cam), ns = scl(nc);
+  if ((f > 1 && ns > 5e6) || (f < 1 && !anchor.parent && ns < 20)) return;
+  cam = nc; reanchor(); req();
+}
+function pan(dx, dy) { cam[4] += dx; cam[5] += dy; reanchor(); req(); }
+
+/* ================= Fly-to animation ================= */
+function viewBox() {
+  const top = $('hdr').offsetHeight, open = $('panel').classList.contains('open'), narrow = W <= 700;
+  const right = open && !narrow ? 390 : 0, bottom = open && narrow ? Math.min(H*0.52, $('panel').offsetHeight) : 0;
+  return {x:0, y:top, w:W - right, h:H - top - bottom};
+}
+function fitCam(nd) {
+  const v = viewBox();
+  let ang = 0, s, cx, cy;
+  if (mode === 'tree') { const wide = nd.kids.length || nd.state === 'idle' ? 1.5 : 1.08; s = Math.min(v.w/(wide + 0.06), v.h/1.04)*0.94; cx = wide/2 - 0.03; cy = 0; }
+  else { ang = -Math.PI/2 + angleSum(nd); s = Math.min(v.w, v.h)/3.2; cx = 1.1; cy = 0; }
+  const M = [Math.cos(ang)*s, Math.sin(ang)*s, -Math.sin(ang)*s, Math.cos(ang)*s, 0, 0];
+  const p = ap(M, cx, cy); M[4] = v.x + v.w/2 - p[0]; M[5] = v.y + v.h/2 - p[1];
+  return M;
+}
+function flyTo(nd) {
+  const start = mul(cam, rel(anchor, nd)), end = fitCam(nd);
+  anchor = nd;
+  const p0 = ap(start, 1, 0);
+  if (!isFinite(p0[0]) || !isFinite(p0[1]) || !isFinite(scl(start))) { cam = end; anim = null; req(); return; }
+  const ratio = Math.abs(Math.log(scl(end)/scl(start)));
+  anim = {A:start, B:end, t0:performance.now(), dur:Math.min(2200, 450 + 110*ratio)};
+  req();
+}
+function stepAnim() {
+  const {A, B, t0, dur} = anim; let t = Math.min(1, (performance.now() - t0)/dur);
+  const e = t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2)/2;
+  const s0 = scl(A), s1 = scl(B), a0 = Math.atan2(A[1], A[0]), a1 = Math.atan2(B[1], B[0]);
+  const da = ((a1 - a0 + 3*Math.PI) % (2*Math.PI)) - Math.PI;
+  const s = Math.exp(Math.log(s0) + (Math.log(s1) - Math.log(s0))*e), a = a0 + da*e;
+  const p0 = ap(A, 1, 0), p1 = ap(B, 1, 0), px = p0[0] + (p1[0] - p0[0])*e, py = p0[1] + (p1[1] - p0[1])*e;
+  const M = [Math.cos(a)*s, Math.sin(a)*s, -Math.sin(a)*s, Math.cos(a)*s, 0, 0], q = ap(M, 1, 0);
+  M[4] = px - q[0]; M[5] = py - q[1]; cam = M;
+  if (t >= 1) { cam = B; anim = null; reanchor(); }
+}
+
+/* ================= Input: drag, pinch, wheel, tap ================= */
+const ptrs = new Map(); let down = null, lastTap = 0;
+cv.addEventListener('pointerdown', e => {
+  cv.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, {x:e.clientX, y:e.clientY});
+  if (anim) { anim = null; reanchor(); }
+  down = ptrs.size === 1 ? {x:e.clientX, y:e.clientY, t:performance.now(), moved:false} : null;
+  $('sugg').style.display = 'none'; $('q').blur();
+});
+cv.addEventListener('pointermove', e => {
+  const p = ptrs.get(e.pointerId); if (!p) return;
+  if (ptrs.size === 1) {
+    pan(e.clientX - p.x, e.clientY - p.y);
+    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) down.moved = true;
+  } else if (ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], other = a === p ? b : a;
+    const d0 = Math.hypot(p.x - other.x, p.y - other.y), d1 = Math.hypot(e.clientX - other.x, e.clientY - other.y);
+    const m0 = [(p.x + other.x)/2, (p.y + other.y)/2], m1 = [(e.clientX + other.x)/2, (e.clientY + other.y)/2];
+    pan(m1[0] - m0[0], m1[1] - m0[1]); if (d0 > 0) zoomAt(m1[0], m1[1], d1/d0);
+  }
+  p.x = e.clientX; p.y = e.clientY;
+});
+function up(e) {
+  ptrs.delete(e.pointerId);
+  if (down && !down.moved && ptrs.size === 0 && performance.now() - down.t < 500) {
+    const now = performance.now();
+    if (now - lastTap < 300) { zoomAt(e.clientX, e.clientY, 2.2); lastTap = 0; } else { lastTap = now; tap(e.clientX, e.clientY); }
+  }
+  down = null;
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', e => { e.preventDefault(); if (anim) { anim = null; reanchor(); } zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY*0.0018)); }, {passive:false});
+function segDist(px, py, h) {
+  const dx = h.x1 - h.x0, dy = h.y1 - h.y0, L = dx*dx + dy*dy;
+  const t = L ? Math.max(0, Math.min(1, ((px - h.x0)*dx + (py - h.y0)*dy)/L)) : 0;
+  return Math.hypot(px - h.x0 - t*dx, py - h.y0 - t*dy);
+}
+function tap(x, y) {
+  let best = null, bz = Infinity;
+  for (const h of hits) {
+    const inside = h.t === 'r' ? (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) : segDist(x, y, h) < h.r;
+    if (inside && h.z < bz) { bz = h.z; best = h.nd; }
+  }
+  if (best) select(best);
+}
+$('zin').onclick = () => zoomAt(W/2, H/2, 1.8);
+$('zout').onclick = () => zoomAt(W/2, H/2, 1/1.8);
+$('home').onclick = () => { $('panel').classList.remove('open'); sel = null; flyTo(ROOT); };
+
+/* ================= Info panel ================= */
+function select(nd) { showPanel(nd, true); flyTo(nd); }
+function links(nd) {
+  const n = encodeURIComponent(nd.name), L = [];
+  if (nd.ott) {
+    L.push([`https://www.onezoom.org/life/@${encodeURIComponent(nd.name.replace(/ /g,'_'))}=${nd.ott}`, 'OneZoom fractal tree']);
+    L.push([`https://tree.opentreeoflife.org/opentree/argus/ottol@${nd.ott}`, 'Open Tree of Life']);
+    L.push([`index.html#${nd.ott}`, 'List browser (all sub-groups)', true]);
+  }
+  L.push([`https://en.wikipedia.org/wiki/${n}`, 'Wikipedia'], [`http://tolweb.org/${n}`, 'Tree of Life Web Project']);
+  return L.map(([u, l, same]) => `<a href="${u}"${same ? '' : ' target="_blank" rel="noopener"'}>${l} ↗</a>`).join('');
+}
+const wikiCache = new Map(); let wikiReq = 0;
+async function loadWiki(nd) {
+  const me = ++wikiReq, box = () => $('wiki');
+  if (!nd.q && nd.cur) { box().innerHTML = ''; return; }
+  try {
+    let w = wikiCache.get(nd.name);
+    if (!w) { const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(nd.name.replace(/ /g,'_'))); if (!r.ok) throw 0; w = await r.json(); wikiCache.set(nd.name, w); }
+    if (me !== wikiReq || !box()) return;
+    if (w.type === 'disambiguation' || !w.extract) throw 0;
+    box().classList.remove('muted');
+    box().innerHTML = (w.thumbnail ? `<img src="${esc(w.thumbnail.source)}" alt="${esc(nd.name)}" loading="lazy">` : '') + `<p>${esc(w.extract)}</p>`;
+  } catch { if (me === wikiReq && box()) box().textContent = 'No Wikipedia summary found.'; }
+}
+const keyItem = (c, tag) => `<a data-nid="${c.id}">${tag && TAGS[c.edge] ? `<span class="tag ${c.edge}">${TAGS[c.edge][0]}</span> ` : ''}<b>${isExt(c.flags) ? '† ' : ''}${esc(c.name)}</b>${c.common ? ' <span class="muted">' + esc(c.common) + '</span>' : ''}${c.apo[0] ? '<small>✓ ' + esc(c.apo[0]) + '</small>' : c.virtual ? '<small>◆ ' + esc(c.question) + '</small>' : ''}</a>`;
+function showPanel(nd, fresh) {
+  sel = nd; req();
+  const crumbs = pathTo(nd).slice(0, -1).filter(x => !x.virtual).map(x => `<a data-nid="${x.id}">${esc(x.name)}</a>`).join(' › ');
+  const k = nd.kids, vis = nd.vis || [];
+  let h = `<div class="crumbs">${crumbs || 'Root'}</div><h2>${isExt(nd.flags) ? '† ' : ''}${esc(nd.name)}</h2>
+    <div class="muted">${nd.common ? esc(nd.common) + ' · ' : ''}<span class="chip">${esc(nd.virtual ? 'decision step' : nd.rank || (nd.cur ? 'clade' : 'no rank'))}</span>${isExt(nd.flags) ? ' <span class="chip x">extinct</span>' : ''}</div>`;
+  if (nd.apo.length) h += `<h3>Defining traits (apomorphies)</h3><ul class="apo">${nd.apo.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`;
+  else if (!nd.cur && !nd.virtual) h += `<p class="muted small">No trait data here: traits are curated for the major branches. Deeper groups come live from Open Tree of Life.</p>`;
+  if (nd.note) h += `<p class="note">ℹ️ ${esc(nd.note)}</p>`;
+  if (k.length > 1) {
+    h += `<h3>Decision</h3><p class="qline">◆ ${esc(nd.question)}</p><div class="key">${k.map(c => keyItem(c, true)).join('')}</div>`;
+    if (!nd.virtual && vis.length > 2) h += `<h3>Contains ${vis.length} groups</h3><div class="key">${vis.slice(0, 40).map(c => keyItem(c, false)).join('')}</div>${vis.length > 40 ? `<p class="muted small">…and ${vis.length - 40} more: zoom in to see them all.</p>` : ''}`;
+  } else if (k.length === 1) h += `<h3>Contains</h3><div class="key">${keyItem(k[0], false)}</div>`;
+  else if (nd.state === 'idle' || nd.state === 'queued' || nd.state === 'loading') { h += '<p class="muted small">Loading sub-groups…</p>'; if (nd.state === 'idle') expand(nd); }
+  else if (nd.state === 'fail') h += `<p class="err small">Couldn't load sub-groups (${esc(nd.err)}). <button data-retry>Retry</button></p>`;
+  else if (nd.state === 'none') h += '<p class="muted small">This is a tip of the tree.</p>';
+  if (!nd.virtual) h += `<div id="wiki" class="wiki muted small">Loading summary…</div><h3>Open elsewhere</h3><div class="links">${links(nd)}</div>`;
+  $('pbody').innerHTML = h; $('panel').classList.add('open');
+  if (fresh) $('panel').scrollTop = 0;
+  if (!nd.virtual) loadWiki(nd);
+}
+$('pbody').addEventListener('click', e => {
+  const a = e.target.closest('[data-nid]'); if (a) { select(byId.get(+a.dataset.nid)); return; }
+  if (e.target.closest('[data-retry]') && sel) { sel.state = 'idle'; sel.p = null; expand(sel); showPanel(sel, false); }
+});
+$('close').onclick = () => { $('panel').classList.remove('open'); sel = null; req(); };
+
+/* ================= Modes & options ================= */
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => {
+  if (mode === b.dataset.mode) return;
+  mode = b.dataset.mode; document.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b));
+  const target = sel || anchor; anchor = target; anim = null; cam = fitCam(target); req();
+});
+$('hide').onchange = () => {
+  walk(ROOT, n => { if (n.fromOtt) setKids(n); });
+  let a = anchor; for (let x = anchor; x.parent; x = x.parent) if (!x.parent.kids.includes(x)) a = x.parent;
+  if (sel && pathTo(sel).some(x => x.parent && !x.parent.kids.includes(x))) { sel = null; $('panel').classList.remove('open'); }
+  anchor = a; anim = null; cam = fitCam(a); req();
+};
+
+/* ================= Search ================= */
+let sTimer, sItems = [], sOn = -1;
+$('q').addEventListener('input', () => {
+  clearTimeout(sTimer); const v = $('q').value.trim();
+  if (v.length < 2) { $('sugg').style.display = 'none'; return; }
+  sTimer = setTimeout(async () => {
+    try { sItems = ((await post('/tnrs/autocomplete_name', {name:v, context_name:'All life'})) || []).filter(x => !x.is_suppressed).slice(0, 15); }
+    catch { sItems = []; }
+    sOn = -1; drawSugg();
+  }, 250);
+});
+function drawSugg() {
+  $('sugg').innerHTML = sItems.length ? sItems.map((x, i) => `<li class="${i === sOn ? 'on' : ''}" data-pick="${i}">${esc(x.unique_name)}</li>`).join('') : '<li class="muted">No matches</li>';
+  $('sugg').style.display = 'block';
+}
+$('sugg').addEventListener('mousedown', e => { const li = e.target.closest('[data-pick]'); if (li) { e.preventDefault(); pick(+li.dataset.pick); } });
+$('q').addEventListener('keydown', e => {
+  if (!sItems.length) return;
+  if (e.key === 'ArrowDown') { sOn = Math.min(sOn + 1, sItems.length - 1); drawSugg(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { sOn = Math.max(sOn - 1, 0); drawSugg(); e.preventDefault(); }
+  else if (e.key === 'Enter') pick(Math.max(sOn, 0));
+  else if (e.key === 'Escape') $('sugg').style.display = 'none';
+});
+$('q').addEventListener('blur', () => setTimeout(() => $('sugg').style.display = 'none', 150));
+function pick(i) { const x = sItems[i]; if (!x) return; $('q').value = ''; $('sugg').style.display = 'none'; $('q').blur(); locate(x.ott_id, x.unique_name); }
+const depth = n => n ? pathTo(n).length : -1;
+async function locate(ott, label) {
+  toast('Finding ' + (label || 'taxon') + '…', 8000);
+  try {
+    await resolveP;
+    const t = await taxon(ott), ids = [+ott, ...(t.lineage || []).map(a => a.ott_id)];
+    let best = null, bi = Infinity;
+    walk(ROOT, n => { if (n.cur && n.ott != null) { const i = ids.indexOf(n.ott); if (i >= 0 && (i < bi || (i === bi && depth(n) > depth(best)))) { bi = i; best = n; } } });
+    if (!best) { toast('Could not place ' + label + ' in this tree.'); return; }
+    let cur = best;
+    if (bi > 0 && (cur.fromOtt || cur.state !== 'done')) {
+      for (const id of ids.slice(0, bi).reverse()) {
+        await load(cur);
+        if (!cur.all) break;
+        const c = cur.all.find(x => x.ott === id); if (!c) break;
+        if (!cur.vis.includes(c)) { $('hide').checked = false; walk(ROOT, n => { if (n.fromOtt) setKids(n); }); }
+        cur = c;
+      }
+    } else if (bi > 0) toast(label + ' sits inside ' + cur.name + ' but outside the curated branches; showing ' + cur.name + '.', 4500);
+    if (cur.ott === +ott || bi === 0) toast('Found ' + cur.name, 1500);
+    select(cur);
+  } catch (e) { toast('Search failed: ' + e.message); }
+}
+
+/* ================= Start ================= */
+readCss();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readCss(); req(); });
+addEventListener('resize', () => { resize(); });
+resize();
+cam = fitCam(ROOT);
+req();
+const m = location.hash.match(/ott=(\d+)/);
+if (m) locate(+m[1], 'taxon'); else toast('Pinch or scroll to zoom · drag to move · tap a branch for details', 4500);
+</script>
+</body>
+</html>
