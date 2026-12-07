@@ -353,7 +353,7 @@ function local(nd) {
     const s = Math.min(0.7, 0.96*w); L = [s,0,0,s,1,y];
   } else {               // fractal: binary branching, alternating sides so the tree stays upright
     let th = 0, k = 0.72;
-    if (n === 2) { const big = cw(sib[0]) >= cw(sib[1]) ? 0 : 1; nd.L = (i === big ? GBIG : GSMALL).slice(); nd.Lm = mode; return nd.L; }
+    if (n <= 2) { const big = n === 1 || cw(sib[0]) >= cw(sib[1]) ? 0 : 1; nd.L = (i === big ? GBIG : GSMALL).slice(); nd.Lm = mode; return nd.L; }
     else if (n > 2) { const sp = fracSpread(n); th = -sp/2 + sp*i/(n-1); k = Math.min(0.66, 1.35/Math.pow(n, 0.7)); }
     L = [Math.cos(th)*k, Math.sin(th)*k, -Math.sin(th)*k, Math.cos(th)*k, 1, 0];
   }
@@ -368,6 +368,49 @@ function rel(from, to) { // maps to-local coordinates into from-local coordinate
   return mul(inv(A), B);
 }
 const angleSum = nd => pathTo(nd).slice(1).reduce((s, x) => { const L = local(x); return s + Math.atan2(L[1], L[0]); }, 0);
+
+/* ================= Pictures: Wikipedia thumbnail, iNaturalist photo as fallback ================= */
+const sumCache = new Map();
+function wikiSummary(name) {
+  if (!sumCache.has(name)) sumCache.set(name, fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(name.replace(/ /g, '_')))
+    .then(r => r.ok ? r.json() : null).then(w => w && w.type !== 'disambiguation' ? w : null).catch(() => null));
+  return sumCache.get(name);
+}
+async function inatPhoto(name) {
+  try {
+    const r = await fetch('https://api.inaturalist.org/v1/taxa?per_page=5&q=' + encodeURIComponent(name)); if (!r.ok) return null;
+    const t = ((await r.json()).results || []).find(x => (x.name || '').toLowerCase() === name.toLowerCase());
+    return t && t.default_photo ? t.default_photo.medium_url || t.default_photo.square_url : null;
+  } catch { return null; }
+}
+const pics = new Map(), picQueue = []; let picActive = 0, picsDrawn = 0;
+function picFor(nd) { // loaded image, or null (and starts loading it)
+  if (nd.virtual || (nd.cur && !nd.q)) return null;
+  let p = pics.get(nd.name);
+  if (!p) {
+    pics.set(nd.name, p = {state:'queued'}); picQueue.push(nd.name);
+    while (picQueue.length > 40) pics.delete(picQueue.shift()); // forget requests that scrolled away
+    pumpPics();
+  }
+  return p.state === 'ok' ? p.img : null;
+}
+function pumpPics() {
+  while (picActive < 3 && picQueue.length) {
+    const name = picQueue.pop(), p = pics.get(name); picActive++;
+    (async () => {
+      const w = await wikiSummary(name);
+      const url = (w && w.thumbnail && w.thumbnail.source) || await inatPhoto(name);
+      if (!url) { p.state = 'none'; return; }
+      await new Promise(res => { const im = new Image(); im.onload = () => { p.img = im; p.state = 'ok'; res(); }; im.onerror = () => { p.state = 'none'; res(); }; im.src = url; });
+    })().finally(() => { picActive--; req(); pumpPics(); });
+  }
+}
+function drawPic(img, cx, cy, r, ring) {
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = css.bg; ctx.fill(); ctx.clip();
+  const k = Math.max(2*r/img.naturalWidth, 2*r/img.naturalHeight), w = img.naturalWidth*k, h = img.naturalHeight*k;
+  ctx.drawImage(img, cx - w/2, cy - h/2, w, h); ctx.restore();
+  ctx.strokeStyle = ring; ctx.lineWidth = Math.max(1.5, r*0.07); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+}
 
 /* ================= Camera & rendering ================= */
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -410,6 +453,11 @@ function drawTree(nd, M, s) {
   if (s > 8) hits.push({nd, t:'r', x:x0, y:y0 - 0.5*s, w:s, h:s, z:s});
   if (s < 26) return;
   const tx = Math.max(x0 + 0.02*s, Math.min(8, x1 - 0.5*s));
+  let lim = x1 - 4;
+  if (s > 140 && picsDrawn < 40) {
+    const img = picFor(nd);
+    if (img) { const r = Math.min(70, 0.17*s), cx = x1 - r - 0.03*s, cy = y0 - r - 0.03*s; if (cx + r > 0 && cy + r > 0 && cx - r < W && cy - r < H) { drawPic(img, cx, cy, r, col); picsDrawn++; } lim = cx - r - 8; }
+  }
   const fn = Math.min(24, 0.075*s);
   if (fn >= 6.5) {
     const yb = y0 - Math.max(3, 0.022*s); let x = tx; ctx.textBaseline = 'alphabetic';
@@ -417,7 +465,7 @@ function drawTree(nd, M, s) {
     if (tag) { ctx.font = `800 ${fn*0.78}px ${FONT}`; ctx.fillStyle = tag[1]; ctx.fillText(tag[0], x, yb); x += ctx.measureText(tag[0]).width + fn*0.4; }
     const label = (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common ? '  ·  ' + nd.common : '') + (!nd.cur && nd.rank && !/^no rank/.test(nd.rank) ? '  (' + nd.rank + ')' : '');
     ctx.fillStyle = nd.virtual || isExt(nd.flags) ? css.muted : css.ink; ctx.font = `${nd.virtual ? 'italic 500' : '600'} ${fn}px ${FONT}`;
-    ctx.fillText(label, x, yb, Math.max(10, x1 - x - 4));
+    ctx.fillText(label, x, yb, Math.max(10, lim - x));
   }
   const fa = Math.min(16, 0.046*s);
   if (fa >= 6) {
@@ -432,10 +480,12 @@ function drawTree(nd, M, s) {
   }
 }
 /* ---- Fractal mode: fixed asymmetric binary bifurcation, like a classic fractal tree.
-   At every split the bigger lineage turns 60° right at 0.75× length and the smaller turns 30° left at 0.64×,
-   which produces the spirals and the cell-like tiling. Unloaded branches are drawn as green foliage. ---- */
+   At every split the bigger lineage turns 65° right at 0.70× length and the smaller turns 25° left at 0.625×.
+   These values were found by a numerical search so that no two branches ever touch: every sub-tree keeps a gap
+   of at least 5% of its parent branch length from its neighbours (the picture's 60°/30°, 0.75/0.64 overlaps).
+   Unloaded branches are drawn as green foliage. ---- */
 const rotS = (th, k) => [Math.cos(th)*k, Math.sin(th)*k, -Math.sin(th)*k, Math.cos(th)*k, 1, 0];
-const GBIG = rotS(Math.PI/3, 0.75), GSMALL = rotS(-Math.PI/6, 0.64);
+const RB = 0.70, RS = 0.625, GBIG = rotS(65*Math.PI/180, RB), GSMALL = rotS(-25*Math.PI/180, RS);
 const FB = (() => { // bounding box/circle of the whole infinite fractal in a branch's own frame
   let x0 = 0, x1 = 1, y0 = 0, y1 = 0; const st = [I];
   while (st.length) {
@@ -456,7 +506,7 @@ function ghost(M, s) {
   if (c[0] + R < 0 || c[0] - R > W || c[1] + R < 0 || c[1] - R > H) return;
   gBudget--;
   gBuckets[s > 40 ? 3 : s > 15 ? 2 : s > 6 ? 1 : 0].push(M[4], M[5], M[4] + M[0], M[5] + M[1]);
-  ghost(mul(M, GBIG), s*0.75); ghost(mul(M, GSMALL), s*0.64);
+  ghost(mul(M, GBIG), s*RB); ghost(mul(M, GSMALL), s*RS);
 }
 function flushGhosts() {
   const wd = [0.7, 1.1, 1.8, 2.8], sz = [4, 10, 25, 60];
@@ -480,7 +530,12 @@ function drawFrac(nd, M, s, room) {
   if (s > 6) hits.push({nd, t:'s', x0, y0, x1, y1, r:Math.max(10, lw), z:s});
   const fn = Math.min(22, s*0.16, room*0.7);
   if (fn < 7) return;
-  deferred.push({s, run: placed => { // labels are placed biggest-first and skipped where they would overlap
+  const img = s > 70 ? picFor(nd) : null;
+  deferred.push({s, run: placed => { // pictures & labels are placed biggest-first and skipped where they would overlap
+    if (img && picsDrawn < 40) {
+      const r = Math.min(64, s*0.2), cx = (x0 + x1)/2, cy = (y0 + y1)/2, pb = {x:cx - r, y:cy - r, w:2*r, h:2*r};
+      if (!placed.some(o => pb.x < o.x + o.w && o.x < pb.x + pb.w && pb.y < o.y + o.h && o.y < pb.y + pb.h)) { drawPic(img, cx, cy, r, frCol(s)); placed.push(pb); picsDrawn++; }
+    }
     const left = x1 < x0 - 1, tx = left ? x1 - fn*0.4 : x1 + fn*0.4, ty = y1 - fn*0.35;
     ctx.font = `600 ${fn}px ${FONT}`;
     const label = (TAGS[nd.edge] ? TAGS[nd.edge][0] + ' ▸ ' : '') + (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common && fn > 11 ? ' · ' + nd.common : '');
@@ -509,7 +564,7 @@ function drawNode(nd, M, room) {
   if (mode === 'tree') drawTree(nd, M, s); else drawFrac(nd, M, s, room);
   if (nd.state === 'idle' && s > (mode === 'tree' ? 220 : 120)) expand(nd);
   const n = nd.kids.length;
-  if (!n) { if (mode === 'frac' && /idle|queued|loading/.test(nd.state)) { ghost(mul(M, GBIG), s*0.75); ghost(mul(M, GSMALL), s*0.64); } return; }
+  if (!n) { if (mode === 'frac' && /idle|queued|loading/.test(nd.state)) { ghost(mul(M, GBIG), s*RB); ghost(mul(M, GSMALL), s*RS); } return; }
   const croom = n > 1 ? 1.3 : 3;
   for (const c of nd.kids) { const CM = mul(M, local(c)); drawNode(c, CM, scl(CM)*croom); }
 }
@@ -518,7 +573,7 @@ function frame() {
   if (anim) stepAnim();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   if (mode === 'frac') { ctx.fillStyle = css.frbg; ctx.fillRect(0, 0, W, H); } else ctx.clearRect(0, 0, W, H);
-  hits = []; drawn = 0; deferred = []; gBuckets = [[], [], [], []]; gBudget = 20000;
+  hits = []; drawn = 0; picsDrawn = 0; deferred = []; gBuckets = [[], [], [], []]; gBudget = 20000;
   // Start drawing a few levels above the anchor so the surrounding branches stay visible.
   let r = anchor, M = cam;
   for (let i = 0; i < 60 && r.parent; i++) { const PM = mul(M, inv(local(r))); if (scl(PM) > 3e6) break; r = r.parent; M = PM; }
@@ -653,17 +708,17 @@ function links(nd) {
   L.push([`https://en.wikipedia.org/wiki/${n}`, 'Wikipedia'], [`http://tolweb.org/${n}`, 'Tree of Life Web Project']);
   return L.map(([u, l, same]) => `<a href="${u}"${same ? '' : ' target="_blank" rel="noopener"'}>${l} ↗</a>`).join('');
 }
-const wikiCache = new Map(); let wikiReq = 0;
+let wikiReq = 0;
 async function loadWiki(nd) {
   const me = ++wikiReq, box = () => $('wiki');
   if (!nd.q && nd.cur) { box().innerHTML = ''; return; }
   try {
-    let w = wikiCache.get(nd.name);
-    if (!w) { const r = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(nd.name.replace(/ /g,'_'))); if (!r.ok) throw 0; w = await r.json(); wikiCache.set(nd.name, w); }
+    const w = await wikiSummary(nd.name), p = pics.get(nd.name);
     if (me !== wikiReq || !box()) return;
-    if (w.type === 'disambiguation' || !w.extract) throw 0;
+    if (!w || !w.extract) throw 0;
+    const src = (w.thumbnail && w.thumbnail.source) || (p && p.state === 'ok' && p.img.src);
     box().classList.remove('muted');
-    box().innerHTML = (w.thumbnail ? `<img src="${esc(w.thumbnail.source)}" alt="${esc(nd.name)}" loading="lazy">` : '') + `<p>${esc(w.extract)}</p>`;
+    box().innerHTML = (src ? `<img src="${esc(src)}" alt="${esc(nd.name)}" loading="lazy">` : '') + `<p>${esc(w.extract)}</p>`;
   } catch { if (me === wikiReq && box()) box().textContent = 'No Wikipedia summary found.'; }
 }
 const keyItem = (c, tag) => `<a data-nid="${c.id}">${tag && TAGS[c.edge] ? `<span class="tag ${c.edge}">${TAGS[c.edge][0]}</span> ` : ''}<b>${isExt(c.flags) ? '† ' : ''}${esc(c.name)}</b>${c.common ? ' <span class="muted">' + esc(c.common) + '</span>' : ''}${c.apo[0] ? '<small>✓ ' + esc(c.apo[0]) + '</small>' : c.virtual ? '<small>◆ ' + esc(c.question) + '</small>' : ''}</a>`;
