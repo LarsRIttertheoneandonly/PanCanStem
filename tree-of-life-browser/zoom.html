@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Tree of Life Zoom</title>
 <style>
-:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d2321;--muted:#68716d;--line:#e2e0d8;--accent:#2f7a4f;--accent-soft:#e3f1e8;--chip:#efede6;--sel:rgba(47,122,79,.13)}
-@media (prefers-color-scheme:dark){:root{--bg:#141816;--panel:#1d2220;--ink:#e8ece9;--muted:#9aa49f;--line:#2e3532;--accent:#6cc48f;--accent-soft:#1f3a2a;--chip:#28302c;--sel:rgba(108,196,143,.16)}}
+:root{--bg:#f7f6f2;--panel:#fff;--ink:#1d2321;--muted:#68716d;--line:#e2e0d8;--accent:#2f7a4f;--accent-soft:#e3f1e8;--chip:#efede6;--sel:rgba(47,122,79,.13);--frbg:#e3f8de}
+@media (prefers-color-scheme:dark){:root{--bg:#141816;--panel:#1d2220;--ink:#e8ece9;--muted:#9aa49f;--line:#2e3532;--accent:#6cc48f;--accent-soft:#1f3a2a;--chip:#28302c;--sel:rgba(108,196,143,.16);--frbg:#0f1b11}}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}
@@ -61,7 +61,7 @@ ul.apo li:before{content:"✓";position:absolute;left:2px;color:var(--accent);fo
     <input id="q" type="text" placeholder="Search any organism or group…" autocomplete="off">
     <ul id="sugg" class="sugg"></ul>
   </div>
-  <div class="seg"><button data-mode="tree" class="on">Decision tree</button><button data-mode="frac">Fractal</button></div>
+  <div class="seg"><button data-mode="tree" class="on">Decision tree</button><button data-mode="frac">Fractal tree</button></div>
   <button id="home" title="Back to the root of life">⌂</button>
   <label class="opt"><input id="hide" type="checkbox" checked> hide extinct</label>
 </header>
@@ -353,7 +353,7 @@ function local(nd) {
     const s = Math.min(0.7, 0.96*w); L = [s,0,0,s,1,y];
   } else {               // fractal: binary branching, alternating sides so the tree stays upright
     let th = 0, k = 0.72;
-    if (n === 2) { k = 0.42 + 0.33*Math.sqrt(share); th = (pathTo(nd).length % 2 ? 1 : -1)*(i === 0 ? 1 : -1)*(0.2 + 0.7*(1 - share)); }
+    if (n === 2) { const big = cw(sib[0]) >= cw(sib[1]) ? 0 : 1; nd.L = (i === big ? GBIG : GSMALL).slice(); nd.Lm = mode; return nd.L; }
     else if (n > 2) { const sp = fracSpread(n); th = -sp/2 + sp*i/(n-1); k = Math.min(0.66, 1.35/Math.pow(n, 0.7)); }
     L = [Math.cos(th)*k, Math.sin(th)*k, -Math.sin(th)*k, Math.cos(th)*k, 1, 0];
   }
@@ -372,8 +372,10 @@ const angleSum = nd => pathTo(nd).slice(1).reduce((s, x) => { const L = local(x)
 /* ================= Camera & rendering ================= */
 const cv = $('cv'), ctx = cv.getContext('2d');
 let W = 0, H = 0, dpr = 1, css = {};
-let anchor = ROOT, cam = I.slice(), sel = null, hits = [], need = false, anim = null, drawn = 0;
-function readCss() { const cs = getComputedStyle(document.documentElement); for (const k of ['ink','muted','bg','sel','accent']) css[k] = cs.getPropertyValue('--'+k).trim(); }
+let anchor = ROOT, cam = I.slice(), sel = null, hits = [], need = false, anim = null, drawn = 0, FRC = {}, deferred = [], gBuckets = [], gBudget = 0;
+function readCss() { const cs = getComputedStyle(document.documentElement); for (const k of ['ink','muted','bg','sel','accent','frbg']) css[k] = cs.getPropertyValue('--'+k).trim();
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  FRC = {brown: dark ? [176,125,72] : [107,58,16], green: dark ? [110,195,118] : [40,120,45], cache: {}}; }
 function resize() { dpr = window.devicePixelRatio || 1; W = innerWidth; H = innerHeight; cv.width = W*dpr; cv.height = H*dpr; req(); }
 function req() { if (!need) { need = true; requestAnimationFrame(frame); } }
 function wrap(nd, chars) { // -> {t: trait lines, q: question lines}
@@ -429,34 +431,77 @@ function drawTree(nd, M, s) {
     for (const L of w.q.slice(0, room)) { ctx.fillText(L, tx, y); y += lh; }
   }
 }
+/* ---- Fractal mode: fixed asymmetric binary bifurcation, like a classic fractal tree.
+   At every split the bigger lineage turns 60° right at 0.75× length and the smaller turns 30° left at 0.64×,
+   which produces the spirals and the cell-like tiling. Unloaded branches are drawn as green foliage. ---- */
+const rotS = (th, k) => [Math.cos(th)*k, Math.sin(th)*k, -Math.sin(th)*k, Math.cos(th)*k, 1, 0];
+const GBIG = rotS(Math.PI/3, 0.75), GSMALL = rotS(-Math.PI/6, 0.64);
+const FB = (() => { // bounding box/circle of the whole infinite fractal in a branch's own frame
+  let x0 = 0, x1 = 1, y0 = 0, y1 = 0; const st = [I];
+  while (st.length) {
+    const M = st.pop();
+    for (const [x, y] of [[M[4], M[5]], [M[4] + M[0], M[5] + M[1]]]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    if (scl(M) > 0.01) st.push(mul(M, GBIG), mul(M, GSMALL));
+  }
+  const cx = (x0 + x1)/2, cy = (y0 + y1)/2;
+  return {x0, x1, y0, y1, cx, cy, r: Math.hypot(x1 - cx, y1 - cy) + 0.02};
+})();
+function frCol(s) { // brown for big branches, green for twigs
+  const t = Math.round(10*Math.max(0, Math.min(1, (Math.log(s) - 2.2)/1.9)));
+  return FRC.cache[t] || (FRC.cache[t] = 'rgb(' + FRC.green.map((g, i) => Math.round(g + (FRC.brown[i] - g)*t/10)).join(',') + ')');
+}
+function ghost(M, s) {
+  if (s < 2.5 || gBudget <= 0) return;
+  const c = ap(M, FB.cx, FB.cy), R = FB.r*s;
+  if (c[0] + R < 0 || c[0] - R > W || c[1] + R < 0 || c[1] - R > H) return;
+  gBudget--;
+  gBuckets[s > 40 ? 3 : s > 15 ? 2 : s > 6 ? 1 : 0].push(M[4], M[5], M[4] + M[0], M[5] + M[1]);
+  ghost(mul(M, GBIG), s*0.75); ghost(mul(M, GSMALL), s*0.64);
+}
+function flushGhosts() {
+  const wd = [0.7, 1.1, 1.8, 2.8], sz = [4, 10, 25, 60];
+  ctx.lineCap = 'round'; ctx.globalAlpha = 0.85;
+  for (let b = 0; b < 4; b++) {
+    const g = gBuckets[b]; if (!g.length) continue;
+    ctx.strokeStyle = frCol(sz[b]); ctx.lineWidth = wd[b]; ctx.beginPath();
+    for (let i = 0; i < g.length; i += 4) { ctx.moveTo(g[i], g[i+1]); ctx.lineTo(g[i+2], g[i+3]); }
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
 function drawFrac(nd, M, s, room) {
-  const x0 = M[4], y0 = M[5], x1 = x0 + M[0], y1 = y0 + M[1], col = nd.col || css.muted;
+  const x0 = M[4], y0 = M[5], x1 = x0 + M[0], y1 = y0 + M[1];
+  const lw = Math.max(0.6, Math.min(16, s*0.032));
   ctx.lineCap = 'round';
-  const lw = Math.max(0.6, Math.min(16, s*0.045));
-  if (nd === sel) { ctx.strokeStyle = css.sel; ctx.lineWidth = lw + 14; ctx.beginPath(); ctx.moveTo(x0,y0); ctx.lineTo(x1,y1); ctx.stroke(); }
-  ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-  marker(nd, x1, y1, s);
+  if (nd === sel) { ctx.strokeStyle = css.sel; ctx.lineWidth = lw + 14; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); }
+  ctx.strokeStyle = frCol(s); ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+  if (nd.state === 'none' && s > 3) { ctx.fillStyle = frCol(4); ctx.beginPath(); ctx.arc(x1, y1, Math.max(1.5, Math.min(9, s*0.1)), 0, 7); ctx.fill(); }
+  if (nd.state === 'fail') marker(nd, x1, y1, s);
   if (s > 6) hits.push({nd, t:'s', x0, y0, x1, y1, r:Math.max(10, lw), z:s});
   const fn = Math.min(22, s*0.16, room*0.7);
   if (fn < 7) return;
-  const left = x1 < x0 - 1, tx = left ? x1 - fn*0.4 : x1 + fn*0.4, ty = y1 - fn*0.35;
-  ctx.font = `600 ${fn}px ${FONT}`; ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.textAlign = left ? 'right' : 'left';
-  const label = (TAGS[nd.edge] ? TAGS[nd.edge][0] + ' ▸ ' : '') + (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common && fn > 11 ? ' · ' + nd.common : '');
-  ctx.strokeStyle = css.bg; ctx.lineWidth = 4; ctx.strokeText(label, tx, ty); ctx.fillStyle = css.ink; ctx.fillText(label, tx, ty);
-  const lw2 = ctx.measureText(label).width;
-  hits.push({nd, t:'r', x:left ? tx - lw2 : tx, y:ty - fn, w:lw2, h:fn*1.3, z:s});
-  const fa = fn*0.62;
-  if (fn >= 15) {
-    ctx.font = `${fa}px ${FONT}`; ctx.textBaseline = 'top'; let y = ty + fa*0.4; const w = wrap(nd, 34);
-    for (const [L, q] of [...w.t.slice(0, 3).map(l => [l, 0]), ...w.q.map(l => [l, 1])]) {
-      ctx.strokeText(L, tx, y); ctx.fillStyle = q ? css.accent : css.muted; ctx.fillText(L, tx, y); y += fa*1.25;
-    }
-  }
-  ctx.textAlign = 'left';
+  deferred.push({s, run: placed => { // labels are placed biggest-first and skipped where they would overlap
+    const left = x1 < x0 - 1, tx = left ? x1 - fn*0.4 : x1 + fn*0.4, ty = y1 - fn*0.35;
+    ctx.font = `600 ${fn}px ${FONT}`;
+    const label = (TAGS[nd.edge] ? TAGS[nd.edge][0] + ' ▸ ' : '') + (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common && fn > 11 ? ' · ' + nd.common : '');
+    const lw2 = ctx.measureText(label).width, fa = fn*0.62, w = wrap(nd, 34);
+    let extra = fn >= 15 ? [...w.t.slice(0, 3).map(l => [l, 0]), ...(nd.unres ? [] : w.q.map(l => [l, 1]))] : [];
+    const box = n => { const bw = Math.max(lw2, n ? fa*0.5*34 : 0); return {x:left ? tx - bw : tx, y:ty - fn, w:bw, h:fn*1.15 + n*fa*1.25}; };
+    const free = b => !placed.some(o => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h);
+    let b = box(extra.length);
+    if (!free(b)) { extra = []; b = box(0); if (!free(b)) return; }
+    placed.push(b);
+    ctx.textBaseline = 'alphabetic'; ctx.lineJoin = 'round'; ctx.textAlign = left ? 'right' : 'left';
+    ctx.strokeStyle = css.frbg; ctx.lineWidth = 4; ctx.strokeText(label, tx, ty); ctx.fillStyle = nd.virtual ? css.muted : css.ink; ctx.fillText(label, tx, ty);
+    hits.push({nd, t:'r', x:left ? tx - lw2 : tx, y:ty - fn, w:lw2, h:fn*1.3, z:s});
+    ctx.font = `${fa}px ${FONT}`; ctx.textBaseline = 'top'; let y = ty + fa*0.4;
+    for (const [L, q] of extra) { ctx.strokeText(L, tx, y); ctx.fillStyle = q ? css.accent : css.muted; ctx.fillText(L, tx, y); y += fa*1.25; }
+    ctx.textAlign = 'left';
+  }});
 }
 function visible(M, s) {
   if (mode === 'tree') { const x = M[4], y = M[5]; return x < W && x + 3.4*s > 0 && y - 0.5*s < H && y + 0.5*s > 0; }
-  const r = 3.6*s; return M[4] + r > 0 && M[4] - r < W && M[5] + r > 0 && M[5] - r < H;
+  const c = ap(M, FB.cx, FB.cy), r = FB.r*s; return c[0] + r > 0 && c[0] - r < W && c[1] + r > 0 && c[1] - r < H;
 }
 function drawNode(nd, M, room) {
   const s = scl(M);
@@ -464,19 +509,21 @@ function drawNode(nd, M, room) {
   if (mode === 'tree') drawTree(nd, M, s); else drawFrac(nd, M, s, room);
   if (nd.state === 'idle' && s > (mode === 'tree' ? 220 : 120)) expand(nd);
   const n = nd.kids.length;
-  if (!n) return;
-  const croom = n > 1 ? fracSpread(n)/(n-1) : 3;
+  if (!n) { if (mode === 'frac' && /idle|queued|loading/.test(nd.state)) { ghost(mul(M, GBIG), s*0.75); ghost(mul(M, GSMALL), s*0.64); } return; }
+  const croom = n > 1 ? 1.3 : 3;
   for (const c of nd.kids) { const CM = mul(M, local(c)); drawNode(c, CM, scl(CM)*croom); }
 }
 function frame() {
   need = false;
   if (anim) stepAnim();
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-  hits = []; drawn = 0;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (mode === 'frac') { ctx.fillStyle = css.frbg; ctx.fillRect(0, 0, W, H); } else ctx.clearRect(0, 0, W, H);
+  hits = []; drawn = 0; deferred = []; gBuckets = [[], [], [], []]; gBudget = 20000;
   // Start drawing a few levels above the anchor so the surrounding branches stay visible.
   let r = anchor, M = cam;
   for (let i = 0; i < 60 && r.parent; i++) { const PM = mul(M, inv(local(r))); if (scl(PM) > 3e6) break; r = r.parent; M = PM; }
   drawNode(r, M, 99);
+  if (mode === 'frac') { flushGhosts(); const placed = [{x:0, y:0, w:W, h:$('hdr').offsetHeight}]; deferred.sort((a, b) => b.s - a.s).forEach(d => d.run(placed)); }
   if (anim || queue.length || active) req();
 }
 // Keep the camera anchored to a node near the view so deep zooms stay numerically precise.
@@ -489,7 +536,7 @@ function reanchor() {
       for (const c of anchor.kids) {
         const M = mul(cam, local(c)), cs = scl(M); if (cs < 40 || cs <= bs) continue;
         const q = ap(inv(M), W/2, H/2);
-        const inside = mode === 'tree' ? (q[0] >= 0 && q[0] <= 3.4 && q[1] >= -0.5 && q[1] <= 0.5) : Math.hypot(q[0], q[1]) < 3.6;
+        const inside = mode === 'tree' ? (q[0] >= 0 && q[0] <= 3.4 && q[1] >= -0.5 && q[1] <= 0.5) : Math.hypot(q[0] - FB.cx, q[1] - FB.cy) < FB.r;
         if (inside) { best = c; bm = M; bs = cs; }
       }
       if (best) { anchor = best; cam = bm; continue; }
@@ -514,7 +561,13 @@ function fitCam(nd) {
   const v = viewBox();
   let ang = 0, s, cx, cy;
   if (mode === 'tree') { const wide = nd.kids.length || nd.state === 'idle' ? 1.5 : 1.08; s = Math.min(v.w/(wide + 0.06), v.h/1.04)*0.94; cx = wide/2 - 0.03; cy = 0; }
-  else { ang = -Math.PI/2 + angleSum(nd); s = Math.min(v.w, v.h)/3.2; cx = 1.1; cy = 0; }
+  else {
+    ang = -Math.PI/2 + angleSum(nd);
+    const b = nd.kids.length || /idle|queued|loading/.test(nd.state) ? [FB.x0, FB.x1, FB.y0, FB.y1] : [-0.3, 1.5, -0.5, 0.5];
+    const R = [Math.cos(ang), Math.sin(ang), -Math.sin(ang), Math.cos(ang), 0, 0], e = [Infinity, -Infinity, Infinity, -Infinity];
+    for (const [x, y] of [[b[0], b[2]], [b[0], b[3]], [b[1], b[2]], [b[1], b[3]]]) { const q = ap(R, x, y); e[0] = Math.min(e[0], q[0]); e[1] = Math.max(e[1], q[0]); e[2] = Math.min(e[2], q[1]); e[3] = Math.max(e[3], q[1]); }
+    s = Math.min(v.w/(e[1] - e[0]), v.h/(e[3] - e[2]))*0.94; cx = (b[0] + b[1])/2; cy = (b[2] + b[3])/2;
+  }
   const M = [Math.cos(ang)*s, Math.sin(ang)*s, -Math.sin(ang)*s, Math.cos(ang)*s, 0, 0];
   const p = ap(M, cx, cy); M[4] = v.x + v.w/2 - p[0]; M[5] = v.y + v.h/2 - p[1];
   return M;
