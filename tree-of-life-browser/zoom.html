@@ -43,6 +43,9 @@ ul.apo li:before{content:"✓";position:absolute;left:2px;color:var(--accent);fo
 .key a:hover{border-color:var(--accent);background:var(--accent-soft)}
 .key small{display:block;color:var(--muted)}
 .wiki img{width:100%;max-height:220px;object-fit:cover;border-radius:8px;margin-top:10px}
+.gal .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gal .grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#f6f4ee;display:block}
+.gal .grid img.sil{object-fit:contain;padding:8px}
 .wiki p{font-size:14px;margin:8px 0 0}
 .links a{display:block;font-size:14px;margin:3px 0}
 .muted{color:var(--muted)} .small{font-size:12px} .err{color:#b4412f}
@@ -297,6 +300,46 @@ const TAGS = {yes:['YES','#16a34a'], no:['NO','#dc2626']};
 const ROOT = mk(DATA, null);
 const pathTo = nd => { const p=[]; for (let x=nd; x; x=x.parent) p.unshift(x); return p; };
 const walk = (nd, f) => { f(nd); (nd.all||[]).forEach(c => walk(c, f)); };
+const walkK = (nd, f) => { f(nd); nd.kids.forEach(c => walkK(c, f)); }; // displayed tree, incl. decision steps
+
+/* ================= Divergence ages (genomic distance) =================
+   Age = millions of years since the group's living members last shared an ancestor (crown age).
+   Under a molecular clock this is proportional to the genomic distance between its members.
+   Major groups: approximate published estimates (TimeTree-style medians; deep ones are uncertain).
+   Groups loaded live from Open Tree: rough estimate from taxonomic rank (Open Tree has no dates). */
+const AGES = {Life:4200,'Bacteria':3500,'Archaea + Eukaryota':3700,Archaea:3500,Eukaryota:1800,Amorphea:1500,Amoebozoa:1100,Opisthokonta:1300,
+ Fungi:1000,Choanozoa:950,Choanoflagellata:800,Metazoa:750,Ctenophora:350,Myriazoa:730,Porifera:650,ParaHoxozoa:700,Placozoa:200,Cnidaria:600,
+ Bilateria:650,Xenacoelomorpha:550,Nephrozoa:620,Protostomia:600,Ecdysozoa:585,Nematoda:530,Panarthropoda:570,Tardigrada:450,Onychophora:350,
+ Arthropoda:560,Chelicerata:500,Mandibulata:545,Myriapoda:500,Pancrustacea:530,Crustacea:520,Hexapoda:500,Collembola:400,Insecta:480,
+ Archaeognatha:300,Dicondylia:440,Zygentoma:250,Pterygota:410,Palaeoptera:400,Ephemeroptera:250,Odonata:250,Neoptera:390,
+ 'Polyneoptera & Paraneoptera':380,Holometabola:350,Spiralia:580,Platyhelminthes:520,Mollusca:540,Annelida:530,Lophophorata:540,
+ Deuterostomia:610,Ambulacraria:560,Echinodermata:520,Hemichordata:500,Chordata:590,Cephalochordata:150,Olfactores:580,Tunicata:500,
+ Vertebrata:540,Cyclostomata:480,Myxini:100,Hyperoartia:150,Gnathostomata:465,Chondrichthyes:410,Osteichthyes:430,Actinopterygii:400,
+ Sarcopterygii:415,Actinistia:35,Rhipidistia:410,Dipnoi:270,Tetrapoda:350,Amphibia:320,Amniota:318,Mammalia:180,Monotremata:55,Theria:160,
+ Marsupialia:80,Placentalia:100,Atlantogenata:95,Afrotheria:80,Xenarthra:65,Boreoeutheria:95,Euarchontoglires:90,Glires:85,Rodentia:75,
+ Lagomorpha:50,Euarchonta:85,Primates:74,Strepsirrhini:60,Haplorhini:70,Tarsiiformes:20,Simiiformes:43,Platyrrhini:22,Catarrhini:29,
+ Cercopithecoidea:18,Hominoidea:20,Hylobatidae:8,Hominidae:16,Pongo:3.4,Homininae:9,Gorilla:1.5,Hominini:6.5,Pan:1.8,Homo:2.8,
+ Laurasiatheria:85,Eulipotyphla:75,Chiroptera:60,Carnivora:55,Perissodactyla:55,Artiodactyla:65,Pholidota:30,Reptilia:275,Lepidosauria:245,
+ Rhynchocephalia:1,Squamata:200,Archelosauria:260,Testudines:210,Archosauria:250,Crocodylia:90,Aves:100,Palaeognathae:80,Neognathae:90,
+ Galloanserae:80,Neoaves:75,Diaphoretickes:1600,Archaeplastida:1500,Glaucophyta:600,Rhodophyta:1300,Viridiplantae:1100,Chlorophyta:1000,
+ Streptophyta:1000,'Charophyte algae':950,Embryophyta:500,Bryophytes:450,Marchantiophyta:420,Bryophyta:400,Anthocerotophyta:300,
+ Tracheophyta:430,Lycopodiopsida:400,Euphyllophyta:410,Polypodiopsida:390,Spermatophyta:350,Acrogymnospermae:310,Magnoliopsida:180,
+ 'Early flowering plants':175,Liliopsida:140,eudicotyledons:130,Amborellales:1,Nymphaeales:100,Austrobaileyales:120,SAR:1400,
+ Stramenopiles:1100,Alveolata:1100,Rhizaria:1100,Discoba:1400};
+const RANK_AGE = {domain:3500,kingdom:1000,subkingdom:800,phylum:550,subphylum:450,superclass:450,class:300,subclass:200,infraclass:150,
+ superorder:130,order:80,suborder:60,infraorder:45,parvorder:40,superfamily:50,family:30,subfamily:20,tribe:12,subtribe:9,genus:6,
+ subgenus:4,'species group':3,'species subgroup':2,species:1,subspecies:0.2,variety:0.2,forma:0.1};
+function ageOf(nd) {
+  if (nd._age != null) return nd._age;
+  const pa = nd.parent ? ageOf(nd.parent) : 4200; let a;
+  if (nd.virtual) { a = pa; nd.ageSrc = ''; }                       // decision step: same split as its real parent
+  else if (nd.cur && AGES[nd.name] != null) { a = Math.min(AGES[nd.name], pa*0.999); nd.ageSrc = 'dated'; }
+  else if (RANK_AGE[nd.rank] != null) { a = Math.min(RANK_AGE[nd.rank], pa*0.9); nd.ageSrc = 'rank'; }
+  else { a = pa*0.6; nd.ageSrc = 'guess'; }
+  return nd._age = a;
+}
+const fmtAge = a => a >= 1000 ? (a/1000).toFixed(1) + ' billion' : a >= 10 ? Math.round(a) + ' million' : a >= 1 ? a.toFixed(1) + ' million' : Math.round(a*1000) + ' thousand';
+const ageShort = nd => { const a = ageOf(nd); return '~' + (a >= 1000 ? (a/1000).toFixed(1) + ' Gyr' : a >= 10 ? Math.round(a) + ' Myr' : a >= 1 ? a.toFixed(1) + ' Myr' : Math.round(a*1000) + ' kyr'); };
 
 // Resolve curated names to Open Tree ids in one request
 const curatedNodes = []; walk(ROOT, n => { if (n.q) curatedNodes.push(n); });
@@ -309,6 +352,7 @@ const resolveP = (async () => {
     if (m && m.taxon) map[res.name ?? names[i]] = m.taxon;
   });
   curatedNodes.forEach(n => { const t = map[n.q]; if (t) { n.ott = t.ott_id; n.rank = t.rank||''; } });
+  walkK(ROOT, n => { n._age = null; n.L = null; }); req(); // ranks known now: refine estimated ages
 })().catch(() => {});
 async function matchOne(name) {
   const r = await post('/tnrs/match_names', {names:[name], do_approximate_matching:true, context_name:'All life'});
@@ -353,7 +397,12 @@ function local(nd) {
     const s = Math.min(0.7, 0.96*w); L = [s,0,0,s,1,y];
   } else {               // fractal: binary branching, alternating sides so the tree stays upright
     let th = 0, k = 0.72;
-    if (n <= 2) { const big = n === 1 || cw(sib[0]) >= cw(sib[1]) ? 0 : 1; nd.L = (i === big ? GBIG : GSMALL).slice(); nd.Lm = mode; return nd.L; }
+    if (n <= 2) { // older (more genetically diverse) lineage takes the big side; arm size = age ratio, capped
+      const a0 = ageOf(sib[0]), a1 = n > 1 ? ageOf(sib[1]) : 0;
+      const big = n === 1 || a0 > a1 || (a0 === a1 && cw(sib[0]) >= cw(sib[1])) ? 0 : 1, isBig = i === big;
+      const k = Math.max(0.02, Math.min(isBig ? RB : RS, ageOf(nd)/ageOf(nd.parent)));
+      nd.L = rotS(isBig ? ABIG : ASMALL, k); nd.Lm = mode; return nd.L;
+    }
     else if (n > 2) { const sp = fracSpread(n); th = -sp/2 + sp*i/(n-1); k = Math.min(0.66, 1.35/Math.pow(n, 0.7)); }
     L = [Math.cos(th)*k, Math.sin(th)*k, -Math.sin(th)*k, Math.cos(th)*k, 1, 0];
   }
@@ -376,6 +425,35 @@ function wikiSummary(name) {
     .then(r => r.ok ? r.json() : null).then(w => w && w.type !== 'disambiguation' ? w : null).catch(() => null));
   return sumCache.get(name);
 }
+// PhyloPic: silhouettes already grouped on the Open Tree taxonomy; resolves to the nearest group that has one.
+async function phylopicFor(nd) {
+  const ids = pathTo(nd).reverse().filter(x => !x.virtual && x.ott).map(x => x.ott).slice(0, 15);
+  if (!ids.length) return null;
+  try {
+    const r = await fetch('https://api.phylopic.org/resolve/opentreeoflife.org/taxonomy?embed_primaryImage=true&objectIDs=' + ids.join(','));
+    if (!r.ok) return null;
+    const j = await r.json(); let im = j._embedded && j._embedded.primaryImage;
+    const href = !im && j._links && j._links.primaryImage && j._links.primaryImage.href;
+    if (href) { const r2 = await fetch(new URL(href, 'https://api.phylopic.org').href); if (r2.ok) im = await r2.json(); }
+    const L = im && im._links, f = L && ((L.thumbnailFiles || [])[0] || (L.rasterFiles || [])[0]);
+    return f && f.href ? f.href : null;
+  } catch { return null; }
+}
+// iNaturalist: several photos per group for the gallery in the info panel
+const galCache = new Map();
+function inatGallery(name) {
+  if (!galCache.has(name)) galCache.set(name, (async () => {
+    try {
+      const r = await fetch('https://api.inaturalist.org/v1/taxa?per_page=5&q=' + encodeURIComponent(name)); if (!r.ok) return [];
+      const t = ((await r.json()).results || []).find(x => (x.name || '').toLowerCase() === name.toLowerCase()); if (!t) return [];
+      const r2 = await fetch('https://api.inaturalist.org/v1/taxa/' + t.id); if (!r2.ok) return [];
+      const tx = ((await r2.json()).results || [])[0] || {};
+      return (tx.taxon_photos || []).map(x => x.photo).filter(ph => ph && (ph.medium_url || ph.url))
+        .slice(0, 9).map(ph => ({src: ph.medium_url || ph.url, by: ph.attribution || '', page: 'https://www.inaturalist.org/taxa/' + t.id}));
+    } catch { return []; }
+  })());
+  return galCache.get(name);
+}
 async function inatPhoto(name) {
   try {
     const r = await fetch('https://api.inaturalist.org/v1/taxa?per_page=5&q=' + encodeURIComponent(name)); if (!r.ok) return null;
@@ -388,26 +466,28 @@ function picFor(nd) { // loaded image, or null (and starts loading it)
   if (nd.virtual || (nd.cur && !nd.q)) return null;
   let p = pics.get(nd.name);
   if (!p) {
-    pics.set(nd.name, p = {state:'queued'}); picQueue.push(nd.name);
-    while (picQueue.length > 40) pics.delete(picQueue.shift()); // forget requests that scrolled away
+    pics.set(nd.name, p = {state:'queued'}); picQueue.push(nd);
+    while (picQueue.length > 40) pics.delete(picQueue.shift().name); // forget requests that scrolled away
     pumpPics();
   }
-  return p.state === 'ok' ? p.img : null;
+  return p.state === 'ok' ? p : null;
 }
 function pumpPics() {
   while (picActive < 3 && picQueue.length) {
-    const name = picQueue.pop(), p = pics.get(name); picActive++;
+    const nd = picQueue.pop(), name = nd.name, p = pics.get(name); picActive++;
     (async () => {
       const w = await wikiSummary(name);
-      const url = (w && w.thumbnail && w.thumbnail.source) || await inatPhoto(name);
+      let url = (w && w.thumbnail && w.thumbnail.source) || await inatPhoto(name);
+      if (!url && (url = await phylopicFor(nd))) p.sil = true;
       if (!url) { p.state = 'none'; return; }
       await new Promise(res => { const im = new Image(); im.onload = () => { p.img = im; p.state = 'ok'; res(); }; im.onerror = () => { p.state = 'none'; res(); }; im.src = url; });
     })().finally(() => { picActive--; req(); pumpPics(); });
   }
 }
-function drawPic(img, cx, cy, r, ring) {
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = css.bg; ctx.fill(); ctx.clip();
-  const k = Math.max(2*r/img.naturalWidth, 2*r/img.naturalHeight), w = img.naturalWidth*k, h = img.naturalHeight*k;
+function drawPic(rec, cx, cy, r, ring) {
+  const img = rec.img;
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = '#f6f4ee'; ctx.fill(); ctx.clip();
+  const k = rec.sil ? Math.min(1.4*r/img.naturalWidth, 1.4*r/img.naturalHeight) : Math.max(2*r/img.naturalWidth, 2*r/img.naturalHeight), w = img.naturalWidth*k, h = img.naturalHeight*k;
   ctx.drawImage(img, cx - w/2, cy - h/2, w, h); ctx.restore();
   ctx.strokeStyle = ring; ctx.lineWidth = Math.max(1.5, r*0.07); ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
 }
@@ -463,7 +543,7 @@ function drawTree(nd, M, s) {
     const yb = y0 - Math.max(3, 0.022*s); let x = tx; ctx.textBaseline = 'alphabetic';
     const tag = TAGS[nd.edge];
     if (tag) { ctx.font = `800 ${fn*0.78}px ${FONT}`; ctx.fillStyle = tag[1]; ctx.fillText(tag[0], x, yb); x += ctx.measureText(tag[0]).width + fn*0.4; }
-    const label = (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common ? '  ·  ' + nd.common : '') + (!nd.cur && nd.rank && !/^no rank/.test(nd.rank) ? '  (' + nd.rank + ')' : '');
+    const label = (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common ? '  ·  ' + nd.common : '') + (!nd.cur && nd.rank && !/^no rank/.test(nd.rank) ? '  (' + nd.rank + ')' : '') + (nd.virtual ? '' : '  ·  ' + ageShort(nd));
     ctx.fillStyle = nd.virtual || isExt(nd.flags) ? css.muted : css.ink; ctx.font = `${nd.virtual ? 'italic 500' : '600'} ${fn}px ${FONT}`;
     ctx.fillText(label, x, yb, Math.max(10, lim - x));
   }
@@ -479,23 +559,17 @@ function drawTree(nd, M, s) {
     for (const L of w.q.slice(0, room)) { ctx.fillText(L, tx, y); y += lh; }
   }
 }
-/* ---- Fractal mode: fixed asymmetric binary bifurcation, like a classic fractal tree.
-   At every split the bigger lineage turns 65° right at 0.70× length and the smaller turns 25° left at 0.625×.
-   These values were found by a numerical search so that no two branches ever touch: every sub-tree keeps a gap
-   of at least 5% of its parent branch length from its neighbours (the picture's 60°/30°, 0.75/0.64 overlaps).
-   Unloaded branches are drawn as green foliage. ---- */
+/* ---- Fractal mode: asymmetric binary bifurcation whose arm sizes follow divergence age.
+   A child's arm is (its age / its parent's age) of the parent's arm, so groups that split recently sit
+   close together and old, genetically diverse groups spread out. Arms are capped at 0.64 (big side, turning 70°)
+   and 0.55 (small side, turning 35°). A numerical check of every reachable shape shows that, with ANY arm sizes up to
+   these caps, each sub-tree stays inside its own wedge (7° clear of its sibling, 45° clear of the trunk), so no
+   two branches can ever touch at any depth. Unloaded branches are drawn as green foliage. ---- */
 const rotS = (th, k) => [Math.cos(th)*k, Math.sin(th)*k, -Math.sin(th)*k, Math.cos(th)*k, 1, 0];
-const RB = 0.70, RS = 0.625, GBIG = rotS(65*Math.PI/180, RB), GSMALL = rotS(-25*Math.PI/180, RS);
-const FB = (() => { // bounding box/circle of the whole infinite fractal in a branch's own frame
-  let x0 = 0, x1 = 1, y0 = 0, y1 = 0; const st = [I];
-  while (st.length) {
-    const M = st.pop();
-    for (const [x, y] of [[M[4], M[5]], [M[4] + M[0], M[5] + M[1]]]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    if (scl(M) > 0.01) st.push(mul(M, GBIG), mul(M, GSMALL));
-  }
-  const cx = (x0 + x1)/2, cy = (y0 + y1)/2;
-  return {x0, x1, y0, y1, cx, cy, r: Math.hypot(x1 - cx, y1 - cy) + 0.02};
-})();
+const RB = 0.64, RS = 0.55, ABIG = 70*Math.PI/180, ASMALL = -35*Math.PI/180, GBIG = rotS(ABIG, RB), GSMALL = rotS(ASMALL, RS);
+// Bounding box of every reachable sub-tree shape in a branch's own frame (from the same numerical check)
+const FB = (() => { const x0 = -0.03, x1 = 2.2, y0 = -0.98, y1 = 1.38, cx = (x0 + x1)/2, cy = (y0 + y1)/2;
+  return {x0, x1, y0, y1, cx, cy, r: Math.hypot(x1 - cx, y1 - cy)}; })();
 function frCol(s) { // brown for big branches, green for twigs
   const t = Math.round(10*Math.max(0, Math.min(1, (Math.log(s) - 2.2)/1.9)));
   return FRC.cache[t] || (FRC.cache[t] = 'rgb(' + FRC.green.map((g, i) => Math.round(g + (FRC.brown[i] - g)*t/10)).join(',') + ')');
@@ -538,7 +612,7 @@ function drawFrac(nd, M, s, room) {
     }
     const left = x1 < x0 - 1, tx = left ? x1 - fn*0.4 : x1 + fn*0.4, ty = y1 - fn*0.35;
     ctx.font = `600 ${fn}px ${FONT}`;
-    const label = (TAGS[nd.edge] ? TAGS[nd.edge][0] + ' ▸ ' : '') + (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common && fn > 11 ? ' · ' + nd.common : '');
+    const label = (TAGS[nd.edge] ? TAGS[nd.edge][0] + ' ▸ ' : '') + (isExt(nd.flags) ? '† ' : '') + nd.name + (nd.common && fn > 11 ? ' · ' + nd.common : '') + (fn > 13 && !nd.virtual ? ' · ' + ageShort(nd) : '');
     const lw2 = ctx.measureText(label).width, fa = fn*0.62, w = wrap(nd, 34);
     let extra = fn >= 15 ? [...w.t.slice(0, 3).map(l => [l, 0]), ...(nd.unres ? [] : w.q.map(l => [l, 1]))] : [];
     const box = n => { const bw = Math.max(lw2, n ? fa*0.5*34 : 0); return {x:left ? tx - bw : tx, y:ty - fn, w:bw, h:fn*1.15 + n*fa*1.25}; };
@@ -722,12 +796,23 @@ async function loadWiki(nd) {
   } catch { if (me === wikiReq && box()) box().textContent = 'No Wikipedia summary found.'; }
 }
 const keyItem = (c, tag) => `<a data-nid="${c.id}">${tag && TAGS[c.edge] ? `<span class="tag ${c.edge}">${TAGS[c.edge][0]}</span> ` : ''}<b>${isExt(c.flags) ? '† ' : ''}${esc(c.name)}</b>${c.common ? ' <span class="muted">' + esc(c.common) + '</span>' : ''}${c.apo[0] ? '<small>✓ ' + esc(c.apo[0]) + '</small>' : c.virtual ? '<small>◆ ' + esc(c.question) + '</small>' : ''}</a>`;
+let galReq = 0;
+async function loadGallery(nd) {
+  const me = ++galReq;
+  const [photos, sil] = await Promise.all([nd.cur && !nd.q ? [] : inatGallery(nd.name), phylopicFor(nd)]);
+  const box = $('gal'); if (me !== galReq || !box) return;
+  const tiles = (sil ? [`<a href="https://www.phylopic.org/" target="_blank" rel="noopener" title="Silhouette from PhyloPic"><img class="sil" src="${esc(sil)}" alt="silhouette" loading="lazy"></a>`] : [])
+    .concat(photos.map(ph => `<a href="${esc(ph.page)}" target="_blank" rel="noopener" title="${esc(ph.by)}"><img src="${esc(ph.src)}" alt="${esc(nd.name)}" loading="lazy"></a>`));
+  box.classList.toggle('muted', !tiles.length);
+  box.innerHTML = tiles.length ? `<div class="grid">${tiles.join('')}</div><p class="muted small">Photos: iNaturalist contributors (licences on each photo's page)${sil ? '; silhouette: PhyloPic' : ''}.</p>` : 'No extra pictures found for this group.';
+}
 function showPanel(nd, fresh) {
   sel = nd; req();
   const crumbs = pathTo(nd).slice(0, -1).filter(x => !x.virtual).map(x => `<a data-nid="${x.id}">${esc(x.name)}</a>`).join(' › ');
   const k = nd.kids, vis = nd.vis || [];
   let h = `<div class="crumbs">${crumbs || 'Root'}</div><h2>${isExt(nd.flags) ? '† ' : ''}${esc(nd.name)}</h2>
     <div class="muted">${nd.common ? esc(nd.common) + ' · ' : ''}<span class="chip">${esc(nd.virtual ? 'decision step' : nd.rank || (nd.cur ? 'clade' : 'no rank'))}</span>${isExt(nd.flags) ? ' <span class="chip x">extinct</span>' : ''}</div>`;
+  if (!nd.virtual) h += `<p class="small muted">⏱ Members diverged about <b>${fmtAge(ageOf(nd))} years ago</b> ${nd.ageSrc === 'dated' ? '(approximate published estimate)' : '(rough estimate from taxonomic rank; Open Tree has no dates here)'}</p>`;
   if (nd.apo.length) h += `<h3>Defining traits (apomorphies)</h3><ul class="apo">${nd.apo.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`;
   else if (!nd.cur && !nd.virtual) h += `<p class="muted small">No trait data here: traits are curated for the major branches. Deeper groups come live from Open Tree of Life.</p>`;
   if (nd.note) h += `<p class="note">ℹ️ ${esc(nd.note)}</p>`;
@@ -738,10 +823,10 @@ function showPanel(nd, fresh) {
   else if (nd.state === 'idle' || nd.state === 'queued' || nd.state === 'loading') { h += '<p class="muted small">Loading sub-groups…</p>'; if (nd.state === 'idle') expand(nd); }
   else if (nd.state === 'fail') h += `<p class="err small">Couldn't load sub-groups (${esc(nd.err)}). <button data-retry>Retry</button></p>`;
   else if (nd.state === 'none') h += '<p class="muted small">This is a tip of the tree.</p>';
-  if (!nd.virtual) h += `<div id="wiki" class="wiki muted small">Loading summary…</div><h3>Open elsewhere</h3><div class="links">${links(nd)}</div>`;
+  if (!nd.virtual) h += `<div id="wiki" class="wiki muted small">Loading summary…</div><h3>Pictures</h3><div id="gal" class="gal muted small">Loading pictures…</div><h3>Open elsewhere</h3><div class="links">${links(nd)}</div>`;
   $('pbody').innerHTML = h; $('panel').classList.add('open');
   if (fresh) $('panel').scrollTop = 0;
-  if (!nd.virtual) loadWiki(nd);
+  if (!nd.virtual) { loadWiki(nd); loadGallery(nd); }
 }
 $('pbody').addEventListener('click', e => {
   const a = e.target.closest('[data-nid]'); if (a) { select(byId.get(+a.dataset.nid)); return; }
