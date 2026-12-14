@@ -1,0 +1,106 @@
+# pharyngeal endoderm: each pouch has its own fate
+@wrap Pharyngeal endoderm : Cortical thymic epithelial cell ; Medullary thymic epithelial cell
+~Thymic epithelial progenitor (third pouch)|FOXN1, PAX9, HOXA3, TBX1||BMP4, FGF from the crest mesenchyme|Ventral third pouch; it pulls in blood progenitors and splits into cortical and medullary epithelium.
+@under Medullary thymic epithelial cell
+  AIRE+ mature mTEC|AIRE, FEZF2, CD80, CCL19|||Shows thousands of body proteins to young T cells so self-reactive ones are deleted.
+  Hassall's corpuscle cell|KRT10, IVL, TSLP|||Concentric whorls of end-stage medullary cells.
+  Thymic tuft cell|POU2F3, DCLK1, TRPM5|||Tuft-like medullary cells that also present self proteins.
+@wrap Pharyngeal endoderm : Parathyroid chief cell
+~Parathyroid primordium (third and fourth pouches)|GCM2, TBX1, MAFB||SHH, BMP4|Dorsal third pouch (lower glands) and fourth pouch (upper glands).
+@under Parathyroid chief cell
+  Parathyroid oxyphil cell|GCM2, PTH (low)|||Mitochondria-packed cells that appear from puberty and increase with age.
+@wrap Pharyngeal endoderm : Thyroid C cell (parafollicular)
+~Ultimobranchial body (fourth pouch)|ASCL1, NKX2-1, HES1|||Fuses with the thyroid and scatters its calcitonin cells between the follicles; recent tracing shows they come from endoderm, not neural crest.
+@wrap Pharyngeal endoderm : Thyroid follicular cell
+~Thyroid diverticulum|NKX2-1, PAX8, HHEX, FOXE1||FGF and BMP from the heart mesoderm|Buds from the floor of the pharynx at the foramen caecum and drops down the neck.
+@under Pharyngeal endoderm
+  Middle ear epithelial cell|SOX2, FOXI3, KRT8|||First pouch: lines the tympanic cavity and auditory tube.
+  Tonsillar crypt epithelial cell|KRT5, KRT19, CXCL14|||Second pouch: reticulated epithelium of the palatine tonsil that samples antigens.
+# oesophagus
+@nest Oesophagus : Oesophageal basal cell > Oesophageal squamous cell
+@chain Oesophageal squamous cell
+~Oesophageal suprabasal cell|KRT4, KRT13, SOX2|TP63 (low)||Layers above the basal cell that flatten as they rise.
+# lung: proximal airway versus distal alveolus
+@wrap Respiratory endoderm (lung bud) : Airway basal cell ; Club (secretory) cell ; Airway multiciliated cell ; Airway goblet cell ; Pulmonary neuroendocrine cell ; Pulmonary ionocyte ; Airway tuft (brush) cell ; Airway submucosal gland serous cell
+~Proximal airway progenitor|SOX2, NKX2-1, TP63 (basal)|SOX9|low WNT, NOTCH|Stalk of each branching bud; makes the trachea, bronchi and bronchioles.
+@wrap Respiratory endoderm (lung bud) : Alveolar type 2 cell ; Alveolar type 1 cell
+~Distal tip progenitor|SOX9, ID2, NKX2-1, ETV5|SOX2|FGF10 from the mesenchyme, WNT, BMP|Tips of the branching tree; later make the alveoli.
+@nest Distal tip progenitor : Alveolar type 2 cell > Alveolar type 1 cell
+@under Distal tip progenitor
+  Respiratory airway secretory cell|SCGB3A2, SFTPB, SCGB1A1|||Human-specific cells of the smallest airways that can turn into alveolar type 2 cells.
+@nest Proximal airway progenitor : Airway basal cell > Club (secretory) cell
+@move Airway multiciliated cell > Club (secretory) cell
+@move Airway goblet cell > Club (secretory) cell
+@move Pulmonary ionocyte > Airway basal cell
+@move Airway tuft (brush) cell > Airway basal cell
+@move Pulmonary neuroendocrine cell > Airway basal cell
+@chain Airway multiciliated cell
+~Deuterosomal cell|DEUP1, FOXN4, MCIDAS, CDC20B|||Pre-ciliated cells that build hundreds of basal bodies at once.
+@wrap Proximal airway progenitor : Airway submucosal gland serous cell
+~Submucosal gland bud|SOX9, SOX2, LTF|||Grows from the surface into the wall of the trachea and bronchi.
+@under Submucosal gland bud
+  Airway submucosal gland mucous cell|MUC5B, BPIFB2|||Mucus for the mucociliary escalator.
+  Airway myoepithelial cell|ACTA2, KRT14, TP63|||Can act as reserve stem cells after injury.
+# stomach: everything from the isthmus stem cell
+@nest Stomach epithelium : Gastric isthmus stem cell > Mucous neck cell > Chief (zymogenic) cell
+@move Parietal cell > Gastric isthmus stem cell
+@move Gastric surface mucous (pit) cell > Gastric isthmus stem cell
+@wrap Stomach epithelium : Gastric G cell ; Enterochromaffin-like cell ; Gastric D cell ; Gastric X/A cell
+~Gastric endocrine progenitor|NEUROG3, ARX, PAX4|||Rare cells that make all stomach hormone cells.
+@move Gastric endocrine progenitor > Gastric isthmus stem cell
+# liver, biliary tree and pancreas
+@wrap Hepatoblast (liver bud) : Periportal hepatocyte ; Pericentral hepatocyte
+~Fetal hepatocyte|HNF4A, ALB, AFP, CEBPA|SOX9|HGF, OSM (from haematopoietic cells), glucocorticoids|Also hosts fetal blood formation until the bone marrow takes over.
+@under Fetal hepatocyte < Pericentral hepatocyte
+  Midlobular hepatocyte|HAMP, IGFBP2, HNF4A|||Zone 2: the main source of new hepatocytes in a healthy liver.
+@wrap Hepatoblast (liver bud) : Cholangiocyte
+~Ductal plate cell|SOX9, HNF1B, ONECUT1, KRT19|HNF4A (low)|NOTCH (JAG1 from portal mesenchyme), TGFβ|Hepatoblasts touching portal veins; they form the intrahepatic bile ducts. JAG1 loss causes Alagille syndrome.
+@under Posterior foregut
+  ~Ventral pancreato-biliary progenitor|SOX17, PDX1, HNF1B, ONECUT1|||The ventral bud that splits into the gallbladder and bile duct versus the ventral pancreas.
+@move Gallbladder epithelial cell > Ventral pancreato-biliary progenitor
+@under Ventral pancreato-biliary progenitor
+  Extrahepatic bile duct cholangiocyte|SOX17, KRT19, CFTR|||Lines the common bile duct.
+  Peribiliary gland cell|PDX1, SOX9, MUC6|||Small glands in the bile duct wall that hold progenitors.
+@wrap Pancreatic progenitor : Pancreatic acinar cell
+~Tip progenitor|PTF1A, CPA1, MYC, GATA4|NKX6-1|NOTCH low|Branch tips; after day 50 they make only acinar cells.
+@wrap Pancreatic progenitor : Pancreatic duct cell ; Islet endocrine progenitor
+~Trunk progenitor (duct–endocrine)|NKX6-1, SOX9, HNF1B, ONECUT1|PTF1A|NOTCH|The trunk of the branching pancreas: ducts or, when NEUROG3 switches on, islet cells.
+@under Pancreatic duct cell
+  Centroacinar cell|SOX9, HES1, ALDH1A1|||Duct cells that reach into the acini.
+@chain Islet endocrine progenitor
+~NEUROG3-high precursor|NEUROG3, NEUROD1, NKX2-2|SOX9||Endocrine cells peel off the trunk one at a time.
+# intestine: stem cell, transit-amplifying cells, then absorptive versus secretory
+@nest Small intestinal epithelium : Intestinal stem cell > Enterocyte
+@move Intestinal goblet cell > Intestinal stem cell
+@move Paneth cell > Intestinal stem cell
+@move Intestinal tuft cell > Intestinal stem cell
+@move M (microfold) cell > Intestinal stem cell
+@move BEST4+ cell > Intestinal stem cell
+@move Enteroendocrine cell > Intestinal stem cell
+@wrap Intestinal stem cell : Enterocyte ; M (microfold) cell ; BEST4+ cell
+~Absorptive progenitor|HES1, NOTCH1, CDX2|ATOH1|NOTCH on (DLL1 and DLL4 from secretory neighbours)|The default choice when NOTCH is on.
+@wrap Intestinal stem cell : Intestinal goblet cell ; Paneth cell ; Intestinal tuft cell ; Enteroendocrine cell
+~Secretory progenitor|ATOH1, DLL1, SPDEF (goblet and Paneth)|HES1|NOTCH off|Chosen when NOTCH is off. Tuft cells need POU2F3 and can form even without ATOH1.
+@wrap Intestinal stem cell : Absorptive progenitor ; Secretory progenitor
+~Transit-amplifying cell|MKI67, MYC, OLFM4 (low)|LGR5 (falling)|WNT falling, BMP rising up the villus|Divides four to five times on the way out of the crypt before choosing a fate.
+@under Intestinal stem cell
+  Brunner gland cell|MUC6, TFF2, PDX1|||Duodenal submucosal glands whose alkaline mucus meets the acid from the stomach.
+@chain Enteroendocrine cell
+~Enteroendocrine progenitor|NEUROG3, NEUROD1, ARX|||Short-lived precursors that choose a hormone as they move up the villus; BMP shifts the choice.
+@nest Colonic epithelium : Colonic stem cell > Colonocyte
+@under Colonic stem cell
+  Colonic goblet cell|MUC2, CLCA1, FCGBP, ZG16|||Twice as common as in the small intestine; build the two-layered colonic mucus.
+  Deep crypt secretory cell|REG4, MUC2, SPINK4|||Sit next to stem cells as Paneth cells do in the small intestine.
+  Colonic enteroendocrine L cell|GCG, PYY, INSL5|||Release GLP-1, PYY and INSL5.
+# urogenital sinus
+@nest Urogenital sinus (cloacal endoderm) : Urothelial basal cell > Urothelial intermediate cell > Umbrella cell
+@wrap Urogenital sinus (cloacal endoderm) : Prostate luminal cell ; Prostate basal cell ; Prostate neuroendocrine cell
+~Prostate bud|NKX3-1, AR, FOXA1, SOX9||androgen via the mesenchyme, FGF10|Buds from the male urogenital sinus under testosterone.
+@nest Prostate bud : Prostate basal cell > Prostate luminal cell
+@move Prostate neuroendocrine cell > Prostate basal cell
+@under Prostate bud
+  Prostate club cell|SCGB1A1, PIGR, MMP7|||Club-like cells of the urethra and proximal prostate ducts.
+@under Urogenital sinus (cloacal endoderm)
+  Bulbourethral gland cell|MUC5B, KRT7, AR|||Cowper's glands: clear mucus before ejaculation.
+  Bartholin gland cell|MUC5B, KRT7|||Female counterpart of the bulbourethral glands; lubricate the vestibule.
+  Urethral gland (Littre) cell|MUC5B, KRT7|||Mucous glands along the penile urethra.

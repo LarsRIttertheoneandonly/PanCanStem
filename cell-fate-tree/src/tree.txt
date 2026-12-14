@@ -1,0 +1,783 @@
+@r Zygote (totipotent)|DUX4, ZSCAN4, TPRX1, LEUTX, KLF17, ZNF280A|maternal mRNAs (degraded)|None required: maternal proteins and mRNAs drive the first divisions|Fertilised egg. Totipotent: gives the whole embryo and every extraembryonic tissue. Human zygotic genome activation happens at the 4–8-cell stage (day 2–3).
+  ~2-cell embryo|DUX4, ZSCAN4, KLF17 (minor genome activation)|||First cleavage, about 30 hours after fertilisation. The embryo still runs on the egg's stored mRNA (NLRP5, OOEP, KHDC3L, TLE6).
+    ~4-cell embryo|DUX4, LEUTX, TPRX1, ZSCAN4|maternal mRNA (cleared by BTG4)||Day 2. Blastomeres are still equivalent; DUX4 and LEUTX start the main wave of zygotic genes.
+      ~8-cell embryo (major genome activation)|KLF17, DPPA3, TPRX1, ZSCAN4, TEAD4|DUX4||Day 3: the embryo's own genome takes over. Next the cells flatten against each other (compaction) and become polarised.
+        ~Morula (compaction)|CDH1, TEAD4, YAP1 (nuclear in outer cells), GATA3 (outer cells)||Apical polarity (PARD6, aPKC) switches Hippo off in outer cells; Hippo (LATS1/2) stays on in inner cells|Day 3–4. The first decision is positional: outer polarised cells vs inner apolar cells.
+          @x Trophectoderm|GATA3, GATA2, TFAP2C, CDX2, KRT7, KRT18, TEAD4|POU5F1, NANOG, SOX2|Nuclear YAP1–TEAD4 (Hippo off), EGF, FGF|Outer layer of the blastocyst (day 5). In humans GATA3 comes on before CDX2. Gives every trophoblast cell of the placenta.
+            ~Polar trophectoderm|CDX2, GATA3, TFAP2C, NR2F2, KRT7|POU5F1, NANOG|HIPPO pathway off (YAP1–TEAD4 on), FGF4 from the inner cell mass|The trophectoderm touching the inner cell mass. In humans it attaches to the uterine wall first, around day 7.
+              ~Primitive syncytium|CGB3, ERVW-1, GCM1||cAMP|Invasive syncytium of implantation (day 7–9); its lacunae become the intervillous space.
+              ~Cytotrophoblast shell (primary cytotrophoblast)|TP63, TEAD4, ELF5, EGFR|||Single trophoblast cells under the primitive syncytium. From day 12 they push into it as the first villi and keep making syncytium and invasive trophoblast.
+                *Villous cytotrophoblast|TP63, TEAD4, ELF5, ITGA6, EGFR, CDH1, MKI67|HLA-G|EGF, HGF, WNT (R-spondin), FGF|Proliferative progenitor layer beneath the syncytium; source of all later trophoblast.
+                  Trophoblast stem cell|TP63, ELF5, TEAD4, ITGA6, LRP2|HLA-G, CGB3|EGF, WNT activation, TGF-β inhibition (in vitro)|Self-renewing villous cytotrophoblast; can be grown as human trophoblast stem cell lines.
+                  Villous syncytiotrophoblast|CGB3, PSG4, CYP19A1, GH2, CSH1 (placental lactogen), LEP, LGALS13|TP63|cAMP, IGF2, hCG|Covers the floating villi for the rest of pregnancy.
+                  *Cell column trophoblast|ITGA5, NOTCH1, MKI67, HLA-G (low)|ITGA6|NOTCH1, EGF|Proliferating base of the anchoring villi.
+                    *Extravillous trophoblast (EVT)|HLA-G, ITGA5, ITGA1, MMP2, ASCL2, NOTCH1, TFAP2A, ERBB2|ITGA6, TP63, ELF5, CDH1|TGF-β, NOTCH1, WNT switched off, EGF|Leaves anchoring villi through cell columns and invades the uterus; HLA-G lets it escape maternal immune attack.
+                      *Interstitial EVT|HLA-G, PAPPA2, ITGA1, PRG2, AOC1, ERBB2||TGF-β, decidual NK cell signals (XCL1, CSF1)|Invades decidua and inner myometrium.
+                        Placental bed giant cell|HLA-G, KRT7, ERVW-1|MKI67|TGF-β|Multinucleated EVT deep in the placental bed.
+                      Endovascular EVT|HLA-G, NCAM1, PECAM1, VCAM1, CDH5|CDH1|Hypoxia, NO, VEGF|Replaces spiral artery endothelium so the arteries widen (vascular mimicry); shallow invasion is linked to pre-eclampsia.
+                      Endoglandular EVT|HLA-G, MMP2||TGF-β|Opens uterine glands into the intervillous space (histiotrophic nutrition).
+                      Endolymphatic EVT|HLA-G, ITGA1|||Extravillous trophoblast that invades uterine lymphatic vessels, a route described alongside the vascular and glandular ones.
+            ~Mural trophectoderm|CDX2, GATA3, KRT7|POU5F1|HIPPO pathway off (YAP1–TEAD4 on)|The trophectoderm on the far side of the blastocoel; it implants last and ends up in the fetal membranes.
+              Chorion laeve trophoblast|KRT7, HLA-G, PAPPA2|||Trophoblast of the smooth chorion in the fetal membranes, where the villi regress in the third month.
+          Inner cell mass|POU5F1, NANOG, SOX2, GATA6, KLF4, SALL4|CDX2, GATA3|Hippo on (LATS1/2), FGF4 (weaker role in humans), NODAL|Early ICM cells co-express NANOG and GATA6, then sort out in a salt-and-pepper choice.
+            @x Hypoblast (primitive endoderm)|GATA6, GATA4, SOX17, SOX7, PDGFRA, HNF1B, FOXA2, COL4A1, LAMA1|NANOG, POU5F1, SOX2|FGF4→FGFR1/2→MEK–ERK, PDGFA, BMP|Ventral layer of the bilaminar disc. In human embryos blocking FGF only partly blocks hypoblast.
+              Anterior hypoblast (AVE-like)|HHEX, CER1, LEFTY1, LEFTY2, OTX2, DKK1|NODAL (in neighbours)|Secretes NODAL and WNT antagonists (CER1, LEFTY, DKK1)|Signalling centre that keeps the anterior epiblast neural and places the primitive streak at the posterior end.
+              ~Parietal (primary) yolk sac endoderm|SPARC, LAMB1, THBD, SNAI1, PTHLH||PTHrP|Lines the primary yolk sac (Heuser's membrane).
+              Visceral (secondary) yolk sac endoderm|AFP, APOA1, APOA2, APOB, TTR, HNF4A, FGA, TF||HNF4A programme, BMP2|Makes serum proteins and nutrients before the fetal liver works; the yolk sac regresses by week 10.
+            Epiblast (naive pluripotent)|POU5F1, NANOG, SOX2, PRDM14, TDGF1, NODAL, GDF3, DPPA3, KLF17, DNMT3L|GATA6, GATA4, SOX17|NODAL/Activin→SMAD2/3, FGF2→ERK (primed), LIF–STAT3 (naive; minor in human), WNT low|Pluripotent founder of the fetus, amnion and germ line (the in vivo counterpart of human ES cells).
+              ~Formative epiblast|OTX2, SOX3, DNMT3B, POU3F1|KLF17, DPPA3, DPPA5|FGF, NODAL|Right after implantation (days 8–10): naive genes switch off and the cells become able to make germ cells and germ layers.
+                ~Primed epiblast (embryonic disc)|OTX2, SOX2, POU5F1, ZIC2, SOX11|KLF4, KLF17, DPPA3, TFCP2L1|FGF2, NODAL, ACTIVIN, WNT3 at the posterior end|The flat epiblast disc of week 2, ready to gastrulate. Human "primed" stem cells in the lab match this stage.
+                  @e Ectoderm|SOX2, OTX2, SOX3, ZIC2, ZIC3, CDH1, TFAP2A|TBXT, MIXL1, EOMES, POU5F1|BMP antagonists (NOG, CHRD, FST)→neural; high BMP4→surface ectoderm; WNT+FGF+intermediate BMP→neural plate border|Epiblast cells that stay in the top layer during gastrulation (week 3).
+                    Neural plate (neuroectoderm)|SOX1, PAX6, SOX2, OTX2, ZNF521, NES, HES5, GBX2 (posterior)|POU5F1, NANOG, TFAP2A|Dual SMAD inhibition (NOG, CHRD), FGF; then head–tail axis (WNT, FGF, RA) and back–belly axis (SHH ventral, BMP/WNT dorsal)|Folds into the neural tube in week 4.
+                      ~Neural tube (neurulation)|SOX1, SOX2, PAX6, NES, CDH2|CDH1, POU5F1|SHH from the floor plate, BMP and WNT from the roof plate, RA and FGF along the axis|The plate folds into a tube (days 22–28). Gradients now give every cell a position from front to back and from top to bottom.
+                        Radial glia (neural stem cell)|PAX6, SOX2, HES1, HES5, NES, FABP7, VIM, FOXG1 (forebrain), EMX2|NEUROG2, ASCL1 (high)|NOTCH, FGF2, EGF, SHH, WNT|Polarised progenitors that build the CNS. Outer radial glia (HOPX, PTPRZ1) expand the human cortex.
+                          Forebrain (prosencephalon)|NEUROG2, NEUROD1, TBR1, TUBB3, RBFOX3, MAP2|HES1, HES5, SOX2|NOTCH low (DLL1 lateral inhibition), BDNF, NT3|Telencephalon and diencephalon.
+                            ~Pallium (dorsal telencephalon)|FOXG1, EMX1, EMX2, PAX6, LHX2|GSX2, NKX2-1|WNT and BMP from the cortical hem, FGF8 from the front|The roof of the telencephalon; its radial glia make every excitatory neuron of the cortex and hippocampus.
+                              ~Intermediate progenitor (cortex)|EOMES, NEUROG2, NEUROD1|PAX6|NOTCH off|Transit cells that divide once or twice before becoming neurons, multiplying the output of each radial glial cell.
+                                Cortical pyramidal neuron|TBR1, SATB2, BCL11B, FEZF2, NEUROD2, SLC17A7, EMX1|PAX6, EOMES|NOTCH low, WNT, BDNF|Excitatory projection neurons of layers II–VI, born via EOMES+ intermediate progenitors.
+                                  Layer 6 corticothalamic neuron|TBR1, FOXP2, SYT6|SATB2||Born first, deepest layer; sends axons back to the thalamus.
+                                  Layer 5 extratelencephalic neuron|BCL11B (CTIP2), FEZF2, POU3F1|SATB2, TBR1||Projects to brainstem and spinal cord; includes the giant Betz cells of the motor cortex.
+                                  Von Economo neuron|FEZF2, BCL11B, SLC18A2|||Large spindle-shaped layer 5 neurons of the anterior cingulate and insula, found in humans, great apes, whales and elephants.
+                                  Layer 4 spiny stellate neuron|RORB, SATB2|BCL11B||Star-shaped receivers of thalamic input in sensory cortex.
+                                  Layer 2/3 intratelencephalic neuron|CUX2, SATB2, LAMP5, POU3F2|BCL11B, FEZF2||Born last; link cortical areas with each other and across the corpus callosum.
+                              Hippocampal granule cell|PROX1, NEUROD1, CALB1, LHX2|EMX1 (later)|WNT and BMP from the cortical hem, NOTCH|Dentate gyrus neurons; adult neurogenesis in humans is debated.
+                              Hippocampal CA pyramidal neuron|NEUROD6, ZBTB20, SLC17A7|PROX1|WNT from the cortical hem|CA1–CA3 memory circuit.
+                              ~Outer radial glia|HOPX, PTPRZ1, TNC, FAM107A||LIF–STAT3, PDGFD|A second germinal layer that is huge in humans; it makes most upper-layer neurons and later astrocytes.
+                              ~Cajal–Retzius cell|RELN, TP73, LHX1, CALB2|||Early neurons from the cortical hem; their Reelin tells migrating neurons where to stop. Most die after birth.
+                            ~Subpallium (ganglionic eminences)|FOXG1, GSX2, ASCL1, DLX1, DLX2|PAX6, EMX1|SHH from below, FGF8|The floor of the telencephalon: makes the striatum and the GABA interneurons that migrate up into the cortex.
+                              ~Medial ganglionic eminence|NKX2-1, LHX6, SOX6|GSX2|high SHH|Makes PV and SST interneurons, pallidal and basal forebrain neurons, and the first oligodendrocytes.
+                                Cortical interneuron (PV and SST)|NKX2-1, LHX6, DLX1, DLX2, GAD1, GAD2, SST, PVALB|PAX6|SHH (medial ganglionic eminence), FGF8|Migrate tangentially into the cortex.
+                                  PV basket cell|PVALB, KCNC1, TAC1|SST||Fast-spiking cells that wrap pyramidal cell bodies and pace gamma rhythms.
+                                  Chandelier cell|PVALB, UNC5B, PTHLH|||Synapse only on the axon start of pyramidal neurons.
+                                  SST Martinotti cell|SST, CALB2, CHRNA2|PVALB||Inhibit the far dendrites of pyramidal neurons in layer 1.
+                                Globus pallidus neuron|NKX2-1, LHX6, PVALB, NPAS1|||GABA neurons of the pallidum in the basal ganglia loops.
+                                Basal forebrain cholinergic neuron|ISL1, LHX8, GBX2, CHAT||NGF|Supplies the cortex with acetylcholine for attention and memory; lost early in Alzheimer's disease.
+                                Striatal cholinergic interneuron|LHX6, LHX8, ISL1, CHAT|||Large, constantly firing interneurons of the striatum.
+                              ~Caudal ganglionic eminence|NR2F2, SP8, PROX1|NKX2-1, LHX6||Source of VIP, LAMP5 and other upper-layer interneurons.
+                                Cortical interneuron (VIP and LAMP5)|NR2F2, SP8, PROX1, VIP, LAMP5, GAD1|NKX2-1|Low SHH (caudal ganglionic eminence)|Disinhibitory interneurons.
+                                  VIP interneuron|VIP, CALB2, CCK|PVALB, SST||Inhibit other interneurons, releasing the brake on pyramidal neurons.
+                                  LAMP5 neurogliaform cell|LAMP5, NDNF|||Release GABA into the space around them for slow, broad inhibition.
+                              ~Lateral ganglionic eminence|GSX2, ISL1, EBF1, SP8|NKX2-1|moderate SHH, RA|Makes the striatum's medium spiny neurons and, via the rostral migratory stream, olfactory bulb interneurons.
+                                Striatal medium spiny neuron|GSX2, DLX5, FOXP1, EBF1, PPP1R1B, DRD1, DRD2, PENK|NKX2-1|SHH, retinoic acid|Main striatal neuron; D1 direct and D2 indirect pathways (lost in Huntington disease).
+                                  D1 medium spiny neuron (direct pathway)|DRD1, TAC1, PDYN, EBF1|DRD2, PENK|dopamine excites it|Projects to the substantia nigra: the "go" pathway of the basal ganglia.
+                                  D2 medium spiny neuron (indirect pathway)|DRD2, PENK, ADORA2A, SP9|DRD1, TAC1|dopamine inhibits it|Projects to the globus pallidus: the "no-go" pathway.
+                                Olfactory bulb interneuron|SP8, PAX6, DLX2, TH, GAD1|NKX2-1|SHH, retinoic acid|Granule and periglomerular cells.
+                                  Olfactory bulb granule cell|SP8, GAD1, CALB2 (some)|||Axonless interneurons that sharpen odour signals.
+                                  Periglomerular cell|TH, CALB2, SP8|||Small interneurons around the glomeruli where the smell nerves arrive.
+                            ~Diencephalon|OTX2, SIX3, GBX2 (thalamus), NKX2-1 (hypothalamus)|FOXG1|SHH from the zona limitans and the floor, WNT|Thalamus, prethalamus, hypothalamus, eye stalk, pineal and posterior pituitary.
+                              Thalamic relay neuron|GBX2, LHX2, TCF7L2, SLC17A6|PAX6|SHH from the zona limitans, FGF8|Relays sensory input to the cortex.
+                              Thalamic reticular neuron|GAD1, PVALB, DLX2, SP9|||GABA neurons from the prethalamus that gate thalamic traffic to the cortex.
+                              ~Hypothalamus|NKX2-1, RAX, SIX3, OTP, SIM1|FOXG1|SHH, BMP7, FGF10|Runs hormones, temperature, hunger, thirst and sleep.
+                                Hypothalamic magnocellular neuron|OTP, SIM1, POU3F2, AVP, OXT, CRH|NKX2-1|SHH, BMP, WNT|Vasopressin, oxytocin, CRH.
+                                  Oxytocin neuron|OXT, SIM1, OTP|AVP||Milk let-down, labour contractions, social bonding.
+                                  Vasopressin neuron|AVP, SIM1, OTP|OXT||Antidiuretic hormone: tells the kidney to save water.
+                                Arcuate POMC and AgRP neuron|NKX2-1, ISL1, NR5A2, POMC, AGRP, NPY|OTP|SHH, leptin, insulin|Hunger and satiety.
+                                  POMC neuron|POMC, CARTPT, NR5A2|AGRP|leptin excites it|Signals fullness.
+                                  AgRP/NPY neuron|AGRP, NPY|POMC|ghrelin excites it|Drives hunger.
+                                Pituicyte (posterior pituitary)|NKX2-1, LHX2, RAX, GFAP||FGF10, BMP|Glial cell of the neurohypophysis.
+                                Tanycyte|RAX, DIO2, VIM, FGF10||TSH, FGF|Lines the third ventricle; metabolic sensing.
+                                Parvocellular neuroendocrine neuron|CRH, TRH, GHRH, SST, OTP|||Release hormones into the portal vessels that steer the anterior pituitary.
+                                Orexin (hypocretin) neuron|HCRT, LHX9|||Lateral hypothalamus; keep you awake. Losing them causes narcolepsy.
+                                Suprachiasmatic clock neuron|VIP, AVP, SIX6, LHX1||light signals from the retina|The master 24-hour clock.
+                              Pinealocyte|CRX, OTX2, PAX6, TPH1, AANAT, ASMT||Norepinephrine from sympathetic nerves (cAMP)|Makes melatonin.
+                              ~Optic vesicle|RAX, PAX6, SIX3, LHX2|FOXG1|FGF from the surface ectoderm, BMP, SHH at the stalk|An outpocketing of the diencephalon that meets the surface ectoderm and folds into the optic cup.
+                                Optic cup (retinal progenitor)|RAX, SIX3, SIX6, LHX2, PAX6, VSX2, SOX2|MITF (in neural retina)|FGF (neural retina), BMP/WNT/TGF-β (pigment epithelium), SHH, IGF|Outgrowth of the diencephalon in week 4.
+                                  ~Neural retina progenitor|VSX2, PAX6, RAX, SIX6, SOX2|MITF|FGF from the lens side|Inner layer of the optic cup; becomes the light-sensing retina.
+                                    ~Early retinal progenitor|ATOH7, FOXN4, OTX2, VSX2|||First wave of retinal birth: ganglion cells, cones, horizontal and amacrine cells.
+                                      Retinal ganglion cell|ATOH7, POU4F2, ISL1, RBPMS, SNCG|VSX2|SHH, NOTCH low|First-born retinal neuron; axons form the optic nerve (lost in glaucoma).
+                                      Cone photoreceptor|CRX, THRB, RXRG, OPN1SW, OPN1MW, OPN1LW, ARR3|NRL, NR2E3|Thyroid hormone (T3) picks M/L vs S cones, retinoic acid|Colour vision.
+                                        S cone (blue)|OPN1SW, RXRG|THRB||About one cone in ten; senses short wavelengths.
+                                        M/L cone (green and red)|OPN1MW, OPN1LW, THRB|OPN1SW|thyroid hormone|Sense middle and long wavelengths; the fovea is packed with them.
+                                      Retinal horizontal cell|PTF1A, ONECUT1, LHX1, PROX1|VSX2|NOTCH|Lateral inhibition in the outer retina.
+                                      Retinal amacrine cell|PTF1A, TFAP2A, PROX1, GAD1, SLC6A9|VSX2|NOTCH|Inner retina interneurons.
+                                        Starburst amacrine cell|CHAT, SOX2, MEGF10|||Compute the direction of motion.
+                                        AII amacrine cell|GJD2, PROX1, TFAP2B|||Pass rod signals into the cone pathways.
+                                    ~Late retinal progenitor|ASCL1, VSX2, OTX2, NRL (rods)|ATOH7|NOTCH, SHH from ganglion cells|Second wave: rods, bipolar cells and, last, Müller glia.
+                                      Rod photoreceptor|CRX, NRL, NR2E3, RHO, GNAT1|OPN1SW, THRB|Retinoic acid, taurine|Low-light vision.
+                                      Retinal bipolar cell|VSX2, OTX2, PRKCA, GRM6, CABP5|CRX (low)|CNTF, NOTCH|Photoreceptor-to-ganglion relay.
+                                        Rod bipolar cell|PRKCA, VSX2, ISL1|||Carry rod signals at night.
+                                        Cone bipolar cell|VSX2, VSX1, GRM6 (ON) or GRIK1 (OFF)|||About a dozen types that split the cone image into ON and OFF channels.
+                                      Müller glia|RLBP1, GLUL, SOX9, RAX, VIM, LHX2|ASCL1 (silenced)|NOTCH, LIF, EGF|Radial glia of the retina.
+                                  Retinal pigment epithelium|MITF, OTX2, RPE65, TYR, BEST1, PMEL|VSX2, RAX|BMP, WNT, TGF-β (activin) from surrounding mesenchyme|Feeds photoreceptors; lost in macular degeneration.
+                                  Ciliary and iris pigment epithelium|PAX6, OTX1, MSX1, MITF, AQP1||WNT, BMP at the retinal margin|Makes aqueous humour.
+                                  Iris sphincter and dilator muscle|PAX6, ACTA2, MITF||BMP, WNT|Rare smooth muscle of neuroectodermal origin.
+                                  Ciliary body non-pigmented epithelium|PAX6, OTX1, AQP1|||Secretes the aqueous humour that fills the front of the eye.
+                          ~Midbrain (mesencephalon)|OTX2, EN1, EN2, PAX2, LMX1A (floor)|GBX2, HOX genes|FGF8 and WNT1 from the isthmus, SHH from the floor|Between forebrain and hindbrain, patterned by the isthmic organiser.
+                            Midbrain dopaminergic neuron|FOXA2, LMX1A, LMX1B, NR4A2, PITX3, EN1, TH, SLC6A3|NKX2-2|SHH, FGF8, WNT1|Substantia nigra and VTA; floor-plate derived; lost in Parkinson disease.
+                              Substantia nigra dopaminergic neuron|TH, SLC6A3, SOX6, ALDH1A1, KCNJ6|CALB1||Supplies dopamine to the striatum for movement; these die in Parkinson's disease.
+                              Ventral tegmental dopaminergic neuron|TH, CALB1, OTX2, SLC6A3|SOX6||Reward and motivation.
+                            Superior colliculus neuron|PAX7, TFAP2B, GATA3|||Turns the eyes and head toward what you see.
+                            Oculomotor neuron|ISL1, PHOX2A, PHOX2B|||Motor neurons of cranial nerves III and IV that move the eyes.
+                          Hindbrain (rhombencephalon)|EN1, EN2, PAX2, LMX1B, GBX2|OTX2 (hindbrain)|FGF8 and WNT1 from the isthmic organiser, SHH|Mesencephalon, cerebellum, pons and medulla.
+                            Serotonergic raphe neuron|NKX2-2, GATA2, FEV, LMX1B, TPH2, SLC6A4|PHOX2B|SHH, FGF4|Hindbrain serotonin neurons.
+                            Noradrenergic locus coeruleus neuron|PHOX2A, PHOX2B, ASCL1, DBH, TH|FEV|BMP, FGF|Arousal and attention.
+                            ~Cerebellar ventricular zone|PTF1A, ASCL1, OLIG2, GSX1|ATOH1||Makes every GABA neuron of the cerebellum and its Bergmann glia.
+                              Cerebellar Purkinje cell|PTF1A, OLIG2, CALB1, PCP2, RORA, FOXP2|ATOH1|FGF8, Reelin, thyroid hormone|The only output neuron of the cerebellar cortex.
+                              Cerebellar GABA interneuron (basket, stellate, Golgi)|PAX2, PVALB, GAD1|||Inhibitory interneurons that tune Purkinje and granule cell firing.
+                              Bergmann glia|GDF10, SLC1A3, FABP7||NRG1, NOTCH|Radial astrocyte of the cerebellum.
+                            ~Rhombic lip|ATOH1, PAX6, BARHL1|PTF1A|WNT1 and BMP from the roof plate|The upper lip of the hindbrain: makes cerebellar granule cells and precerebellar relay neurons.
+                              Cerebellar granule cell|ATOH1, PAX6, ZIC1, NEUROD1, GABRA6|PTF1A|SHH from Purkinje cells drives proliferation, BMP|From the rhombic lip; the most numerous neuron in the brain.
+                              Unipolar brush cell|EOMES, GRM1, CALB2|||Excitatory interneurons of the balance part of the cerebellum.
+                              Deep cerebellar nucleus neuron|TBR1, LHX9, MEIS2|||The output neurons of the cerebellum.
+                              Pontine relay neuron|ATOH1, BARHL1, LHX2|||Carry cortical signals to the cerebellum as mossy fibres.
+                            Cranial motor neuron|PHOX2B, ISL1, MNX1, CHAT|NKX6-1 (branchiomotor)|SHH, retinoic acid|Brainstem motor nuclei.
+                            PreBötzinger respiratory neuron|DBX1, SST, TACR1|||A small medulla cluster that generates every breath.
+                            Inferior olive neuron|FOXP2, CALB1, PTF1A (lineage)|||Send climbing fibres, one per Purkinje cell.
+                          Astrocyte lineage|NFIA, NFIB, SOX9, GFAP, ALDH1L1, AQP4, SLC1A3|NEUROG2, ASCL1 (high)|CNTF/LIF→JAK–STAT3, BMP4, NOTCH, FGF|Gliogenic switch after the neurogenic period (second trimester).
+                            Protoplasmic astrocyte|SLC1A2, ALDH1L1, AQP4, GJA1|GFAP (low)|NOTCH, SHH|Grey matter; synapse support and blood–brain barrier.
+                            Fibrous astrocyte|GFAP, CD44, AQP4||BMP|White matter.
+                            Velate astrocyte|SLC1A3, ALDH1L1|||Thin, veil-like astrocytes of the cerebellar granule layer and olfactory bulb.
+                            Interlaminar astrocyte|GFAP, CD44|||Primate-only astrocytes whose long processes run down through the cortex from layer 1.
+                          Oligodendrocyte lineage|OLIG1, OLIG2, SOX10, NKX2-2, PDGFRA, CSPG4|GFAP|SHH (ventral pMN domain), PDGF-A, FGF2, IGF1|Arises in waves: ventral first, then dorsal.
+                            *Oligodendrocyte precursor cell|PDGFRA, CSPG4, OLIG2, SOX10|MBP|PDGF-A, FGF2|Persists for life as NG2 glia.
+                              ~Pre-myelinating oligodendrocyte|BCAS1, ENPP6, TCF7L2|PDGFRA||Newly made oligodendrocytes that test axons; many die unless they start a myelin sheath.
+                                Myelinating oligodendrocyte|MYRF, MBP, PLP1, MOG, MAG, SOX10|PDGFRA|Thyroid hormone, IGF1, neuronal activity|Myelinates CNS axons; target in multiple sclerosis.
+                          Ependymal cell|FOXJ1, MCIDAS, RFX2, S100B, CD24|PAX6|NOTCH off, BMP|Multiciliated lining of the ventricles and central canal.
+                        Choroid plexus epithelial cell|OTX2, TTR, AQP1, KL, FOLR1|SOX2|BMP4, WNT, SHH|Produces cerebrospinal fluid.
+                    ~Neural plate border|PAX3, PAX7, ZIC1, MSX1, TFAP2A, DLX5|SOX1, high OTX2|intermediate BMP, WNT, FGF|The edge between neural plate and future epidermis; its cells choose between neural crest and placode fates.
+                      @n Neural crest|SOX10, FOXD3, SOX9, PAX3, PAX7, TFAP2A, SNAI2, ZIC1, MSX1, ETS1|CDH1, SOX2 (later)|Intermediate BMP, WNT, FGF8, retinoic acid; EMT via SNAI2 and a switch from CDH2 to CDH6|Migratory, multipotent cells from the neural plate border, often called the 'fourth germ layer'.
+                        ~Trunk neural crest|SOX10, FOXD3, SOX9, HOX genes|CDH1|WNT1 and BMP4 to leave the tube; semaphorins and ephrins steer the routes|Leaves the dorsal neural tube from neck to sacrum along a ventral route (neurons, glia, adrenal) and a dorsolateral one under the skin (pigment cells).
+                          Dorsal root ganglion sensory neuron|NEUROG1, NEUROG2, POU4F1, ISL1, PRDM12|SOX10|NGF, BDNF, NT3 (by TrkA, TrkB, TrkC)|Touch, pain, temperature and body position.
+                            ~Late sensory wave (NEUROG1)|NEUROG1, NTRK1, RUNX1||NGF from the skin|Born second: small neurons for pain, temperature and itch.
+                              Nociceptor|NTRK1, RUNX1, PRDM12, TRPV1, SCN10A|NTRK3|NGF→TrkA|Pain and heat.
+                                Peptidergic nociceptor|TAC1, CALCA, NTRK1, TRPV1|||Heat and inflammatory pain; releases CGRP and substance P.
+                                Non-peptidergic nociceptor|MRGPRD, P2RX3, RET, GFRA2|||Mechanical pain from the skin.
+                              Cold thermoreceptor|TRPM8, NTRK1|||Fires when the skin cools; menthol triggers it too.
+                              Pruriceptor (itch neuron)|NPPB, SST, IL31RA, MRGPRX1|||Responds to histamine and other itch signals.
+                              C-tactile afferent|SLC17A8, GFRA2, TAFA4|||Slow touch fibres tuned to gentle stroking.
+                            ~Early sensory wave (NEUROG2)|NEUROG2, NTRK2, NTRK3, RUNX3||NT-3 from muscle|Born first: large neurons with thick myelinated axons for body position and fine touch.
+                              Proprioceptor|NTRK3, RUNX3, ETV1, PVALB|NTRK1|NT3→TrkC|Muscle stretch and body position.
+                                Ia and II muscle spindle afferent|PVALB, RUNX3, NTRK3, PIEZO2||NT-3 from the spindle|Report muscle length.
+                                Ib Golgi tendon organ afferent|PVALB, RUNX3, NTRK3|||Report muscle force.
+                              Low-threshold mechanoreceptor|NTRK2, RET, MAF, SHOX2|NTRK1|BDNF, GDNF|Fine touch.
+                                Aβ rapidly adapting mechanoreceptor|NTRK2, RET, MAFA|||Vibration and flutter via Meissner and Pacinian corpuscles.
+                                Aβ slowly adapting mechanoreceptor|NTRK3, PIEZO2|||Pressure and texture via Merkel cells.
+                                Aδ down-hair mechanoreceptor|NTRK2, CALB1|||Light movement of fine hairs.
+                          ~Sympathoadrenal progenitor|PHOX2B, ASCL1, HAND2, GATA2, GATA3|SOX10|BMP from the dorsal aorta|Crest cells that gather beside the aorta; they become sympathetic neurons or, inside the adrenal gland, chromaffin cells.
+                            Sympathetic neuron|PHOX2B, HAND2, GATA3, TH, DBH, NTRK1|CHAT|BMP4, NGF, NT3|Fight-or-flight; noradrenergic.
+                              Noradrenergic sympathetic neuron|TH, DBH, SLC6A2, NPY||NGF from target organs|Most sympathetic neurons: speed the heart and tighten vessels.
+                              Cholinergic sympathetic neuron|CHAT, VIP, SLC18A3|TH|cytokines from sweat glands|Supply sweat glands; they switch from noradrenaline to acetylcholine after reaching the gland.
+                            Adrenal chromaffin cell|PHOX2B, ASCL1, GATA2, HAND2, TH, DBH, PNMT, CHGA|SOX10|Glucocorticoids from the cortex (PNMT), BMP4|Adrenaline and noradrenaline; arrives mostly via Schwann cell precursors.
+                              Adrenaline chromaffin cell|PNMT, TH, DBH, CHGA||cortisol from the adrenal cortex|Most chromaffin cells; cortisol switches on PNMT.
+                              Noradrenaline chromaffin cell|TH, DBH, CHGA|PNMT||The rest, out of reach of cortical cortisol.
+                          ~Schwann cell precursor|SOX10, MPZ, CDH19, PLP1, FABP7|PHOX2B|NRG1 type III from axons|Crest cells that ride along growing nerves. Besides Schwann cells they make melanocytes, parasympathetic neurons, some chromaffin cells and nerve fibroblasts.
+                            ~Immature Schwann cell|SOX10, POU3F1, S100B, GAP43||NRG1, laminin, NOTCH|Sorts axons: large ones get a Schwann cell each and a myelin sheath, small ones are bundled by a Remak cell.
+                              Myelinating Schwann cell|SOX10, EGR2, POU3F1, MPZ, PMP22, PRX|JUN|Axonal NRG1 type III→ERBB2/3, laminin, GPR126 (cAMP)|Myelinates peripheral nerves; Charcot–Marie–Tooth disease.
+                              Non-myelinating (Remak) Schwann cell|SOX10, NGFR, L1CAM, GFAP|EGR2|NRG1 (low)|Wraps small pain fibres.
+                              Terminal Schwann cell|S100B, NGFR, GAP43|MPZ||Caps the neuromuscular junction and guides nerve regrowth after injury.
+                            Satellite glial cell|SOX10, FABP7, KCNJ10, GLUL|MPZ (low)|NRG1|Surrounds ganglion neurons.
+                            Olfactory ensheathing cell|SOX10, NGFR, S100B, PLP1||NRG1|Guides olfactory axons into the brain.
+                            Parasympathetic neuron|PHOX2B, CHAT, SLC18A3, RET|TH|BMP, GDNF family (NRTN)|Rest-and-digest; formed largely from Schwann cell precursors.
+                            Carotid body glomus cell|PHOX2B, ASCL1, TH, HIF2A (EPAS1)||Hypoxia sensing|Oxygen sensor.
+                            Endoneurial fibroblast|PDGFRA, SOX9, CD34|||Fibroblasts inside peripheral nerves, partly made from Schwann cell precursors.
+                          ~Melanoblast|MITF, KIT, DCT, PAX3, SOX10|FOXD3|EDN3, KIT ligand, WNT|Crest cells on the dorsolateral route under the skin; Schwann cell precursors on nerves add more.
+                            Melanocyte|MITF, SOX10, PAX3, TYR, DCT, PMEL, KIT|FOXD3|WNT, EDN3→EDNRB, KITLG→KIT, α-MSH→MC1R|Pigment cell of skin and hair; origin of melanoma.
+                            Stria vascularis intermediate cell|MITF, KCNJ10, DCT||KITLG, EDN3|Melanocyte-like cell that powers hearing (endocochlear potential).
+                            Melanocyte stem cell (hair follicle)|DCT, PAX3, KIT|TYR, MITF (low)||Dormant pigment stem cells in the hair bulge; when they run out, hair turns grey.
+                            Choroidal melanocyte (uvea)|MITF, PMEL, TYRP1|||Pigment cells of the choroid and iris stroma of the eye.
+                        Cranial neural crest mesenchyme|DLX1-6, MSX1, MSX2, TWIST1, PRRX1, ALX1|SOX10|FGF8, SHH, BMP4, EDN1 (jaw, via DLX5/6), retinoic acid|Builds most of the face, skull vault front and teeth.
+                          ~Craniofacial skeletal progenitor|RUNX2, SOX9, DLX5, MSX2|HOX genes|BMP, FGF, IHH, endothelin-1 in the lower jaw|Builds the face, the front of the skull, the jaws and the middle-ear bones.
+                            Craniofacial osteoblast|RUNX2, SP7, MSX2, TWIST1, COL1A1|SOX9|BMP2, FGF2→FGFR2, WNT, IHH|Membrane bone of face and skull; FGFR2 mutations cause craniosynostosis.
+                            Craniofacial chondrocyte|SOX9, COL2A1, BARX1, ACAN|RUNX2 (early)|FGF8, BMP|Meckel's, nasal and hyoid cartilage.
+                          ~Dental mesenchyme|PAX9, MSX1, BARX1, LHX8||BMP4, FGF, SHH and WNT from the enamel organ|Condenses under each tooth bud: the papilla makes dentine and pulp, the follicle makes cementum and ligament.
+                            Odontoblast|MSX1, PAX9, LHX6, DSPP, DMP1|SOX10|BMP4, FGF, SHH and WNT from the enamel knot|Makes dentine for life.
+                            Dental pulp cell|THY1, NES, COL1A1||FGF, WNT|Soft core of the tooth.
+                            *Cementoblast|CEMP1, IBSP, SP7||BMP, WNT|Covers tooth roots.
+                              Cementocyte|SOST, DMP1, PHEX|||Cementoblasts walled into cementum near the root tip, like osteocytes in bone.
+                            Periodontal ligament fibroblast|SCX, POSTN, COL1A1||TGF-β, mechanical load|Anchors teeth to bone.
+                          ~Periocular mesenchyme|PITX2, FOXC1, LMX1B||RA from the optic cup|Crest cells around the eye: cornea, trabecular meshwork, sclera, iris stroma and ciliary muscle.
+                            Corneal keratocyte|KERA, LUM, ALDH3A1, PITX2, FOXC1|ACTA2|Retinoic acid, low TGF-β|Keeps the corneal stroma transparent.
+                            Corneal endothelial cell|PITX2, FOXC1, SLC4A11, COL8A1, ATP1A1||Retinoic acid, TGF-β2|Pumps water out of the cornea.
+                            Trabecular meshwork cell|FOXC1, PITX2, MYOC, CHI3L1||TGF-β2|Drains aqueous humour; glaucoma.
+                            Ciliary muscle cell|ACTA2, DES, MYH11|||Smooth muscle that changes the shape of the lens to focus.
+                            Scleral fibroblast|COL1A1, PITX2, MGP|||Makes the tough white coat of the eye.
+                          Facial dermal fibroblast|TWIST2, PRRX1, MSX1, PDGFRA||WNT, PDGF|Dermis of the face and front of the head.
+                          Forebrain meningeal cell|FOXC1, ZIC1, CRABP2, ALDH1A2||BMP, makes retinoic acid|Pia and arachnoid over the forebrain.
+                          Forebrain and facial pericyte|PDGFRB, CSPG4, RGS5, KCNJ8|SOX10|PDGF-BB from endothelium|Neural crest-derived vessel wall cells of the head.
+                        Cardiac neural crest|PAX3, HAND2, MSX1, PLXNA2, SEMA3C|SOX10 (later)|FGF8, BMP, SEMA3C, TGF-β|Septates the cardiac outflow tract; disrupted in DiGeorge syndrome.
+                          Outflow tract smooth muscle cell|MYH11, ACTA2, HAND2, NOTCH3||JAG1→NOTCH, TGF-β|Walls of the aortic arch and great arteries.
+                        ~Vagal and sacral neural crest (enteric)|SOX10, PHOX2B, RET, EDNRB|HOX-negative cranial genes|GDNF via RET, EDN3 via EDNRB, RA|Colonises the whole gut from the neck end and the tail end; when it fails to reach the colon the result is Hirschsprung disease.
+                          Enteric neuron|RET, PHOX2B, HAND2, ELAVL4, NOS1, VIP, CHAT|SOX10|GDNF→RET/GFRA1, EDN3→EDNRB|From vagal and sacral crest; missing in Hirschsprung disease.
+                            Enteric excitatory motor neuron|CHAT, TAC1|NOS1||Contracts gut muscle.
+                            Enteric inhibitory motor neuron|NOS1, VIP|CHAT||Relaxes gut muscle.
+                            Intrinsic primary afferent neuron|CALB2, NMU, CALCB|||Senses the gut contents and starts reflexes.
+                          Enteric glia|SOX10, PLP1, S100B, GFAP|PHOX2B|NRG1, GDNF|Gut nervous system glia.
+                      Pre-placodal ectoderm (cranial placodes)|SIX1, EYA1, EYA2, DLX5, PAX2, PAX3, PAX6, PAX8|TFAP2C (later)|FGF, BMP inhibition, WNT inhibition|Thickened patches that give the sense organs and pituitary.
+                        Adenohypophyseal placode (Rathke's pouch)|PITX1, PITX2, LHX3, LHX4, PROP1, HESX1|SOX2 (later), PAX6|SHH, BMP4, FGF8 and FGF10 from the infundibulum, WNT, NOTCH|Anterior pituitary.
+                          ~POU1F1 (PIT1) lineage|POU1F1, PROP1|||Pituitary cells that need PIT1: growth hormone, prolactin and TSH.
+                            Somatotroph|POU1F1, GH1, GHRHR, NEUROD4|TBX19|GHRH, ghrelin; somatostatin inhibits|Growth hormone.
+                            Lactotroph|POU1F1, PRL, ESR1|GH1 (in mature)|TRH, oestrogen; dopamine inhibits|Prolactin.
+                            Thyrotroph|POU1F1, GATA2, ISL1, TSHB|NR5A1|TRH, thyroid hormone feedback|TSH.
+                          ~TBX19 (TPIT) lineage|TBX19, NEUROD1|||The POMC-making pituitary cells.
+                            Corticotroph|TBX19, NEUROD1, POMC, CRHR1|POU1F1|CRH, vasopressin, cortisol feedback|ACTH; Cushing disease.
+                            Melanotroph|TBX19, PAX7, POMC, PCSK2|NR5A1|Dopamine inhibits|α-MSH (intermediate lobe, small in adults).
+                          Gonadotroph|NR5A1, GATA2, FOXL2, LHB, FSHB, GNRHR|POU1F1, TBX19|Pulsatile GnRH, activin, oestradiol|LH and FSH.
+                          Folliculostellate cell|S100B, SOX2, GFAP||FGF2, IL-6|Supporting and stem-like cells.
+                          Pituitary stem cell|SOX2, SOX9, PROP1||WNT, FGF|Marginal-zone stem cells that can replace hormone cells.
+                        Lens placode|PAX6, SOX2, SIX3, FOXE3, MAF, PROX1|TFAP2A|BMP4, FGF from the optic vesicle|Invaginates to form the lens vesicle.
+                          ~Lens vesicle|PAX6, SOX2, FOXE3, PROX1||FGF from the retina, BMP|The placode pinches off; its back half stretches into the first fibres.
+                            *Lens epithelial cell|FOXE3, PAX6, CDH1, MKI67|PROX1 (low)|Low FGF, BMP|Front layer of the lens.
+                              Lens fibre cell|PROX1, MAF, CRYAA, CRYBB2, CRYGD, MIP, BFSP1|FOXE3, nucleus and organelles|High FGF from the vitreous, IGF|Transparent, organelle-free; clouds in cataract.
+                        Olfactory placode|SIX1, PAX6, SOX2, OTX2, DLX3|PAX2|FGF8, BMP4, retinoic acid|Smell and GnRH neurons.
+                          *Olfactory horizontal basal cell|TP63, KRT5, KRT14||NOTCH, WNT|Reserve stem cell of the olfactory epithelium.
+                            Olfactory sustentacular cell|SOX2, CYP2A13, ERMN, HES1|ASCL1|NOTCH|Supports neurons; entry cell for SARS-CoV-2 (ACE2).
+                            *Globose basal cell|ASCL1, KIT, SOX2, LGR5|||Fast-dividing basal cells that make new smell neurons throughout life.
+                              ~Immature olfactory neuron|NEUROD1, GAP43, DCX|OMP||Each new neuron picks one of about 400 odorant receptor genes and grows an axon to the bulb.
+                                Olfactory sensory neuron|ASCL1, NEUROG1, NEUROD1, OMP, ADCY3, one odorant receptor gene|other odorant receptor genes|FGF8, NOTCH, BMP|Replaced throughout life.
+                              Olfactory microvillar cell|TRPM5, ASCL3, POU2F3||NOTCH|Chemosensory support cell.
+                            Bowman's gland cell|SOX9, AQP5, MUC5B|||Secretes the mucus that dissolves odours.
+                          GnRH neuron|ISL1, GNRH1, OTX2, DLX5, ANOS1|SOX10|FGF8→FGFR1, prokineticin-2, SEMA3A|Migrates from the nose into the hypothalamus; failure causes Kallmann syndrome.
+                        Otic placode (inner ear)|PAX2, PAX8, SOX2, GATA3, EYA1, SIX1|PAX6|FGF3 and FGF10 (hindbrain and mesoderm), WNT (dorsal), SHH (ventral)|Hearing and balance.
+                          ~Otic vesicle (otocyst)|PAX2, PAX8, SOX2, LMX1A, GATA3||FGF3, FGF8, WNT from the hindbrain|The placode sinks into a hollow ball that folds into the cochlea and the vestibule.
+                            ~Prosensory domain|SOX2, JAG1, ATOH1 (hair cells)||NOTCH lateral inhibition, FGF20|Patches that become sensory epithelia; NOTCH makes a mosaic of hair cells and supporting cells.
+                              Inner hair cell|ATOH1, POU4F3, GFI1, SLC17A8, OTOF|SOX2, HES1|NOTCH off (lateral inhibition), FGF20|True sound receptor.
+                              Outer hair cell|ATOH1, POU4F3, IKZF2, SLC26A5 (prestin)|SOX2|NOTCH off, thyroid hormone|Cochlear amplifier; cannot regenerate in mammals.
+                              Vestibular hair cell|ATOH1, POU4F3, GFI1, MYO7A|SOX2|NOTCH off|Balance (types I and II).
+                                Type I vestibular hair cell|OCM, SPP1, KCNA10|||Flask-shaped, cupped by a calyx nerve ending.
+                                Type II vestibular hair cell|ANXA4, CALB2|||Cylinder-shaped, touched by small nerve endings.
+                              Inner ear supporting cell|SOX2, PROX1, JAG1, HES1, HES5, FGFR3|ATOH1|NOTCH on (JAG1), FGF8|Supports hair cells; a target for regeneration.
+                                Pillar cell|FGFR3, PROX1, NGFR|||Stiff pillars that form the tunnel of Corti.
+                                Deiters cell|FGFR3, PROX1, S100B|||Cup the bases of the outer hair cells.
+                                Inner phalangeal cell|SLC1A3, FABP7, SOX2|||Surround the inner hair cells and clear glutamate.
+                                Hensen cell|GATA3, SOX2|||Tall cells at the outer edge of the organ of Corti.
+                                Claudius cell|GATA3|||Cuboidal cells lining the floor beyond the organ of Corti.
+                            ~Neurosensory domain|NEUROG1, NEUROD1, ISL1|||Neuroblasts of the hearing and balance ganglia.
+                              Spiral ganglion neuron|NEUROG1, NEUROD1, GATA3, MAFB, POU4F1|ATOH1|NT3, BDNF|Hearing nerve.
+                              Vestibular ganglion neuron|NEUROD1, ISL1, CALB2|||Carries balance signals to the brainstem.
+                            Stria vascularis marginal cell|KCNQ1, KCNE1, ATP1B2, BSND||WNT, FGF|Secretes potassium-rich endolymph.
+                            Endolymphatic sac cell|FOXI1, KCNJ16, SLC26A4|||Absorbs endolymph to keep inner-ear fluid volume right.
+                        Epibranchial and trigeminal placodes|PHOX2B (epibranchial), PAX3 (trigeminal), NEUROG1, NEUROG2|SOX10|BMP7 from pharyngeal endoderm, WNT, PDGF|Cranial sensory ganglia.
+                          Visceral sensory neuron|PHOX2B, PHOX2A, NEUROG2, P2RX3|POU4F1 (low)|BMP7|Nodose, petrosal and geniculate ganglia (taste, gut, heart, lungs).
+                          Trigeminal sensory neuron|PAX3, NEUROG1, POU4F1, NTRK1|PHOX2B|WNT, PDGF, NGF|Face touch and pain (shared with neural crest).
+                    Surface ectoderm|TFAP2A, TFAP2C, GATA3, DLX5, KRT8, KRT18, MSX1|SOX2, PAX6 (except eye surface)|High BMP4, WNT|Covers the embryo; gives epidermis and its appendages, placodes, lens and the mouth lining.
+                      Epidermis|TP63, KRT5, KRT14, IRF6, GRHL2, GRHL3|KRT8, KRT18|EGF, TGF-α, FGF7 (KGF), IGF1, NOTCH, calcium gradient|Stratifies from week 8; renews every ~4 weeks.
+                        ~Periderm|KRT6A, KRT17, GRHL3|||A temporary outer layer that stops fetal skin sticking to itself; shed before birth.
+                        *Basal keratinocyte|TP63, KRT5, KRT14, COL17A1, ITGA6, ITGB4|KRT1, KRT10|EGF, FGF7, IGF1, NOTCH low|Epidermal stem and progenitor layer.
+                          *Spinous keratinocyte|KRT1, KRT10, NOTCH1, ZNF750, IRF6|KRT5, TP63 (falling)|NOTCH, calcium|Mechanical strength (desmosomes).
+                            *Granular keratinocyte|LOR, FLG, IVL, KLF4, GRHL3, OVOL1|KRT14|High calcium, PPAR and LXR ligands|Makes the skin barrier.
+                              Corneocyte|FLG (processed), TGM1, CASP14|nucleus and organelles|Cornification (programmed)|Dead, flattened barrier cell.
+                        Merkel cell|ATOH1, SOX2, ISL1, KRT20, KRT8, PIEZO2|KRT10|ATOH1 induction, SHH, EDA|Touch receptor cell; Merkel cell carcinoma.
+                        ~Hair placode (hair germ)|EDAR, LEF1, SHH, WNT10B||WNT, EDA, FGF20; BMP blocked by NOGGIN|A thickening of the basal layer, triggered by the dermal condensate below, that grows down into a follicle.
+                          Hair follicle|SOX9, LHX2, LEF1, EDAR, SHH|KRT10|Dermal WNT, EDA→EDAR, BMP inhibition (NOG), SHH|Placodes form from week 9.
+                            *Hair follicle bulge stem cell|SOX9, LHX2, NFATC1, KRT15, LGR5, CD200|KRT10|BMP keeps quiescence; WNT and FGF7 activate|Rebuilds the follicle each hair cycle.
+                              *Hair matrix cell (transit-amplifying)|LEF1, HOXC13, MSX2, FOXN1, KRT31, KRT35, KRT85|SOX9|WNT, BMP, SHH from the dermal papilla|Makes the hair shaft.
+                                Inner root sheath cell|GATA3, CUX1, KRT71, KRT25|LEF1|BMP, NOTCH|Moulds the growing hair.
+                                  Henle layer cell|TCHH, KRT71, KRT25|||Outer layer of the inner root sheath; hardens first.
+                                  Huxley layer cell|TCHH, KRT71, KRT27|||Middle layer, full of trichohyalin granules.
+                                  Companion layer cell|KRT75, KRT6A|||Lets the growing hair slide past the outer root sheath.
+                                Hair cortex cell|KRT31, KRT85, HOXC13, KRTAP genes|||Most of the hair shaft; hard keratin, coloured by melanocytes.
+                                Hair medulla cell|KRT75, TCHH|||Loose core of thick hairs.
+                                Hair cuticle cell|KRT32, KRT35, KRT82|||Overlapping scales on the shaft surface.
+                              Outer root sheath cell|KRT5, KRT14, KRT6A, SOX9|KRT10|WNT, FGF|Outer layer of the follicle.
+                              Sebocyte|PRDM1, PPARG, SCD, MC5R, ELOVL3, FADS2|LEF1 (WNT off)|Androgens, PPARγ ligands, WNT inhibition|Makes sebum.
+                        Apocrine gland cell|AR, FOXA1, KRT7, MUC1||Androgens|Axillary and anogenital glands.
+                        Mammary gland|TBX3, GATA3, LEF1, FOXA1|KRT10|WNT, FGF10, NRG3, PTHrP|Rudiment at week 6; matures at puberty and pregnancy.
+                          ~Mammary luminal progenitor|KIT, ELF5, SOX9, KRT8, KRT18|ESR1|progesterone (via RANKL), prolactin|Inner-layer progenitors that pregnancy hormones expand into milk-making alveoli.
+                            Mammary alveolar (milk) cell|ELF5, STAT5A, CSN2, LALBA, KIT|ESR1 (low)|Prolactin→STAT5, progesterone, insulin|Makes milk.
+                            Mammary hormone-sensing luminal cell|ESR1, PGR, FOXA1, GATA3, PRLR|TP63|Oestrogen, progesterone→RANKL and WNT4 paracrine|Senses hormones; origin of most breast cancers.
+                          Mammary myoepithelial cell|TP63, KRT14, KRT5, ACTA2, OXTR|ESR1|Oxytocin, WNT, NOTCH low|Squeezes milk out.
+                        *Nail matrix cell|KRT85, MSX2, LGR6, HOXC13||WNT|Makes the nail plate.
+                          Onychocyte (nail plate)|KRT31, KRT85, KRT86, KRT34|||Hard-keratin cells fused into the nail.
+                        ~Sweat gland bud|EN1, KRT14, SOX9||EDA, BMP, WNT|Down-growth of the basal layer, first on palms and soles.
+                          Eccrine sweat gland secretory cell|EN1, FOXA1, AQP5, KRT8, KRT18|KRT10|EDA→EDAR, WNT, BMP, SHH|Sweating; absent in ectodermal dysplasia.
+                          Sweat gland myoepithelial cell|ACTA2, KRT14, TP63|||Squeezes sweat out of the coil.
+                          Eccrine sweat duct cell|KRT5, KRT14, KRT6A, KRT77|||Two-layered duct that takes salt back from sweat.
+                        Ceruminous gland cell|PIP, KRT7, AR|||Apocrine glands of the ear canal; with sebum they make earwax.
+                        Gland of Moll cell|PIP, KRT7, AR|||Apocrine glands of the eyelid margin.
+                      Ocular surface ectoderm|PAX6, KLF4, KLF5, SOX2|TFAP2C|BMP, WNT inhibition|Cornea, conjunctiva and lacrimal gland epithelium.
+                        *Limbal epithelial stem cell|TP63, ABCB5, KRT15, PAX6|KRT12|EGF, FGF7, WNT|Renews the corneal epithelium.
+                          Corneal epithelial cell|PAX6, KRT3, KRT12, ALDH3A1|TP63 (low)|NOTCH, retinoic acid|Clear front surface of the eye.
+                        Conjunctival goblet cell|SPDEF, MUC5AC, KLF5|KRT12|NOTCH, IL-13|Tear-film mucins.
+                        Lacrimal gland acinar cell|PAX6, SOX10, LTF, LYZ, PIP||FGF10→FGFR2b|Tears.
+                        Conjunctival epithelial cell|KRT13, KRT19, MUC4, MUC16|||Lines the eyelids and the white of the eye.
+                        Meibomian gland cell|PPARG, SOX9, ELOVL3, AWAT2|||Sebaceous glands in the eyelid that oil the tear film.
+                        Lacrimal myoepithelial cell|ACTA2, TP63, KRT14|||Squeezes tears out of the acini.
+                      Oral ectoderm (stomodeum)|PITX2, PITX1, SOX2, TP63|PAX6|FGF8, SHH, BMP4|Lines the mouth; gives teeth enamel, salivary glands and taste buds.
+                        ~Enamel organ (dental epithelium)|PITX2, SOX2, SHH, LEF1||FGF, BMP, WNT and EDA exchanged with the dental mesenchyme|The epithelial bud of each tooth; its inner layer becomes ameloblasts.
+                          ~Ameloblast|PITX2, SHH, AMELX, ENAM, AMBN, ODAM|MKI67|BMP4, FGF, WNT, signals from odontoblasts|Makes enamel, then dies when the tooth erupts, so enamel cannot regrow.
+                          Epithelial rest of Malassez|KRT14, KRT19, TP63|||Leftover root-sheath cells in the periodontal ligament.
+                        Oral mucosal keratinocyte|TP63, KRT13, KRT4, KRT76||EGF, FGF7|Non-keratinised lining of the mouth.
+                        ~Salivary gland bud|SOX9, SOX10, KRT5, FGFR2||FGF10 from the mesenchyme, parasympathetic nerves|Branches into the acini and ducts of the parotid, submandibular and sublingual glands.
+                          Salivary serous acinar cell|SOX10, BHLHA15, AMY1A, PRB1, AQP5|KRT5|FGF10→FGFR2b, KIT, parasympathetic acetylcholine|Amylase and watery saliva (parotid).
+                          Salivary mucous acinar cell|SOX10, MUC5B, MUC7, BPIFB2|AMY1A|FGF10, acetylcholine|Mucus (sublingual).
+                          Salivary duct cell|KRT19, KRT7, ASCL3, CFTR|SOX10|EGF, NGF|Modifies saliva.
+                            Intercalated duct cell|KRT7, KRT19, SOX9|||Tiny ducts right after the acini; hold progenitors.
+                            Striated duct cell|KRT7, ATP1A1, FXYD2|||Pump sodium out of saliva; their stripes are rows of mitochondria.
+                          Salivary myoepithelial cell|ACTA2, KRT14, TP63, MYH11|||Contracts around the acini to push saliva out.
+                          Von Ebner gland cell|LCN1, LIPF|||Serous glands at the back of the tongue that rinse the taste buds.
+                        ~Taste bud progenitor|SOX2, KRT5, KRT14, SHH||WNT, SHH from nerves|Basal cells that replace taste cells every one to two weeks. Buds at the back of the tongue come from endoderm instead.
+                          Taste receptor cell type II|POU2F3, TAS1R2, TAS1R3, TAS2R38, TRPM5, GNAT3|ASCL1|SHH from nerves, WNT|Sweet, bitter and umami (oral ectoderm and pharyngeal endoderm both contribute).
+                            Sweet and umami taste cell|TAS1R2, TAS1R3, TAS1R1|||Sense sugars and amino acids.
+                            Bitter taste cell|TAS2R genes, GNAT3|||About 25 receptors for bitter compounds.
+                          Taste receptor cell type III|ASCL1, PKD2L1, SNAP25, OTOP1|POU2F3|SHH, WNT|Sour taste.
+                          Taste type I glial-like cell|ENTPD2, SLC1A3, KCNJ1|POU2F3|SHH|Salt taste and support.
+                  Primitive streak (gastrulation)|TBXT, MIXL1, EOMES, GSC, WNT3, NODAL, FGF8, SNAI1, SNAI2, CDH2|SOX2, CDH1, NANOG (gradually)|WNT3, NODAL (high anteriorly), BMP4 (posterior, from amnion and extraembryonic mesoderm), FGF8→SNAI1 (EMT)|Appears day 14–15 at the posterior epiblast. The NODAL vs BMP dose decides endoderm vs the kinds of mesoderm.
+                    @d Definitive endoderm|SOX17, FOXA2, GATA4, GATA6, CXCR4, CER1, HHEX, GSC, LHX1|POU5F1, NANOG, SOX2, TBXT (later)|High NODAL/Activin→SMAD2/3, early WNT3; then FGF4, BMP and retinoic acid pattern the gut tube|Ingresses through the anterior streak and displaces the hypoblast (week 3).
+                      Anterior foregut|SOX2, FOXA2, NKX2-1 (ventral), PAX9, TBX1 (pharynx)|CDX2|BMP and WNT inhibition (NOG, SFRP), then ventral BMP4, WNT2/2B, FGF, retinoic acid|Pharynx, thyroid, thymus, parathyroid, trachea, lungs and oesophagus.
+                        Pharyngeal endoderm|TBX1, PAX1, PAX9, HOXA3, EYA1, SIX1|CDX2|FGF8, retinoic acid, SHH, BMP4|Pharyngeal pouches; TBX1 loss causes DiGeorge syndrome.
+                          ~Thymic epithelial progenitor (third pouch)|FOXN1, PAX9, HOXA3, TBX1||BMP4, FGF from the crest mesenchyme|Ventral third pouch; it pulls in blood progenitors and splits into cortical and medullary epithelium.
+                            Cortical thymic epithelial cell|FOXN1, PSMB11, PRSS16, LY75, CCL25, DLL4|AIRE|FGF7, FGF10, BMP4, WNT, crosstalk with thymocytes|Positive selection of T cells.
+                            Medullary thymic epithelial cell|AIRE, FEZF2, KRT5, CLDN4, CD80|PSMB11|RANKL (TNFSF11), CD40L, lymphotoxin β|Shows self-antigens to delete autoreactive T cells.
+                              AIRE+ mature mTEC|AIRE, FEZF2, CD80, CCL19|||Shows thousands of body proteins to young T cells so self-reactive ones are deleted.
+                              Hassall's corpuscle cell|KRT10, IVL, TSLP|||Concentric whorls of end-stage medullary cells.
+                              Thymic tuft cell|POU2F3, DCLK1, TRPM5|||Tuft-like medullary cells that also present self proteins.
+                          ~Parathyroid primordium (third and fourth pouches)|GCM2, TBX1, MAFB||SHH, BMP4|Dorsal third pouch (lower glands) and fourth pouch (upper glands).
+                            *Parathyroid chief cell|GCM2, MAFB, GATA3, TBX1, PTH, CASR|FOXN1|SHH (dorsal 3rd pouch), BMP4; calcium via CASR|Calcium balance.
+                              Parathyroid oxyphil cell|GCM2, PTH (low)|||Mitochondria-packed cells that appear from puberty and increase with age.
+                          ~Thyroid diverticulum|NKX2-1, PAX8, HHEX, FOXE1||FGF and BMP from the heart mesoderm|Buds from the floor of the pharynx at the foramen caecum and drops down the neck.
+                            Thyroid follicular cell|NKX2-1, PAX8, FOXE1, HHEX, TG, TPO, TSHR, SLC5A5, DUOX2|SOX2|FGF2 and BMP4 from cardiac mesoderm, TSH→TSHR, IGF1|Thyroid hormone (T3/T4); from the floor of the pharynx.
+                          ~Ultimobranchial body (fourth pouch)|ASCL1, NKX2-1, HES1|||Fuses with the thyroid and scatters its calcitonin cells between the follicles; recent tracing shows they come from endoderm, not neural crest.
+                            Thyroid C cell (parafollicular)|ASCL1, NKX2-1, CALCA, CHGA|PAX8|RET signalling|Calcitonin. Endoderm in lineage tracing (ultimobranchial body); classically taught as neural crest.
+                          Middle ear epithelial cell|SOX2, FOXI3, KRT8|||First pouch: lines the tympanic cavity and auditory tube.
+                          Tonsillar crypt epithelial cell|KRT5, KRT19, CXCL14|||Second pouch: reticulated epithelium of the palatine tonsil that samples antigens.
+                        Oesophagus|SOX2, TP63, KRT5, KRT13, PAX9|NKX2-1, CDX2|NOG (BMP inhibition), low WNT, FGF|Starts columnar, becomes stratified squamous.
+                          *Oesophageal basal cell|TP63, KRT5, KRT15, SOX2|KRT13|NOTCH low, EGF, BMP inhibition|Progenitor layer.
+                            ~Oesophageal suprabasal cell|KRT4, KRT13, SOX2|TP63 (low)||Layers above the basal cell that flatten as they rise.
+                              Oesophageal squamous cell|KRT13, KRT4, SPRR3, CRNN|TP63|NOTCH, BMP|Protective suprabasal lining.
+                          Oesophageal submucosal gland cell|SOX9, MUC5B, TFF3||FGF10|Mucus.
+                        Respiratory endoderm (lung bud)|NKX2-1, SOX2 (proximal), SOX9 (distal tip), FOXA2, GATA6, ID2|CDX2|WNT2/2B, BMP4, retinoic acid, FGF10→FGFR2b, SHH|Buds from the ventral foregut (weeks 4–5).
+                          ~Proximal airway progenitor|SOX2, NKX2-1, TP63 (basal)|SOX9|low WNT, NOTCH|Stalk of each branching bud; makes the trachea, bronchi and bronchioles.
+                            *Airway basal cell|TP63, KRT5, KRT15, NGFR, ITGA6|SCGB1A1|EGF, FGF10, NOTCH low|Airway stem cell.
+                              *Club (secretory) cell|SCGB1A1, SCGB3A2, CYP2F1, BPIFA1|TP63|NOTCH on, IL-13 pushes to goblet|Detoxifies; makes ciliated cells.
+                                ~Deuterosomal cell|DEUP1, FOXN4, MCIDAS, CDC20B|||Pre-ciliated cells that build hundreds of basal bodies at once.
+                                  Airway multiciliated cell|FOXJ1, MCIDAS, CCNO, RFX2, RFX3, DNAH5|HES1|NOTCH off, IL-6–STAT3|Clears mucus with hundreds of cilia; primary ciliary dyskinesia.
+                                Airway goblet cell|SPDEF, FOXA3, MUC5AC, AGR2|FOXJ1|IL-13→STAT6, NOTCH|Mucus; increased in asthma.
+                              Pulmonary ionocyte|FOXI1, CFTR, ASCL3, ATP6V1B1|FOXJ1|NOTCH|Highest CFTR level of any airway cell.
+                              Airway tuft (brush) cell|POU2F3, TRPM5, DCLK1, AVIL|SPDEF|IL-25, IL-13|Chemosensory sentinel.
+                              Pulmonary neuroendocrine cell|ASCL1, INSM1, CALCA, GRP, CHGA|HES1|NOTCH off|Oxygen sensing; origin of small-cell lung cancer.
+                            ~Submucosal gland bud|SOX9, SOX2, LTF|||Grows from the surface into the wall of the trachea and bronchi.
+                              Airway submucosal gland serous cell|SOX9, LTF, LYZ, BPIFB1|FOXJ1|FGF10|Antimicrobial secretion.
+                              Airway submucosal gland mucous cell|MUC5B, BPIFB2|||Mucus for the mucociliary escalator.
+                              Airway myoepithelial cell|ACTA2, KRT14, TP63|||Can act as reserve stem cells after injury.
+                          ~Distal tip progenitor|SOX9, ID2, NKX2-1, ETV5|SOX2|FGF10 from the mesenchyme, WNT, BMP|Tips of the branching tree; later make the alveoli.
+                            *Alveolar type 2 cell|SFTPC, SFTPB, ABCA3, LAMP3, NKX2-1, CEBPA, ETV5|SOX2, HOPX|FGF7, FGF10, WNT from the alveolar niche, IL-1β, glucocorticoids|Makes surfactant; alveolar stem cell.
+                              Alveolar type 1 cell|AGER, HOPX, PDPN, AQP5, CAV1, EMP2|SFTPC|YAP/TAZ, mechanical stretch, BMP|Ultra-thin gas exchange surface.
+                            Respiratory airway secretory cell|SCGB3A2, SFTPB, SCGB1A1|||Human-specific cells of the smallest airways that can turn into alveolar type 2 cells.
+                      Posterior foregut|FOXA2, HNF1B, HHEX (ventral), PDX1, SOX2 (stomach)|NKX2-1|Retinoic acid, FGF from cardiac mesoderm (liver), BMP4 from septum transversum, SHH repressed by notochord (pancreas)|Stomach, liver, biliary tree, pancreas and duodenum.
+                        Stomach epithelium|SOX2, GATA4, IRX3, FOXA2|CDX2, PDX1 (corpus)|Retinoic acid; WNT on→fundus and corpus, WNT off plus BMP→antrum; EGF, NOTCH|Gastric glands.
+                          *Gastric isthmus stem cell|SOX2, LGR5 (antrum), MKI67, STMN1|MUC6|WNT, R-spondin, EGF, FGF10, gastrin|Renews gastric glands.
+                            *Mucous neck cell|MUC6, TFF2|MUC5AC|WNT, NOTCH|Precursor of chief cells.
+                              Chief (zymogenic) cell|PGC, PGA3, LIPF, BHLHA15|MUC6|NOTCH low|Pepsinogen and lipase.
+                            Parietal cell|ATP4A, ATP4B, CBLIF (intrinsic factor), ESRRG, KCNE2|MKI67|Gastrin, histamine→HRH2, acetylcholine|Acid and intrinsic factor (vitamin B12).
+                            Gastric surface mucous (pit) cell|MUC5AC, TFF1, GKN1, GKN2|MUC6|BMP, EGF|Mucus barrier.
+                            ~Gastric endocrine progenitor|NEUROG3, ARX, PAX4|||Rare cells that make all stomach hormone cells.
+                              Gastric G cell|GAST, PDX1, CHGA|SST|Peptides, vagal GRP|Gastrin (antrum).
+                              Enterochromaffin-like cell|HDC, CHGA, SLC18A2|GAST|Gastrin→CCKBR|Histamine (corpus).
+                              Gastric D cell|SST, HHEX, CHGA|GAST|Acid, CGRP|Somatostatin brake.
+                              Gastric X/A cell|GHRL, CHGA|SST|Fasting|Ghrelin, the hunger hormone.
+                        Hepatoblast (liver bud)|HHEX, PROX1, TBX3, HNF4A, ONECUT1, AFP, ALB, KRT19, DLK1|SOX2, CDX2|FGF2 from cardiac mesoderm, BMP4 from septum transversum, HGF, WNT, OSM|Bipotent liver progenitor (weeks 4–5); fetal liver also hosts blood formation.
+                          ~Fetal hepatocyte|HNF4A, ALB, AFP, CEBPA|SOX9|HGF, OSM (from haematopoietic cells), glucocorticoids|Also hosts fetal blood formation until the bone marrow takes over.
+                            Periportal hepatocyte|HNF4A, CEBPA, CPS1, PCK1, ALB, HAL|AFP, KRT19, AXIN2|HGF, insulin, glucagon, low WNT (APC), OSM, glucocorticoids|Gluconeogenesis and urea cycle (zone 1).
+                            Midlobular hepatocyte|HAMP, IGFBP2, HNF4A|||Zone 2: the main source of new hepatocytes in a healthy liver.
+                            Pericentral hepatocyte|HNF4A, CYP2E1, CYP1A2, GLUL, AXIN2, LGR5|AFP, CPS1|WNT/β-catenin from central vein endothelium (WNT2, WNT9B, RSPO3)|Glutamine synthesis and drug metabolism (zone 3).
+                          ~Ductal plate cell|SOX9, HNF1B, ONECUT1, KRT19|HNF4A (low)|NOTCH (JAG1 from portal mesenchyme), TGFβ|Hepatoblasts touching portal veins; they form the intrahepatic bile ducts. JAG1 loss causes Alagille syndrome.
+                            Cholangiocyte|SOX9, HNF1B, ONECUT1, KRT7, KRT19, CFTR, SCTR|HNF4A, ALB|JAG1→NOTCH2, TGF-β near the portal vein|Lines bile ducts; Alagille syndrome is a JAG1/NOTCH2 defect.
+                        Pancreatic progenitor|PDX1, PTF1A, SOX9, NKX6-1, ONECUT1, GATA4, MNX1, HNF1B|SHH, CDX2, SOX2|Activin and FGF2 from notochord repress SHH; retinoic acid, FGF10, NOTCH, EGF|Dorsal and ventral buds fuse (weeks 6–7).
+                          ~Tip progenitor|PTF1A, CPA1, MYC, GATA4|NKX6-1|NOTCH low|Branch tips; after day 50 they make only acinar cells.
+                            Pancreatic acinar cell|PTF1A, RBPJL, BHLHA15, NR5A2, GATA4, CPA1, PRSS1, CELA3A, CTRB1|SOX9, NKX6-1|NOTCH off, CCK (adult), FGF10|Digestive enzymes.
+                          ~Trunk progenitor (duct–endocrine)|NKX6-1, SOX9, HNF1B, ONECUT1|PTF1A|NOTCH|The trunk of the branching pancreas: ducts or, when NEUROG3 switches on, islet cells.
+                            *Pancreatic duct cell|SOX9, HNF1B, ONECUT1, KRT19, CFTR, SLC4A4|PTF1A|NOTCH, secretin, EGF|Bicarbonate; cystic fibrosis.
+                              Centroacinar cell|SOX9, HES1, ALDH1A1|||Duct cells that reach into the acini.
+                            ~NEUROG3-high precursor|NEUROG3, NEUROD1, NKX2-2|SOX9||Endocrine cells peel off the trunk one at a time.
+                              Islet endocrine progenitor|NEUROG3, NEUROD1, INSM1, PAX4, ARX, NKX2-2|HES1, SOX9|NOTCH off, low YAP, EGF|Transient NEUROG3 pulse (weeks 8–20).
+                                β cell|PDX1, NKX6-1, MAFA, MAFB, NKX2-2, PAX6, INS, IAPP, G6PC2|ARX, LDHA, HK1 ('disallowed' genes)|Glucose, GLP-1 (incretin), thyroid hormone|Insulin; destroyed in type 1 diabetes.
+                                α cell|ARX, MAFB, IRX2, POU3F4, GCG|PDX1 (low), NKX6-1|Low glucose, amino acids|Glucagon.
+                                δ cell|HHEX, SST, PDX1|ARX|Glucose, urocortin 3 from β cells|Somatostatin.
+                                PP (γ) cell|PPY, NKX2-2|INS|Vagal input, protein meals|Pancreatic polypeptide.
+                                ε cell|GHRL, NKX2-2|ARX (partial)|Fasting|Ghrelin; rare in adults.
+                        ~Ventral pancreato-biliary progenitor|SOX17, PDX1, HNF1B, ONECUT1|||The ventral bud that splits into the gallbladder and bile duct versus the ventral pancreas.
+                          Gallbladder epithelial cell|SOX17, PDX1, HES1, KRT19, MUC5B|HNF4A|NOTCH, SOX17|Concentrates bile.
+                          Extrahepatic bile duct cholangiocyte|SOX17, KRT19, CFTR|||Lines the common bile duct.
+                          Peribiliary gland cell|PDX1, SOX9, MUC6|||Small glands in the bile duct wall that hold progenitors.
+                      Midgut and hindgut|CDX2, CDX1, posterior HOX genes, SATB2 (colon), HNF4A, GATA4 (proximal)|SOX2, PDX1 (distal)|WNT, FGF4 (posterior), BMP|Intestine, colon and, via the cloaca, bladder and prostate epithelium.
+                        Small intestinal epithelium|CDX2, HNF4A, ELF3, KLF5, VIL1|SOX2|WNT and R-spondin, EGF, NOTCH, BMP inhibition (NOG, GREM1)|Crypt–villus unit renewed every ~5 days.
+                          *Intestinal stem cell|LGR5, OLFM4, ASCL2, SMOC2, EPHB2|ATOH1|WNT/R-spondin from trophocytes, Paneth cells and telocytes; EGF; NOTCH (DLL1/4 from Paneth cells)|Crypt base columnar cell.
+                            ~Transit-amplifying cell|MKI67, MYC, OLFM4 (low)|LGR5 (falling)|WNT falling, BMP rising up the villus|Divides four to five times on the way out of the crypt before choosing a fate.
+                              ~Absorptive progenitor|HES1, NOTCH1, CDX2|ATOH1|NOTCH on (DLL1 and DLL4 from secretory neighbours)|The default choice when NOTCH is on.
+                                Enterocyte|VIL1, FABP2, APOA4, SI, ALPI, SLC5A1, HES1|ATOH1, LGR5|NOTCH on (HES1), BMP at the villus tip, HNF4A|Absorbs nutrients.
+                                M (microfold) cell|SPIB, GP2, SOX8, TNFAIP2|VIL1 (low)|RANKL from Peyer's patch stroma|Samples gut antigens.
+                                BEST4+ cell|BEST4, OTOP2, CA7, GUCA2B|ATOH1|NOTCH|Ion-transporting cell; prominent in humans, absent in mice.
+                              ~Secretory progenitor|ATOH1, DLL1, SPDEF (goblet and Paneth)|HES1|NOTCH off|Chosen when NOTCH is off. Tuft cells need POU2F3 and can form even without ATOH1.
+                                Intestinal goblet cell|ATOH1, SPDEF, KLF4, MUC2, TFF3, CLCA1|HES1|NOTCH off, IL-13|Mucus layer (small intestine and colon).
+                                Paneth cell|ATOH1, SOX9, SPDEF, DEFA5, DEFA6, LYZ|HES1|High WNT, NOTCH off|Antimicrobial peptides and stem cell niche (small intestine).
+                                Intestinal tuft cell|POU2F3, DCLK1, TRPM5, IL25, PTGS1|ATOH1 (partly)|IL-13 feed-forward loop|Type 2 immune sentinel (helminths).
+                                ~Enteroendocrine progenitor|NEUROG3, NEUROD1, ARX|||Short-lived precursors that choose a hormone as they move up the villus; BMP shifts the choice.
+                                  Enteroendocrine cell|NEUROG3, NEUROD1, INSM1, ARX, PAX4, CHGA|HES1|NOTCH off; a BMP gradient along the crypt–villus axis switches hormones|About 1% of gut epithelial cells.
+                                    Enterochromaffin cell|TPH1, LMX1A, DDC, CHGA, PIEZO2|GCG|Mechanical stretch, microbial metabolites|Makes ~90% of body serotonin.
+                                    L cell|GCG (GLP-1, GLP-2), PYY, INSL5 (colon)|GIP (in distal)|Nutrients, bile acids→TGR5|GLP-1 (target of semaglutide-type drugs).
+                                    K cell|GIP, PDX1|PYY|Glucose and fat|GIP incretin.
+                                    I cell|CCK, NEUROD1|SCT (low)|Fat and protein|Cholecystokinin.
+                                    S cell|SCT|CCK (low)|Acid in the duodenum|Secretin.
+                                    Mo cell|MLN, GHRL|GCG|Fasting migrating motor complex|Motilin (absent in mice).
+                                    N cell|NTS, PYY|GIP|Fat|Neurotensin (ileum).
+                            Brunner gland cell|MUC6, TFF2, PDX1|||Duodenal submucosal glands whose alkaline mucus meets the acid from the stomach.
+                        Colonic epithelium|SATB2, CDX2, HOXA13, HOXB13|GATA4|WNT, BMP, short-chain fatty acids|Water and salt absorption.
+                          *Colonic stem cell|LGR5, SATB2, OLFM4 (low), ASCL2|CA1|WNT, R-spondin, EGF|Origin of colorectal cancer (APC loss).
+                            Colonocyte|SATB2, CA1, CA2, SLC26A3, AQP8, CEACAM7|LGR5|BMP, NOTCH on, butyrate|Absorptive colonic cell.
+                            Colonic goblet cell|MUC2, CLCA1, FCGBP, ZG16|||Twice as common as in the small intestine; build the two-layered colonic mucus.
+                            Deep crypt secretory cell|REG4, MUC2, SPINK4|||Sit next to stem cells as Paneth cells do in the small intestine.
+                            Colonic enteroendocrine L cell|GCG, PYY, INSL5|||Release GLP-1, PYY and INSL5.
+                        Urogenital sinus (cloacal endoderm)|FOXA1, GATA3, ISL1, SHH, HOXA13, HOXD13|CDX2|SHH; FGF10 and androgen signals from mesenchyme; retinoic acid|Separated from the rectum by the urorectal septum.
+                          *Urothelial basal cell|TP63, KRT5, SHH|UPK1B|SHH→WNT feedback, FGF7|Bladder progenitor layer.
+                            *Urothelial intermediate cell|UPK1B, KRT13, GATA3, PPARG|TP63 (low)|PPARγ, retinoic acid|Middle layer.
+                              Umbrella cell|UPK1A, UPK1B, UPK2, UPK3A, KRT20, GATA3, FOXA1, PPARG|TP63|Retinoic acid, PPARγ|Impermeable luminal bladder layer.
+                          ~Prostate bud|NKX3-1, AR, FOXA1, SOX9||androgen via the mesenchyme, FGF10|Buds from the male urogenital sinus under testosterone.
+                            *Prostate basal cell|TP63, KRT5, KRT14, KRT15|KLK3|NOTCH, FGF|Progenitor layer.
+                              Prostate luminal cell|NKX3-1, AR, FOXA1, HOXB13, KLK3, KRT8, KRT18, TMPRSS2|TP63|DHT→AR, FGF10, SHH, NOTCH|Secretes PSA; origin of prostate cancer.
+                              Prostate neuroendocrine cell|CHGA, SYP, ASCL1|AR|Androgen-independent|Rare.
+                            Prostate club cell|SCGB1A1, PIGR, MMP7|||Club-like cells of the urethra and proximal prostate ducts.
+                          Bulbourethral gland cell|MUC5B, KRT7, AR|||Cowper's glands: clear mucus before ejaculation.
+                          Bartholin gland cell|MUC5B, KRT7|||Female counterpart of the bulbourethral glands; lubricate the vestibule.
+                          Urethral gland (Littre) cell|MUC5B, KRT7|||Mucous glands along the penile urethra.
+                    @m Mesoderm|TBXT, MIXL1, MESP1, TBX6, HAND1, FOXF1, PDGFRA, CDH2, SNAI1|SOX2, CDH1, POU5F1|WNT3 and WNT3A, BMP4 (posterior and lateral), FGF8, low–medium NODAL|Middle germ layer: axial, paraxial, intermediate and lateral plate mesoderm along a BMP gradient (low near the midline, high laterally).
+                      Axial mesoderm|TBXT, FOXA2, NOTO, GSC, SHH, CHRD, NOG|MSGN1|High NODAL, low WNT; secretes SHH, CHRD and NOG|Node and midline organiser.
+                        ~Prechordal plate|GSC, OTX2, SHH, FOXA2|TBXT|NODAL|Patterns the forebrain through SHH (holoprosencephaly if lost); contributes to head mesoderm.
+                        Notochord|TBXT, NOTO, FOXA2, SHH, CHRD, SOX5, SOX6|PAX1|Secretes SHH and NOG|Induces floor plate, sclerotome and dorsal pancreas.
+                          Nucleus pulposus cell|TBXT, KRT8, KRT18, KRT19, CD24, ACAN|PAX1|SHH (autocrine), TGF-β|Notochord cells become the gel core of each intervertebral disc.
+                          ~Notochordal (vacuolated) cell|TBXT, KRT8, KRT18|||Vacuole-filled cells at the centre of the disc in children, replaced by chondrocyte-like cells by adulthood.
+                        ~Node (left–right organiser) cell|FOXJ1, NODAL, DAND5, NOTO||leftward fluid flow from spinning cilia|Cilia in a small pit push fluid to the left, which tells the embryo its left from its right.
+                      Intermediate mesoderm|OSR1, PAX2, PAX8, LHX1, WT1|FOXF1|Medium BMP, retinoic acid, FGF and WNT|Kidneys, gonads, adrenal cortex and reproductive ducts.
+                        Metanephric mesenchyme (nephron progenitor)|SIX2, CITED1, SALL1, WT1, OSR1, EYA1|FOXD1|FGF9 and FGF20, BMP7; WNT9B from the ureteric bud triggers WNT4, LHX1, PAX8 (mesenchyme-to-epithelium)|About 1 million nephrons per kidney, all made before birth.
+                          ~Pretubular aggregate|WNT4, FGF8, PAX8, LHX1|SIX2, CITED1|WNT9B from the ureteric bud|Progenitors next to a ureteric tip clump together and turn epithelial.
+                            ~Renal vesicle|LHX1, JAG1, DLL1, CCND1||NOTCH|The first hollow ball of each nephron, already split into a distal and a proximal half.
+                              ~Comma-shaped body|LHX1, JAG1, HNF1B|||The vesicle folds; a cleft opens where the glomerular capillaries will grow in.
+                                ~S-shaped body|HNF1B, LHX1, POU3F3 (distal), WT1 (proximal)||NOTCH, BMP, WNT|The nephron's ground plan: its three segments map onto the mature tubule from glomerulus to distal end.
+                                  ~Proximal S-segment (glomerular)|WT1, MAFB, FOXC2, TCF21||VEGFA from podocytes draws in capillaries|The cup at the end of the S-shaped body: Bowman's capsule and podocytes.
+                                    Podocyte|WT1, MAFB, TCF21, NPHS1, NPHS2, PODXL|PAX2, PAX8|NOTCH off, VEGFA (secreted to endothelium)|Filtration slit diaphragm; nephrotic syndrome.
+                                    Parietal epithelial cell|PAX8, CLDN1, CD24|NPHS1|NOTCH|Bowman's capsule.
+                                  ~Medial S-segment (tubular)|HNF1B, HNF4A, CDH6||NOTCH2|Becomes the proximal tubule and the descending limb.
+                                    Proximal tubule cell|HNF1A, HNF4A, LRP2, CUBN, SLC34A1, SLC5A2 (SGLT2)|MAFB|NOTCH2, HNF4A|Reabsorbs most of the filtrate; target of SGLT2 inhibitors.
+                                    Loop of Henle thin limb cell|AQP1, CRYAB, CLDN10|LRP2|IRX genes|Countercurrent water handling.
+                                  ~Distal S-segment|POU3F3, IRX1, IRX2, MECOM|||Becomes the thick ascending limb, macula densa and distal tubule, and joins the collecting duct.
+                                    Thick ascending limb cell|UMOD, SLC12A1, IRX1, IRX2, CLDN16|AQP1|IRX, BMP|Target of loop diuretics.
+                                    Distal convoluted tubule cell|SLC12A3, PVALB, CALB1|SLC12A1|TGF-β|Target of thiazide diuretics.
+                                    Macula densa cell|NOS1, PTGS2, SLC12A1|UMOD|Salt sensing|Feedback to the glomerulus.
+                                    Connecting tubule cell|CALB1, SLC8A1, AQP2|||Links each nephron to the collecting duct.
+                        Renal stroma|FOXD1, PDGFRB, TCF21|SIX2|Retinoic acid, PDGF|Kidney support cells.
+                          Mesangial cell|PDGFRB, ITGA8, GATA3, DES|NPHS1|PDGF-B from endothelium|Glomerular support.
+                          Juxtaglomerular renin cell|REN, FOXD1, AKR1B10|MYH11 (low)|Low blood pressure, cAMP, NOTCH|Makes renin.
+                          Renal interstitial fibroblast (EPO-producing)|EPO, PDGFRB, NT5E, HIF2A (EPAS1)|ACTA2|Hypoxia→HIF2A|Makes erythropoietin; lost in kidney anaemia.
+                          Renal pericyte|PDGFRB, RGS5, FOXD1 (lineage)|||Wraps the capillaries around the tubules; turns into scar-making myofibroblasts in kidney disease.
+                          Medullary interstitial cell|PTGS2, TNC|||Lipid-laden cells between the loops of Henle that make prostaglandins.
+                        Adrenogonadal primordium|NR5A1 (SF1), WT1, GATA4, CBX2, EMX2, LHX9|FOXD1|WNT4, SHH, IGF|Coelomic epithelium of the genital ridge (week 5).
+                          ~Bipotential gonad (genital ridge)|NR5A1, GATA4, WT1, LHX9, EMX2|||Identical in both sexes until week 6; the choice is made by the supporting cells.
+                            ~Supporting cell precursor|NR5A1, GATA4, WT1, CBX2|||Chooses Sertoli (testis) or granulosa (ovary) fate: SRY tips it to SOX9, otherwise RSPO1, WNT4 and FOXL2 win.
+                              Sertoli cell|SOX9, AMH, DMRT1, FSHR, WT1, GATA4|FOXL2|FSH, testosterone, DHH (secreted)|Nurses sperm; AMH makes Müllerian ducts regress.
+                              ~Pre-granulosa cell|FOXL2, RSPO1, WNT4, LGR5|SOX9|RSPO1–WNT4–β-catenin with FOXL2, no SRY|Wait until they wrap oocytes into follicles.
+                                *Granulosa cell|FOXL2, CYP19A1, FSHR, AMH, INHA|SOX9|FSH, GDF9 and BMP15 from oocyte, oestradiol|Makes oestrogen and nurses the oocyte.
+                                  Granulosa-lutein cell|STAR, CYP11A1, LHCGR, PGR, HSD3B2|CYP19A1 (low)|LH surge, hCG in pregnancy|Corpus luteum progesterone.
+                                  Cumulus cell|HAS2, PTGS2, TNFAIP6||GDF9 and BMP15 from the oocyte|Granulosa cells that stay on the egg and are ovulated with it.
+                            Ovarian surface epithelial cell|WT1, KRT8, LGR5, PAX8|||Covers the ovary and heals it after each ovulation.
+                            ~Testis interstitial progenitor|NR2F2, TCF21, ARX, WT1||DHH from Sertoli cells, PDGF|Cells between the testis cords that make Leydig and peritubular myoid cells.
+                              *Stem Leydig cell|NR2F2, PDGFRA, TCF21|CYP17A1|DHH from Sertoli cells, PDGF|Spindle cells of the interstitium that make adult Leydig cells at puberty.
+                                Leydig cell|NR5A1, CYP11A1, CYP17A1, HSD3B2, INSL3, LHCGR|SOX9|DHH from Sertoli cells, PDGF-A, LH (adult)|Testosterone.
+                              Peritubular myoid cell|ACTA2, MYH11, CNN1, AR||TGF-β, androgens|Contracts the seminiferous tubules.
+                              ~Fetal Leydig cell|INSL3, CYP17A1, STAR, HSD3B2||DHH, then hCG and LH|Make the testosterone and INSL3 that masculinise the fetus and pull the testes down.
+                            ~Ovarian stromal progenitor|NR2F2, TCF21, ARX, WT1||DHH and IHH from granulosa cells|Stroma that turns into theca around each growing follicle.
+                              *Theca cell|CYP17A1, LHCGR, GLI1, HSD3B2|FOXL2 (low)|LH, DHH and IHH from granulosa cells|Androgens for oestrogen synthesis.
+                                Theca-lutein cell|CYP17A1, LHCGR, STAR||LH|Makes androgens in the corpus luteum that granulosa-lutein cells turn into oestrogen.
+                              Ovarian stromal cell|NR2F2, ARX, DCN|||The dense spindle-cell stroma of the ovary.
+                          Adrenal cortex|NR5A1, STAR, CYP11A1, MC2R|WT1, GATA4|ACTH→MC2R, SHH from the capsule, WNT4, angiotensin II|Steroid hormones; fetal zone makes DHEA-S for placental oestrogen.
+                            Adrenal capsule progenitor|GLI1, WT1, RSPO3, NR5A1 (low)||SHH from the glomerulosa, RSPO3–WNT|Capsule cells that feed new cortical cells inward; the zones are stages of one migrating stream.
+                            ~Fetal zone cell|CYP17A1, SULT2A1, NR5A1|HSD3B2|ACTH|Most of the fetal adrenal; makes the DHEA-S that the placenta turns into oestrogen. Gone soon after birth.
+                            *Zona glomerulosa cell|CYP11B2, DAB2, VSNL1|CYP11B1, CYP17A1|Angiotensin II, potassium, WNT/β-catenin|Aldosterone.
+                              *Zona fasciculata cell|CYP11B1, MC2R, NR5A1|CYP11B2|ACTH→cAMP–PKA|Cortisol.
+                                Zona reticularis cell|CYB5A, SULT2A1, CYP17A1|CYP11B2|ACTH, starts at adrenarche|DHEA and adrenal androgens.
+                        Mesonephric (Wolffian) duct|PAX2, PAX8, LHX1, GATA3, EMX2||Testosterone→AR keeps it (regresses in females)|Male reproductive ducts.
+                          Epididymal principal cell|AR, CRISP1, DEFB126, SPAG11B|FOXI1|Testosterone, factors in testicular fluid|Sperm maturation.
+                          Epididymal clear cell|FOXI1, ATP6V1B1, ATP6V1A|AR (low)|Bicarbonate, cAMP|Acidifies the epididymal lumen.
+                          Seminal vesicle and vas deferens epithelial cell|AR, SEMG1, SEMG2, PAX2|FOXI1|DHT→AR|Seminal fluid.
+                          Ureteric bud|RET, GATA3, WNT9B, WNT11, EMX2, ELF5|SIX2|GDNF→RET/GFRA1, FGF10, retinoic acid|Branches ~15 times to build the collecting system.
+                            ~Ureteric trunk (collecting duct progenitor)|GATA3, ELF5, HNF1B, FOXI1 (intercalated)|RET|NOTCH (principal), FOXI1 (intercalated)|Stalks behind the tips become collecting ducts with a salt-and-pepper mix of principal and intercalated cells.
+                              Collecting duct principal cell|AQP2, SCNN1G, AVPR2, ELF5, GRHL2|FOXI1|Vasopressin→AVPR2, aldosterone|Final water and sodium control.
+                              Type A intercalated cell|FOXI1, ATP6V1B1, SLC4A1|AQP2|Acidosis, aldosterone|Secretes acid.
+                              Type B intercalated cell|FOXI1, SLC26A4|SLC4A1|Alkalosis|Secretes bicarbonate.
+                            Ureteric and renal pelvis urothelium|TP63, UPK1B, UPK3A, GATA3, KRT5|RET|SHH, retinoic acid|Urinary drainage lining.
+                            ~Ureteric tip|RET, WNT11, ETV5, SOX9||GDNF from the cap mesenchyme|Branching tips that induce about a million nephrons per kidney.
+                          Epididymal basal cell|KRT5, TP63, KRT14|||Flat cells under the epithelium that sense the lumen with long processes.
+                        Paramesonephric (Müllerian) duct|PAX8, LHX1, WNT7A, HOXA9, HOXA10, HOXA11, HOXA13|SOX9 (in females)|WNT7A, oestrogen; AMH→AMHR2 makes it regress in males|Fallopian tubes, uterus, cervix, upper vagina.
+                          ~Oviduct epithelium|PAX8, HOXA9, WT1|||The duct's top end stays separate and becomes the fallopian tube.
+                            Fallopian tube ciliated cell|FOXJ1, CAPS, PAX8 (low)|OVGP1|Oestrogen, NOTCH off|Moves the egg.
+                            Fallopian tube secretory cell|PAX8, OVGP1, ESR1|FOXJ1|Oestrogen, progesterone|Origin of high-grade serous 'ovarian' cancer.
+                          ~Uterine epithelium|PAX8, HOXA10, FOXA2 (glands)||WNT7A, progesterone|The fused lower ducts form the uterus; glands bud from its surface after birth.
+                            Endometrial luminal epithelial cell|PAX8, ESR1, PGR, LIF, MSX1|FOXA2|Oestrogen then progesterone (window of implantation)|Embryo attachment surface.
+                            Endometrial glandular epithelial cell|FOXA2, PAX8, SOX9, PAEP|LIF (low)|Progesterone, oestrogen, WNT|Uterine 'milk' (histiotroph).
+                            Endometrial ciliated cell|FOXJ1, PAX8||oestrogen|Ciliated surface cells of the proliferative phase.
+                          ~Müllerian duct mesenchyme|HOXA10, HOXA11, WT1, PDGFRA||WNT7A from the duct, later oestrogen and progesterone|Mesenchyme around the duct that becomes endometrial stroma and uterine muscle.
+                            *Endometrial stromal cell|HOXA10, HOXA11, PGR, ESR1, PDGFRB|FOXL2|Oestrogen, progesterone|From mesenchyme around the duct.
+                              Decidual stromal cell|HAND2, FOXO1, PRL, IGFBP1, WT1|MKI67|Progesterone plus cAMP (decidualisation), IL-11|Maternal partner of the invading trophoblast.
+                            Myometrial smooth muscle cell|OXTR, ACTA2, MYH11, ESR1, PGR|MKI67|Oestrogen, progesterone, oxytocin at labour|Uterine contraction; fibroids.
+                          ~Cervicovaginal epithelium|HOXA13, TP63 (squamous), KRT7 (columnar)|||The lowest part of the fused ducts: cervix and upper vagina.
+                            Ectocervical and vaginal squamous cell|TP63, KRT5, KRT13, ESR1|PAX8|Mesenchyme-induced TP63, oestrogen|Stratified lining.
+                            Endocervical columnar cell|MUC5B, KRT7, PAX8|TP63|Oestrogen|Cervical mucus.
+                        ~Mesonephric tubules|PAX2, PAX8, LHX1, WT1|||Tubules of the temporary fetal kidney (weeks 4–10); in males a few survive as the efferent ducts of the testis.
+                          Efferent duct ciliated cell|FOXJ1, ESR1|||Stirs sperm along from the testis to the epididymis.
+                          Efferent duct non-ciliated cell|ESR1, AQP1, SLC9A3||oestrogen|Takes back most of the fluid leaving the testis.
+                      Lateral plate mesoderm|FOXF1, HAND1, HAND2, PRRX1, ISL1, BMP4|PAX3, MEOX1|High BMP4, WNT|Splits into splanchnic (gut-side) and somatic (body-wall) layers around the coelom.
+                        ~Splanchnic lateral plate mesoderm|FOXF1, HAND1, NKX2-5 (heart field), GATA4|PRRX1|BMP4, signals from the endoderm below|The inner layer, lying on the endoderm: heart, blood, vessels and the wall of the gut and lungs.
+                          Cardiac mesoderm|MESP1, NKX2-5, GATA4, HAND1, HAND2, MEF2C, TBX5 (first heart field), ISL1 (second heart field), TBX20|SOX2, TBXT|BMP2/4, early WNT then WNT inhibition (DKK1), FGF8 and FGF10 (second heart field), retinoic acid (posterior), NOTCH, NRG1|Heart tube beats from day 22.
+                            ~Second heart field|ISL1, TBX1, FGF10, MEF2C|TBX5 (front part)|FGF8, FGF10, SHH from the pharyngeal endoderm, RA at the back|Added to both ends of the tube: right ventricle and outflow tract at the front, atria and inflow at the back. Shares progenitors with the jaw and throat muscles.
+                              Atrial cardiomyocyte|NR2F2, MYL7, NPPA, KCNA5, TBX5|IRX4, HEY2|Retinoic acid, BMP|Natriuretic peptide; atrial fibrillation.
+                              Sinoatrial node pacemaker cell|SHOX2, TBX3, TBX18, ISL1, HCN4|NKX2-5, GJA5|BMP, WNT|Sets the heartbeat.
+                              Outflow tract and right ventricle cardiomyocyte|HAND2, IRX4, MYL2|TBX5||Muscle of the right ventricle and the arterial pole.
+                              Branchiomeric muscle fibre|TBX1, ISL1, MYF5, MYOD1|PAX3||Muscles for chewing, facial expression, swallowing and speech; their progenitors are siblings of second heart field cells.
+                            ~First heart field|TBX5, HCN4, NKX2-5, HAND1|ISL1|BMP2, FGF, WNT blocked by DKK1|Forms the first beating tube (day 22); becomes the left ventricle and parts of the atria.
+                              *Ventricular cardiomyocyte|IRX4, HEY2, MYL2, HAND1 (left), HAND2 (right), TBX5 (left)|NR2F2|NRG1→ERBB2/4, NOTCH from endocardium, BMP10|Pumping muscle; cannot regenerate after infarction.
+                                Purkinje fibre cell|IRX3, ETV1, SCN5A, GJA5, NKX2-5, HEY2|HCN4 (low)|NRG1, endothelin-1|Fast ventricular conduction.
+                              Atrioventricular node cell|TBX3, TBX2, MSX2, HCN4|GJA5, NPPA|BMP2|Delays conduction between atria and ventricles.
+                            *Endocardial cell|NFATC1, NPR3, NOTCH1, CDH5|GATA4 (low)|VEGF, BMP2, NOTCH|Inner lining of the heart.
+                              Valve interstitial cell|SOX9, TWIST1, NFATC1, MSX1, ACAN|CDH5|TGF-β2, BMP2, NOTCH1 (endothelial-to-mesenchymal transition)|Heart valve core; NOTCH1 mutations in aortic valve disease.
+                            Epicardium (proepicardium)|TBX18, WT1, TCF21, ALDH1A2, UPK3B|NKX2-5|Retinoic acid (secreted), FGF, PDGF|Outer heart layer.
+                              Epicardial mesothelial cell|WT1, UPK3B, MSLN, KRT19|TCF21 (low)|Retinoic acid|Covers the heart.
+                              Cardiac fibroblast|TCF21, PDGFRA, POSTN, DDR2|WT1|PDGF, TGF-β|Heart scaffold; scars after infarction.
+                              Coronary vascular smooth muscle cell|PDGFRB, ACTA2, MYH11, NOTCH3|TCF21|PDGF-BB, JAG1→NOTCH3|Coronary artery wall.
+                              Coronary pericyte|PDGFRB, RGS5, KCNJ8|||Wraps the capillaries of the heart.
+                          Angioblast (endothelial lineage)|ETV2, KDR, TAL1, FLI1, ERG, SOX7, SOX17, SOX18|TBXT|VEGFA→KDR, BMP, FGF2, SHH|Vasculogenesis then angiogenesis.
+                            Arterial endothelial cell|SOX17, HEY1, HEY2, EFNB2, DLL4, GJA5|NR2F2, EPHB4|High VEGFA, NOTCH1, blood flow|Arteries.
+                            *Venous endothelial cell|NR2F2, EPHB4, NRP2, ACKR1|HEY2, EFNB2|Low VEGF, NOTCH off, BMP|Veins.
+                              ~Lymphatic endothelial progenitor|PROX1, SOX18, NR2F2||VEGFC|Cells in the cardinal veins switch on PROX1 and bud off to form the lymph sacs.
+                                *Lymphatic endothelial cell|PROX1, FLT4 (VEGFR3), LYVE1, PDPN, SOX18, NR2F2|KDR (low)|VEGF-C→VEGFR3 (with CCBE1, ADAMTS3)|Sprouts from cardinal veins (week 6); lymphoedema if defective.
+                                  Schlemm's canal endothelial cell|PROX1, KDR, FLT4||VEGFC, ANGPT–TIE2|Drains aqueous humour from the eye; fails in glaucoma.
+                              High endothelial venule cell|GLYCAM1, MADCAM1, CHST4|PLVAP (low)|Lymphotoxin β→LTβR|Lets lymphocytes enter lymph nodes.
+                            *Capillary endothelial cell|CA4, PLVAP, KDR, RGCC|GJA5|VEGFA, angiopoietin-1→TIE2|Exchange vessels.
+                              Blood–brain barrier endothelial cell|SLC2A1, CLDN5, MFSD2A, LEF1, ABCB1|PLVAP|WNT7A/B from neural tissue (via GPR124 and RECK), SHH|Tight barrier of the brain.
+                              Glomerular endothelial cell|EHD3, PLAT, EMCN, KDR|ABCB1|VEGFA from podocytes|Fenestrated filter.
+                              Liver sinusoidal endothelial cell|STAB2, LYVE1, FCGR2B, GATA4, MAF|CD34|VEGFA, BMP9|Discontinuous, scavenging endothelium; makes WNT for liver zonation.
+                              Lung aerocyte (aCap)|CA4, EDNRB, APLN||VEGFA from alveolar type 1 cells|Large, thin capillary cells specialised for gas exchange.
+                              Lung general capillary cell (gCap)|PLVAP, APLNR, KIT|||Control vessel tone and act as capillary stem cells.
+                            Haemogenic endothelium (definitive blood)|RUNX1, GATA2, TAL1, LMO2, CBFB, GFI1, GFI1B|SOX17 (switched off during EHT)|NOTCH1, WNT, BMP4, VEGF, blood-flow shear stress, nitric oxide, inflammatory IFN signalling|Haematopoietic stem cells bud from the dorsal aorta (AGM region, ~day 27–40), then colonise fetal liver and finally bone marrow.
+                              ~Intra-aortic haematopoietic cluster cell|RUNX1, GFI1, KIT, CD34||NOTCH1, blood-flow shear, inflammatory signals|Endothelial cells on the aorta floor round up and bud off as the first stem cells (week 5).
+                                Haematopoietic stem cell|CD34, PROCR, HLF, MECOM, HOXA9, MLLT3, KIT, MPL|CD38, lineage markers|SCF (KITLG), TPO, CXCL12, angiopoietin-1, NOTCH|Lifelong blood source; the basis of bone marrow transplantation.
+                                  *Long-term HSC (bone marrow)|HLF, MECOM, PROCR, CD34, THY1, MLLT3|MKI67 (quiescent)|CXCL12 and SCF from LEPR+ stromal cells, TPO, TGF-β|Rarely divides; ~1 in 10⁶ marrow cells.
+                                    ~Multipotent progenitor (MPP)|CD34, FLT3|HLF, MECOM|SCF, FLT3 ligand, TPO|Can still make every blood cell but no longer renews itself for life.
+                                      Common myeloid progenitor|SPI1 (PU.1), CEBPA, GATA1, GATA2|IKZF1 (low)|SCF, IL-3, GM-CSF, TPO|PU.1 vs GATA1 antagonism splits it further.
+                                        Megakaryocyte–erythroid progenitor|GATA1, KLF1, FLI1, TAL1|SPI1|EPO, TPO, SCF|KLF1 (red cells) vs FLI1 (platelets).
+                                          ~BFU-E (burst-forming unit–erythroid)|GATA1, KIT, CD34 (low)||SCF, IL-3|Earliest red-committed progenitor; forms big "bursts" in culture.
+                                            ~CFU-E (colony-forming unit–erythroid)|GATA1, KLF1, EPOR, TFRC||EPO, most sensitive stage|Depends on erythropoietin from the kidney to survive.
+                                              ~Proerythroblast|GATA1, KLF1, TFRC, TAL1||EPO, iron|First recognisable red cell precursor: big, with deep blue cytoplasm.
+                                                ~Basophilic erythroblast|HBB, HBA1, ALAS2|||Ribosomes fill the cell to make haemoglobin.
+                                                  ~Polychromatic erythroblast|HBB, SLC4A1, GYPA|||Haemoglobin builds up; the last stage that divides.
+                                                    ~Orthochromatic erythroblast|HBB, SLC4A1|MKI67|contact with the central macrophage of the erythroblastic island|The nucleus condenses and is pushed out.
+                                                      Reticulocyte|HBB, TFRC (falling)|||Young red cell with leftover ribosomes; matures within 1–2 days in the blood.
+                                                        Erythrocyte|GATA1, KLF1, TAL1, EPOR, HBB, HBA1, ALAS2, SLC4A1|nucleus and organelles (lost), SPI1|EPO→EPOR, SCF, iron, BMP4 (stress)|Red blood cell; ~2.5 million made per second.
+                                                      ~Pyrenocyte (extruded nucleus)||||The expelled nucleus in a thin rim of membrane, eaten at once by the macrophage.
+                                          ~Megakaryoblast|GATA1, FLI1, ITGA2B, MPL|KLF1|TPO via MPL|Copies its DNA without dividing until it holds 16 to 64 sets.
+                                            *Megakaryocyte|FLI1, RUNX1, GATA1, NFE2, ITGA2B, GP1BA, PF4|KLF1|TPO→MPL, IL-11|Giant polyploid cell; sheds platelets.
+                                              Platelet|ITGA2B, GP1BA, GP6, PF4, PPBP|nucleus|TPO|Anucleate fragment for clotting.
+                                        Granulocyte–monocyte progenitor|CEBPA, SPI1, GFI1, IRF8|GATA1, KLF1|G-CSF, M-CSF, GM-CSF, IL-3|High CEBPA→granulocytes; high PU.1 and IRF8→monocytes.
+                                          ~Myeloblast|CEBPA, CD34, KIT, MPO (starting)||G-CSF, GM-CSF, IL-3|Smallest recognisable granulocyte precursor, no granules yet.
+                                            ~Promyelocyte|MPO, ELANE, AZU1, CEBPE|CD34|G-CSF|Makes the primary (azurophil) granules.
+                                              ~Neutrophilic myelocyte|CEBPE, LTF, CAMP||G-CSF|Makes the specific granules; last dividing stage.
+                                                ~Metamyelocyte|LTF, MMP8, CAMP|MKI67||Kidney-shaped nucleus; no more division.
+                                                  ~Band neutrophil|MMP9, CXCR2|||Horseshoe nucleus; released early in infection.
+                                                    Neutrophil|CEBPE, GFI1, ELANE, MPO, CSF3R, CXCR2, FCGR3B|IRF8|G-CSF→CSF3R, GM-CSF|Most abundant white cell.
+                                              ~Eosinophilic myelocyte|GATA1, CEBPE, IL5RA, CLC||IL-5|Fills with orange-staining granules of major basic protein. Human data suggest eosinophils branch off close to the red cell side.
+                                                Eosinophil|GATA1, CEBPE, IL5RA, PRG2, EPX, CLC|IRF8|IL-5, IL-3, GM-CSF|Anti-parasite; asthma.
+                                              ~Basophil progenitor|GATA2, CEBPA, FCER1A, HDC||IL-3|Shares an early progenitor with mast cells and eosinophils.
+                                                Basophil|GATA2, CEBPA, FCER1A, HDC, CPA3|KIT|IL-3, TSLP|Histamine and IL-4.
+                                          ~Mast cell progenitor|GATA2, KIT, FCER1A, CPA3||SCF, IL-3|Leaves the marrow immature and finishes in tissues.
+                                            Mast cell|KIT, GATA2, MITF, TPSAB1, CPA3, FCER1A|CEBPA|SCF (KITLG)→KIT, IL-3, IL-4|Tissue-resident; allergy.
+                                              Mucosal mast cell|TPSAB1, KIT|CMA1|IL-3, IL-9|Tryptase-only mast cells of the gut and airway lining.
+                                              Connective tissue mast cell|TPSAB1, CMA1, CPA3||SCF|Tryptase-and-chymase mast cells of skin and vessel walls.
+                                          ~Monocyte–dendritic cell progenitor (MDP)|IRF8, CSF1R, CX3CR1, FLT3|CEBPE|M-CSF, FLT3 ligand|IRF8 steers away from granulocytes toward monocytes and dendritic cells.
+                                            ~Monoblast|IRF8, KLF4, CSF1R, CEBPB||M-CSF|Large precursor with a round nucleus.
+                                              ~Promonocyte|CSF1R, CD14, LYZ|||Indented nucleus; leaves the marrow as a monocyte.
+                                                *Classical monocyte|CD14, LYZ, CSF1R, KLF4, IRF8, CCR2|FCGR3A|M-CSF (CSF1), GM-CSF|Blood monocyte; becomes macrophages and dendritic cells.
+                                                  Non-classical monocyte|FCGR3A, NR4A1, CX3CR1|CCR2, CD14 (low)|NOTCH2 (DLL1), CSF1|Patrols vessel walls.
+                                                  Splenic red pulp macrophage|SPIC, VCAM1, HMOX1, CD163|CCR2|Heme→SPIC|Recycles old red cells and iron.
+                                                  ~Preosteoclast (fusing)|NFATC1, DCSTAMP, OCSTAMP, ACP5||RANKL, M-CSF|Precursors that fuse into giant bone-dissolving cells.
+                                                    Osteoclast|NFATC1, ACP5, CTSK, CALCR, DCSTAMP, OCSTAMP|IRF8|RANKL (TNFSF11)→RANK, M-CSF; OPG blocks|Multinucleated bone resorber.
+                                                  Intestinal macrophage|CX3CR1, CD163, IL10, MRC1|CCR2 (after settling)|TGF-β, IL-10, microbiota|Keeps gut tolerance.
+                                                  Monocyte-derived dendritic cell|CD209, CD1C, ITGAX||GM-CSF, IL-4|Forms where there is inflammation.
+                                                  Monocyte-derived macrophage|C1QA, CD68, MRC1||M-CSF|Joins or replaces resident macrophages after injury or infection.
+                                            Dendritic cell progenitor|FLT3, IRF8, ID2, ZBTB46|CSF1R (low)|FLT3L, GM-CSF|Professional antigen-presenting cells.
+                                              ~Pre-cDC|ZBTB46, FLT3, IRF8 or IRF4||FLT3 ligand|Leaves the marrow and finishes as cDC1 (IRF8, BATF3) or cDC2 (IRF4) in tissues.
+                                                cDC1|IRF8, BATF3, ID2, XCR1, CLEC9A, CADM1|IRF4|FLT3L, NOTCH2|Cross-presents to CD8 T cells.
+                                                cDC2|IRF4, ZEB2, KLF4, CD1C, CLEC10A|IRF8 (low)|FLT3L, GM-CSF, NOTCH2|Primes CD4 helper T cells.
+                                              Plasmacytoid dendritic cell|TCF4 (E2-2), IRF7, IRF8, SPIB, LILRA4, IL3RA|ID2|FLT3L|Makes huge amounts of type I interferon.
+                                      ~Lymphoid-primed multipotent progenitor (LMPP)|FLT3, PTPRC (CD45RA), SATB1|GATA1, MPL|FLT3 ligand|Has lost red cell and platelet potential; heads toward lymphocytes.
+                                        Common lymphoid progenitor|IKZF1, IL7R, FLT3, TCF3 (E2A), RAG1|GATA1, CEBPA|IL-7, FLT3L, SCF, CXCL12|T, B and innate lymphoid cells.
+                                          T cell lineage (thymus)|NOTCH1, GATA3, TCF7, BCL11B, RAG1, RAG2, CD3E|EBF1, PAX5, CEBPA|NOTCH1 activated by DLL4 on thymic epithelium, IL-7, SCF, CXCL12, CCL25|Thymus is seeded from week 8.
+                                            ~DN2 thymocyte (T-lineage commitment)|BCL11B, GATA3, TCF7, KIT|SPI1|NOTCH1 via DLL4, IL-7, SCF|BCL11B switches on: from here the cell can only become a T cell.
+                                              ~DN3 thymocyte (TCR rearrangement)|RAG1, RAG2, PTCRA, IL2RA||NOTCH1 via DLL4 from thymic epithelium, IL-7|Rearranges TCR genes: a strong γδ signal makes a γδ T cell, a pre-TCR an αβ T cell.
+                                                ~DN4 thymocyte (β-selected)|PTCRA, CD3E, MKI67||pre-TCR signal, NOTCH1|Cells that built a working TCRβ chain multiply fast.
+                                                  ~Double-positive thymocyte (CD4+ CD8+)|RAG1, RAG2, CD4, CD8A, RORC||self peptide on cortical epithelium (positive selection)|Rearranges the TCRα gene; about 95% die by neglect or negative selection.
+                                                    ~CD4 single-positive thymocyte|ZBTB7B, CD4|CD8A, RUNX3|MHC class II recognition, AIRE-driven negative selection in the medulla|Chose CD4 because its receptor saw MHC class II.
+                                                      *Naive CD4 helper T cell|ZBTB7B (ThPOK), CD4, CCR7, SELL, TCF7|RUNX3, CD8A|IL-7, self-peptide–MHC II|Precursor of all helper subsets.
+                                                        Th1 cell|TBX21, IFNG, CXCR3, STAT4|GATA3, RORC|IL-12→STAT4, IFN-γ|Intracellular microbes.
+                                                        Th2 cell|GATA3, IL4, IL5, IL13, STAT6|TBX21|IL-4→STAT6|Helminths and allergy.
+                                                        Th17 cell|RORC, IL17A, IL17F, IL23R, STAT3|FOXP3, TBX21|TGF-β plus IL-6, IL-1β, IL-23|Fungi and extracellular bacteria; autoimmunity.
+                                                        T follicular helper cell|BCL6, CXCR5, IL21, PDCD1, ICOS|PRDM1|IL-6, IL-21, ICOSL|Helps B cells in germinal centres.
+                                                        Regulatory T cell|FOXP3, IL2RA, CTLA4, IKZF2|IL2, RORC|TGF-β, IL-2→STAT5|Self-tolerance; IPEX syndrome if FOXP3 lost.
+                                                        Memory T cell|TCF7, IL7R, CCR7 (central), BCL2|GZMB (resting)|IL-7, IL-15|Long-lived recall cells.
+                                                    ~CD8 single-positive thymocyte|RUNX3, CD8A|ZBTB7B, CD4|MHC class I recognition|Chose CD8 because its receptor saw MHC class I.
+                                                      *Cytotoxic CD8 T cell|RUNX3, CD8A, EOMES, TBX21, GZMB, PRF1|ZBTB7B, CD4|IL-2, IL-12, IL-15, IL-21, MHC I|Kills infected and cancer cells.
+                                                        Effector memory CD8 T cell|GZMK, KLRG1, CX3CR1|CCR7||Patrols blood and tissues after an infection.
+                                                        Tissue-resident memory CD8 T cell|CD69, ITGAE, CXCR6|S1PR1, KLF2|TGFβ, IL-15|Stays in skin, gut and other barriers as a first line of defence.
+                                                    NKT cell|ZBTB16 (PLZF), TBX21, TRAV10|CD8A|CD1d lipid antigens, IL-15|Invariant T cell.
+                                                    MAIT cell|ZBTB16, RORC, TRAV1-2, KLRB1|CD4|MR1 with bacterial vitamin B metabolites, IL-7|Abundant in liver and gut.
+                                                γδ T cell|SOX13, TRDC, TRGC1, RORC (some)|CD4, CD8B|IL-7, butyrophilins|Tissue sentinels; first T cells in the fetus.
+                                          B cell lineage (bone marrow)|EBF1, PAX5, TCF3, FOXO1, RAG1, RAG2, CD19, CD79A|GATA3, CEBPA, NOTCH1|IL-7 (human: partly dispensable), CXCL12, FLT3L, BAFF|Antibody-producing line.
+                                            ~Pro-B cell|PAX5, EBF1, RAG1, RAG2, DNTT||IL-7, CXCL12, SCF|PAX5 locks in the B fate; rearranges the heavy chain.
+                                              ~Pre-B cell|IGLL1, VPREB1, PAX5||IL-7, pre-BCR signal|Has a working heavy chain; now rearranges a light chain.
+                                                ~Immature B cell|IGHM, IGK or IGL, CD19|RAG1 (after selection)||Tests its new antibody on self: strong self-binding means receptor editing or death.
+                                                  ~Transitional B cell|CD24, CD38, IGHM, IGHD||BAFF|Recent marrow leavers that finish maturing in the spleen.
+                                                    *Naive B cell|MS4A1 (CD20), IGHD, IGHM, PAX5, CR2|PRDM1|BAFF→BAFFR, antigen|Circulating mature B cell.
+                                                      *Germinal centre B cell|BCL6, AICDA, MKI67, S1PR2|PRDM1, IRF4 (low)|CD40L, IL-21 from Tfh cells|Somatic hypermutation and class switching.
+                                                        Memory B cell|CD27, BCL2, ZBTB32|BCL6|IL-21, CD40L|Fast secondary responses.
+                                                        ~Plasmablast|PRDM1, XBP1, IRF4, MKI67|PAX5, BCL6|IL-21, IL-6, APRIL|Dividing antibody-secreting cells; the best settle as long-lived plasma cells in the bone marrow.
+                                                          Plasma cell|PRDM1 (BLIMP1), XBP1, IRF4, SDC1 (CD138), JCHAIN|PAX5, BCL6, MS4A1|IL-6, APRIL→BCMA, IL-21|Antibody factory; origin of myeloma.
+                                                    Marginal zone B cell|NOTCH2, CD1C, CR2, IGHM|IGHD (low)|DLL1→NOTCH2, BAFF|Fast T-independent responses in the spleen.
+                                            B-1 B cell|CD5, CD27, CD43||fetal liver origin|Fetal-derived B cells that make "natural" IgM.
+                                          Innate lymphoid lineage|ID2, NFIL3, TOX, GATA3, ZBTB16|RAG1, RAG2|IL-7, IL-15, NOTCH|No antigen receptors; tissue sentinels.
+                                            NK cell|EOMES, TBX21, NCAM1 (CD56), KLRD1, NCR1, GZMB, PRF1|CD3E|IL-15, IL-2, IL-12, IL-18|Kills virus-infected and tumour cells; decidual NK cells help build the placenta.
+                                              CD56bright NK cell|NCAM1, GZMK, SELL|FCGR3A|IL-15|Cytokine-making NK cells of lymph nodes and tissues.
+                                              CD56dim NK cell|FCGR3A, GZMB, PRF1, KIR genes||IL-15|Most blood NK cells: kill infected and tumour cells.
+                                              Decidual NK cell|NCAM1, ITGA1, KIR2DL4||IL-15 from decidual stroma|The commonest immune cell of early pregnancy; helps widen the spiral arteries.
+                                            ~Innate lymphoid cell progenitor (ILCP)|ZBTB16, ID2, GATA3, TCF7||IL-7, NOTCH|Makes the helper-like innate lymphoid cells.
+                                              ILC1|TBX21, IFNG, CD160|EOMES (low)|IL-12, IL-15|Type 1 innate immunity.
+                                              ILC2|GATA3, RORA, IL1RL1, IL5, IL13|RORC|IL-25, IL-33, TSLP|Type 2 innate immunity; asthma.
+                                              ILC3|RORC, AHR, IL22, IL23R|TBX21|IL-23, IL-1β, dietary AHR ligands|Gut barrier.
+                                              ~Lymphoid tissue inducer cell|RORC, LTA, LTB, TOX|TBX21|IL-7, RANKL, CXCL13|Builds lymph nodes in the fetus.
+                          Mural and smooth muscle cells|SRF, MYOCD, ACTA2, TAGLN, CNN1, MYH11|SOX9|PDGF-BB→PDGFRB, TGF-β, JAG1→NOTCH3|Many origins: lateral plate, somites, neural crest, epicardium.
+                            Vascular smooth muscle cell|MYH11, CNN1, ACTA2, TAGLN, MYOCD, ELN|KLF4|PDGF-BB, TGF-β, NOTCH3|Vessel tone; atherosclerosis.
+                            Pericyte|PDGFRB, CSPG4, RGS5, KCNJ8, ABCC9|MYH11 (low)|PDGF-BB from endothelium, TGF-β, angiopoietin-1|Capillary wrapping cell.
+                          Splanchnic mesenchyme and mesothelium|FOXF1, WT1, TCF21, NKX2-5 (spleen), TLX1, BARX1|PRRX1 (low)|SHH from endoderm, retinoic acid, BMP4, FGF|Stroma of gut, lung, liver and spleen.
+                            Mesothelial cell|WT1, MSLN, UPK3B, KRT19, CALB2|PDGFRB (low)|Retinoic acid, FGF9|Lines pleura, peritoneum and pericardium; mesothelioma.
+                            ~Septum transversum mesenchyme|WT1, TBX18, GATA4, LHX2||BMP and FGF to the liver bud|A sheet between heart and gut that the liver bud grows into; gives liver stellate cells and part of the diaphragm.
+                              Hepatic stellate cell|LRAT, PDGFRB, DES, RELN, LHX2, HGF|ACTA2 (quiescent)|PDGF, TGF-β→myofibroblast (fibrosis)|Stores vitamin A; drives liver fibrosis.
+                              Portal fibroblast|ELN, THY1, MSLN|||Fibroblasts around the portal tracts; drive bile duct scarring.
+                            Pancreatic stellate cell|PDGFRB, DES, GFAP|ACTA2 (quiescent)|PDGF, TGF-β|Pancreatic fibrosis.
+                            ~Gut wall mesenchyme|FOXF1, FOXF2, NKX3-2, BARX1 (stomach)||SHH and IHH from the gut lining|Builds the muscle layers, pacemaker cells and stem cell niche of the gut.
+                              Intestinal telocyte|FOXL1, PDGFRA (high), BMP4, WNT5A|GREM1|SHH from epithelium|Top of the crypt–villus BMP gradient.
+                              Intestinal trophocyte|GREM1, RSPO3, CD34, PDGFRA (low)|BMP4|SHH|Feeds R-spondin and BMP antagonists to stem cells.
+                              Visceral (gut) smooth muscle cell|FOXF1, FOXF2, NKX3-2, BARX1, MYH11|SOX9|SHH from endoderm, BMP|Peristalsis.
+                              Interstitial cell of Cajal|KIT, ANO1, ETV1|MYH11|SCF (KITLG) from smooth muscle|Gut pacemaker; GIST tumours.
+                            ~Lung mesenchyme|TBX4, TBX5, FOXF1, WNT2||SHH from the lung lining, FGF10, RA|Surrounds the branching airways and signals back to them.
+                              Lung alveolar fibroblast|TCF21, NPNT, PDGFRA, ITGA8|ACTA2|SHH, PDGF-A, FGF|Supports alveolar type 2 cells.
+                              Lung lipofibroblast|PPARG, PLIN2, TCF21|ACTA2|PTHrP from type 2 cells|Supplies lipids for surfactant.
+                              Alveolar myofibroblast|ACTA2, PDGFRA, ELN, TAGLN||PDGF-A, SHH, TGF-β|Builds alveolar septa (alveologenesis).
+                              Airway smooth muscle cell|FOXF1, TBX4, ACTA2, MYH11||SHH, FGF10, WNT|Bronchial tone; asthma.
+                            ~Lymphoid tissue organiser cell|CXCL13, CCL19, MADCAM1, VCAM1||lymphotoxin from lymphoid tissue inducer cells, RANKL|Stromal cells where each lymph node starts; they become the node's scaffold.
+                              Fibroblastic reticular cell|CCL19, CCL21, PDPN, PDGFRB|ACTA2 (low)|Lymphotoxin β→LTβR, TNF|Scaffold of lymph nodes and spleen T zones.
+                              Follicular dendritic cell|CR2 (CD21), FDCSP, CXCL13, FCER2|PDPN (low)|Lymphotoxin β, TNF|Holds antigen for B cells (stromal, not immune).
+                        Somatic lateral plate (limb bud and body wall)|PRRX1, TBX5 (arm), TBX4 and PITX1 (leg), HOX genes, MSX1|FOXF1|FGF10 (mesenchyme)→FGF8 (apical ectodermal ridge), SHH (zone of polarising activity), WNT, BMP, retinoic acid|Limb skeleton, connective tissue, fat and ventral dermis.
+                          ~Limb bud mesenchyme|PRRX1, TBX5 (arm), TBX4 and PITX1 (leg), HAND2 (back half)||FGF8 from the apical ridge, SHH from the polarising zone, WNT7A from the back|Grows out under the apical ectodermal ridge; three signalling centres set its three axes.
+                            Limb skeletal lineage|SOX9, RUNX2, SOX5, SOX6|PPARG|BMP, IHH/PTHrP feedback loop, FGF18, WNT|Endochondral bone (the same programme builds axial bones from the sclerotome).
+                              ~Joint interzone cell|GDF5, WNT9A, PRG4|SOX9|WNT9A, GDF5|A stripe that interrupts the cartilage model where a joint will form.
+                                Articular chondrocyte|PRG4, GDF5, SOX9, COL2A1, ACAN|RUNX2, COL10A1|GDF5, WNT9A at the joint interzone, mechanical load|Joint surface cartilage; osteoarthritis.
+                                Fibrocartilage chondrocyte|SOX9, COL1A1, COL2A1, SCX||TGF-β, mechanical load|Menisci and tendon insertions.
+                                Synovial fibroblast|PRG4, CD55, THY1, HAS1|SOX9|TNF, IL-6 (in arthritis), TGF-β|Lines joints and makes synovial fluid; rheumatoid arthritis.
+                              *Resting zone chondrocyte|PTHLH, SFRP5, SOX9||PTHrP–IHH loop|Skeletal stem cells at the top of each growth plate that feed the columns.
+                                *Growth plate (proliferating) chondrocyte|SOX9, COL2A1, PTH1R, ACAN|COL10A1|PTHrP→PTH1R, IHH, FGF18→FGFR3 (brakes; achondroplasia)|Drives bone lengthening until puberty ends.
+                                  Hypertrophic chondrocyte|RUNX2, COL10A1, MMP13, IHH, VEGFA|PTH1R (falling)|IHH, thyroid hormone, low PTHrP|Mineralises cartilage, then becomes osteoblasts or dies.
+                              ~Osteoprogenitor|RUNX2, SP7, ALPL|SOX9|IHH from hypertrophic chondrocytes, WNT, BMP|Perichondrial cells that turn the cartilage model into bone.
+                                *Osteoblast|RUNX2, SP7 (Osterix), ATF4, COL1A1, ALPL, IBSP, BGLAP|SOX9, PPARG|BMP2, WNT→LRP5/6, IHH, PTH|Lays down bone matrix.
+                                  Osteocyte|SOST, DMP1, PHEX, FGF23, MEPE|ALPL (low)|Mechanical load, PTH|Mechanosensor buried in bone; regulates phosphate.
+                                  Bone lining cell|RUNX2, ALPL (low)|||Flat, resting osteoblasts covering bone surfaces; can be woken to build again.
+                              Elastic cartilage chondrocyte|SOX9, COL2A1, ELN||TGF-β|External ear and epiglottis.
+                            *Bone marrow stromal (skeletal stem) cell|LEPR, CXCL12, KITLG, EBF3, PDGFRA|SP7 (low)|PDGF, FGF2, BMP|CAR cells: HSC niche and source of bone and marrow fat.
+                              Bone marrow adipocyte|PPARG, ADIPOQ, LEP, CEBPA|SP7|Glucocorticoids, ageing, low mechanical load|Increases with age and anorexia.
+                              CXCL12-abundant reticular cell|CXCL12, LEPR, KITLG, EBF3|||The niche cells that hold blood stem cells in the marrow.
+                            Limb tenocyte|SCX, MKX, TNMD||TGFβ, FGF from muscle|Limb tendons come from lateral plate, unlike those of the back.
+                            *Muscle connective tissue fibroblast|TCF7L2, OSR1, PDGFRA|||Fibroblasts that lay out the pattern of the limb muscles.
+                              Fibro-adipogenic progenitor|PDGFRA, TCF21, CD34|||Muscle-resident stromal cells that help regeneration but turn into fat and scar in chronic disease.
+                          *Preadipocyte|PDGFRA, PPARG, ICAM1, CEBPA||insulin, glucocorticoids, BMP4|Committed fat precursors in the stromal fraction of fat tissue.
+                            White adipocyte|PPARG, CEBPA, ADIPOQ, LEP, PLIN1, FABP4, LPL|PREF1 (DLK1), UCP1|Insulin, glucocorticoids, BMP2/4 for commitment; WNT10B inhibits|Stores fat; makes leptin and adiponectin.
+                            Beige adipocyte|PRDM16, UCP1, EBF2, PPARGC1A, CIDEA|LEP (low)|Cold and β3-adrenergic signalling, FGF21, BMP7, natriuretic peptides|Inducible thermogenic fat within white depots.
+                          *Ventral dermal fibroblast|PRRX1, TWIST2, PDGFRA, MSX1|EN1|WNT, PDGF, TGF-β|Dermis of limbs and belly.
+                            Myofibroblast (wound)|ACTA2, TAGLN, COL1A1, POSTN|PPARG|TGF-β1, mechanical tension, PDGF|Appears in wound healing and fibrosis.
+                      ~Cranial paraxial mesoderm|TBX1, PITX2, TCF21, MSC|PAX3|BMP and WNT inhibitors from the head, FGF|Unsegmented head mesoderm in front of the somites: eye muscles, the back of the skull and head blood vessels.
+                        Extraocular muscle fibre|PITX2, MYH13, TBX1|PAX3||The fastest muscles in the body; spared in Duchenne muscular dystrophy.
+                        Mesodermal skull osteoblast|RUNX2, SP7, MSX2|||Parietal and occipital bones and the skull base.
+                    ~Neuromesodermal progenitor (NMP)|SOX2, TBXT, NKX1-2, CDX2, HOX genes in order||WNT3A, FGF8, GDF11 (switches the HOX code)|Bipotent cells at the node–streak border that build the body from the neck down: high SOX2 makes spinal cord, high TBXT makes trunk mesoderm.
+                      @e ~Spinal cord neural tube|SOX2, PAX6, HOX genes|TBXT|RA from the somites, SHH from the notochord, BMP from the roof|The posterior neural tube; opposing SHH and BMP gradients pattern 11 progenitor domains.
+                        ~Ventral progenitor domains (p0–p3, pMN)|NKX6-1, OLIG2 (pMN), NKX2-2 (p3), DBX1|PAX3, PAX7|SHH, high to low|Ventral half of the cord, sorted by SHH dose.
+                          Spinal motor neuron|OLIG2, MNX1, ISL1, ISL2, LHX3, CHAT, FOXP1|NKX2-2, IRX3|High SHH, retinoic acid, FGF|Drives skeletal muscle; lost in ALS and SMA.
+                            Alpha motor neuron|MNX1, ISL1, CHAT, PRPH|ESRRG||Drive the force-making muscle fibres; the cells lost in ALS.
+                            Gamma motor neuron|MNX1, ESRRG, GFRA1|||Set the tension of muscle spindles.
+                            Preganglionic autonomic neuron|ISL1, NOS1, FOXP1|||Visceral motor neurons of the thoracic and sacral cord that drive the autonomic ganglia.
+                          Ventral spinal interneuron (V0–V3)|EVX1, EN1, VSX2, SIM1, NKX2-2||Graded SHH|Locomotor circuits.
+                            V0 commissural interneuron|EVX1, PITX2|||Cross the midline to alternate left and right legs.
+                            V1 inhibitory interneuron and Renshaw cell|EN1, FOXP2, CALB1 (Renshaw)|||Renshaw cells give motor neurons negative feedback.
+                            V2a excitatory interneuron|VSX2, SOX14|||Set the speed and left–right timing of walking.
+                            V3 interneuron|SIM1, NKX2-2|||Balance the locomotor rhythm.
+                        ~Dorsal progenitor domains (dP1–dP6)|PAX3, PAX7, MSX1, OLIG3, PTF1A (dP4)|NKX6-1|BMP and WNT from the roof plate|Dorsal half: interneurons for touch, pain, itch and body position.
+                          Dorsal spinal interneuron (dI1–dI6)|ATOH1, OLIG3, LBX1, TLX3, PAX2|NKX6-1|BMP and WNT from the roof plate|Sensory relay neurons.
+                            Dorsal horn excitatory interneuron|LMX1B, TLX3, TAC1, GRP|PAX2||Relay pain, itch and temperature.
+                            Dorsal horn inhibitory interneuron|PAX2, LBX1, GAD2, PRDM8|TLX3||Gate pain and itch; their loss causes chronic pain.
+                            Spinocerebellar relay neuron|LHX2, LHX9, BARHL1|||dI1 neurons that report limb position to the cerebellum.
+                        ~Floor plate cell|FOXA2, SHH, NTN1|||Midline cells that pattern the cord with SHH and guide axons across.
+                        ~Roof plate cell|LMX1A, GDF7, WNT1, BMP6|||Dorsal midline organiser.
+                      @m Paraxial (presomitic) mesoderm|TBX6, MSGN1, HES7, LFNG, MESP2, RIPPLY2|TBXT (anterior)|WNT3A and FGF8 (posterior gradient) vs retinoic acid (anterior); NOTCH/HES7 segmentation clock (~5 h in humans)|Segments into 42–44 somite pairs.
+                        Somite|PAX3, MEOX1, TCF15, FOXC2|TBX6|Retinoic acid, WNT, SHH|Epithelial blocks that split into sclerotome and dermomyotome.
+                          Sclerotome|PAX1, PAX9, NKX3-2, SOX9, FOXC2, TWIST1|PAX3|SHH from notochord and floor plate, NOG|Vertebrae, ribs, axial cartilage and tendons.
+                            ~Vertebral sclerotome|PAX1, PAX9, NKX3-2, SOX9||SHH from the notochord, NOGGIN|Wraps the notochord and neural tube to build vertebrae and discs; each vertebra forms from halves of two neighbouring sclerotomes.
+                              *Axial chondrocyte|SOX9, SOX5, SOX6, COL2A1, ACAN|RUNX2 (early)|IHH/PTHrP, BMP, FGF18|Vertebral and rib cartilage.
+                                Vertebral osteoblast|RUNX2, SP7, COL1A1||IHH, WNT|Replaces each vertebra's cartilage model with bone.
+                              Annulus fibrosus cell|SCX, COL1A1, COL2A1, PAX1|TBXT|TGF-β|Outer ring of the intervertebral disc.
+                            ~Syndetome|SCX, MKX, EGR1||FGF from the myotome, TGFβ|A thin stripe of sclerotome under the myotome that makes the tendons of the back.
+                              Tenocyte|SCX, MKX, EGR1, TNMD, COL1A1|SOX9|FGF from the myotome, TGF-β, mechanical load|Axial tendons come from the syndetome; limb tendons from lateral plate mesoderm use the same programme.
+                              Ligament fibroblast|SCX, MKX, COL1A1, ELN||TGF-β, mechanical load|Joins bone to bone.
+                            Spinal meningeal fibroblast|FOXC1, CRABP2, PTGDS|||Builds the dura and arachnoid around the spinal cord.
+                            Dorsal aorta smooth muscle cell|ACTA2, MYH11, TAGLN|||Sclerotome cells take over the wall of the dorsal aorta.
+                          Dermomyotome|PAX3, PAX7, SIX1, EYA2, EN1|PAX1|WNT1 and WNT3A from the neural tube, WNT6 from ectoderm, NT3, low SHH|Skeletal muscle, back dermis and brown fat.
+                            ~Myotome|MYF5, MYOD1, PAX3|PAX1|WNT from the neural tube and ectoderm, SHH from the notochord|The muscle-forming part of each somite: its upper edge makes the back muscles, its lower edge the body wall and, by migration, the limb muscles.
+                              Skeletal muscle lineage|MYF5, MYOD1, MYOG, MYF6, MEF2C, DES|PAX3, PAX7 (as cells mature)|WNT, SHH (epaxial), FGF; HGF→MET and LBX1 for migration into limbs; NOTCH keeps progenitors|All skeletal muscle of trunk and limbs (head muscles come from cranial paraxial mesoderm with PITX2 and TBX1).
+                                *Satellite cell (muscle stem cell)|PAX7, MYF5, CALCR, SPRY1, CD82|MYOG|NOTCH (DLL1/4) and CALCR keep quiescence; HGF, FGF2, IGF1 activate|Adult muscle stem cell under the basal lamina.
+                                  ~Myoblast|MYOD1, MYF5, DES|PAX7|FGF and IGF; myostatin and TGFβ hold it back|Dividing muscle precursors.
+                                    ~Myocyte (fusing myoblast)|MYOG, MYMK, MYMX, MYH3|PAX7, MYF5||Myoblasts stop dividing and fuse into fibres with many nuclei; the nerve later sets each fibre's type.
+                                      Type I (slow) muscle fibre|MYH7, TNNI1, TNNT1, PPARGC1A|MYH1, MYH2|Calcineurin–NFATC1, tonic motor neuron firing|Oxidative and fatigue-resistant.
+                                      Type IIa (fast oxidative) muscle fibre|MYH2, TNNI2, PPARGC1A|MYH7|Intermediate activity, SIX1|Fast and fairly fatigue-resistant.
+                                      Type IIx (fast glycolytic) muscle fibre|MYH1, ACTN3, TNNI2|MYH7|SIX1/EYA1, phasic firing|Fast and powerful.
+                                      Intrafusal (muscle spindle) fibre|EGR3, MYH7B, ETV1|MYH1|NRG1 from Ia sensory afferents→ERBB|Stretch sensor.
+                                        Nuclear bag fibre|MYH7B, MYH6, EGR3||NRG1 from sensory axons|Swollen middle packed with nuclei; senses how fast a muscle stretches.
+                                        Nuclear chain fibre|MYH7B, EGR3|||Thin, with nuclei in a row; senses static length.
+                            Dorsal dermal fibroblast|EN1, TWIST2, PDGFRA, MSX1|PAX3|WNT/β-catenin, PDGF-A|Dermis of the back.
+                              Papillary fibroblast|COL6A5, APCDD1, WIF1, PDGFRA|ACTA2|WNT, PDGF|Upper dermis.
+                              Reticular fibroblast|DPP4, CD36, COL1A1, PDGFRA||TGF-β, PDGF|Deep dermis; main source of scars.
+                              ~Dermal condensate|SOX2, LEF1, FOXD1, CDKN1A||WNT and FGF20 from the hair placode|Fibroblasts that gather under each hair placode and tell it to grow.
+                                Dermal papilla cell|SOX2, CORIN, ALPL, LEF1, WIF1|ACTA2|WNT, BMP, FGF7 and SHH from the follicle|Instructs the hair follicle (also from face neural crest and ventral lateral plate).
+                                Dermal sheath cell|ACTA2, TAGLN, ITGA8|||Smooth-muscle-like cup around the follicle that shrinks it during regression.
+                            Brown adipocyte|PRDM16, EBF2, UCP1, PPARGC1A, CIDEA, PPARG|MYOD1|BMP7, β3-adrenergic (cold), thyroid hormone, PPARγ ligands|From MYF5+ dermomyotome cells; neck and supraclavicular fat in adults.
+                  @g Primordial germ cell (PGC)|SOX17, PRDM1 (BLIMP1), TFAP2C, NANOS3, KIT, POU5F1, NANOG, DPPA3|SOX2, DNMT3A, DNMT3B, UHRF1, HOXA1|BMP4 (amnion, extraembryonic mesoderm), WNT3 (competence via EOMES)|Specified around day 12–17 near the amnion and posterior epiblast. SOX17 is the key human specifier (mouse uses SOX2 instead). Genome-wide DNA demethylation and imprint erasure follow.
+                    Migrating gonocyte|KIT, CXCR4, DDX4, DAZL, NANOS3||KITLG (SCF)→KIT, CXCL12→CXCR4|Travels through the hindgut mesentery to the genital ridge (weeks 4–6).
+                      Male germ line (prospermatogonium)|DDX4, DAZL, MAGEA4, NANOS2, PIWIL4|STRA8, SYCP3|CYP26B1 in Sertoli cells destroys retinoic acid so meiosis waits until puberty; FGF9|Arrested until after birth.
+                        *Spermatogonial stem cell|ID4, UTF1, ZBTB16 (PLZF), GFRA1, FGFR3, TSPAN33|KIT|GDNF→RET/GFRA1, FGF2, CXCL12|Self-renewing A-dark spermatogonia.
+                          *Differentiating spermatogonium|KIT, STRA8, DMRT1, SOHLH1|ID4, UTF1|Retinoic acid→STRA8, KITLG|Committed to meiosis.
+                            *Primary spermatocyte|SYCP3, SPO11, DMC1, MEIOB, HORMAD1, MEIOSIN|KIT|Retinoic acid, testosterone and FSH (via Sertoli cells)|Meiosis I.
+                              *Secondary spermatocyte|CCNA1, SYCP3 (falling)|||Lasts only hours: the first meiotic division halves the chromosomes and the second follows at once.
+                                *Round spermatid|ACRV1, SPACA1, TNP1, CREM|SYCP3|Testosterone (via Sertoli AR)|Haploid; begins spermiogenesis.
+                                  *Elongating spermatid|TNP1, TNP2, PRM1, PRM2, ODF1|histones (swapped for protamines)|testosterone acting through Sertoli cells|Spermiogenesis: the nucleus is packed with protamines, the acrosome caps it and the tail grows.
+                                    Spermatozoon|PRM1, PRM2, CATSPER1, AKAP4, ODF1|most transcription|Epididymal maturation, capacitation|Protamine-packed chromatin and a motile flagellum.
+                      Female germ line (oogonium)|DDX4, DAZL, STRA8, SYCP3, FIGLA|NANOS2|Retinoic acid (meiotic entry ~week 11–12), RSPO1/WNT4 ovarian environment, BMP|Enters meiosis in the fetal ovary and arrests in prophase I.
+                        ~Oogonium|DDX4, DAZL, KIT, POU5F1|STRA8|KITLG, BMP|Mitotic fetal germ cell.
+                          *Primary oocyte (prophase I arrest)|FIGLA, NOBOX, SOHLH1, LHX8, GDF9, BMP15, ZP2, ZP3, KIT|STRA8|KITLG from granulosa cells, high cAMP and CNP→NPR2 keep arrest|Held in dictyate arrest for up to ~50 years.
+                            *Secondary oocyte (metaphase II)|ZAR1, MOS, CCNB1, BTG4|transcription silent|LH surge→EGF-like factors (AREG, EREG) resume meiosis|Ovulated egg; finishes meiosis II at fertilisation, closing the cycle back to the zygote.
+                              ~Second polar body|||sperm entry (calcium waves set off by PLCZ1)|Given off only when a sperm gets in: meiosis II finishes and the zygote forms.
+                            ~First polar body||||The tiny sister cell from the first meiotic division at ovulation; it takes half the chromosomes and degenerates.
+                @x Amnion|ISL1, GATA3, TFAP2A, GABRP, VTCN1, BMP4, WNT6, IGFBP3|POU5F1, NANOG, SOX2|BMP4 (autocrine), YAP, WNT|Forms by cavitation within the epiblast (day 8). In primates the amnion is also a BMP4 source for germ cell specification and gastrulation.
+                  Amniotic epithelial cell|KRT8, KRT18, GATA3, VTCN1, ISL1||BMP4, prostaglandins|Lines the amniotic cavity; helps make amniotic fluid.
+              @x Extraembryonic mesoderm|HAND1, GATA2, GATA6, BMP4, POSTN, COL3A1, LUM, ANXA1|POU5F1, NANOG|BMP4, WNT, FGF|Appears before gastrulation in primates; its origin is debated (hypoblast vs early posterior epiblast). Builds chorion, connecting stalk, yolk sac and amnion mesoderm.
+                ~Extraembryonic somatic mesoderm|HAND1, ISL1, BMP4, POSTN|||Lines the trophoblast and the outside of the amnion; builds the chorionic plate, the villous cores and the connecting stalk.
+                  Chorionic villous stromal fibroblast|COL1A1, DLK1, PDGFRA, HAND1||PDGF, FGF|Core of the placental villi.
+                  Amniotic mesenchymal cell|VIM, POSTN, COL3A1, HAND1||BMP4, TGF-β|Connective layer of the amnion.
+                  Placental villous endothelial cell|PECAM1, CDH5, KDR, TAL1||VEGFA, PGF (PlGF), FGF2|Fetal capillaries inside the villi.
+                  Connecting stalk (umbilical cord)|HAND1, TBX4||BMP4, VEGFA|From the connecting stalk; human allantois is rudimentary.
+                    Wharton's jelly mesenchymal cell|THY1, NT5E, ENG, PDGFRA||PDGF, FGF2, TGF-β|Mucoid connective tissue of the cord; rich source of MSCs.
+                    Umbilical vein endothelial cell (HUVEC)|NR2F2, EPHB4, PECAM1, CDH5|EFNB2|VEGFA|Carries oxygenated blood to the fetus.
+                    Umbilical artery smooth muscle cell|MYH11, ACTA2, CNN1||PDGF-BB, TGF-β|Constricts at birth.
+                ~Extraembryonic splanchnic mesoderm|HAND1, FOXF1, GATA4, KDR||BMP4, VEGFA|Covers the yolk sac; the first blood islands and vessels form here in week 3.
+                  Yolk sac blood island (haemangioblast)|ETV2, TAL1, KDR, RUNX1, GATA2, LMO2|POU5F1|VEGFA→KDR, BMP4, FGF2, IHH (from yolk sac endoderm)|First blood (day 16–18): a primitive wave, then erythro-myeloid progenitors (EMPs).
+                    ~Primitive erythrocyte|GATA1, KLF1, HBE1, HBZ, HBG1||EPO, BMP4|Large nucleated red cells carrying embryonic haemoglobin.
+                    ~Yolk sac endothelial cell|PECAM1, CDH5, KDR, TAL1||VEGFA|Lines the vitelline vessels, which join the embryo's own circulation in week 4.
+                    ~Erythro-myeloid progenitor (EMP)|KIT, CSF1R, GATA1, RUNX1|||Second yolk sac wave from about day 21: makes the first macrophages, mast cells and fetal red cells, and seeds the fetal liver before stem cells exist.
+                      Yolk sac macrophage (EMP-derived)|SPI1, RUNX1, CSF1R, IRF8|MYB (not required)|CSF1, IL-34|Seeds long-lived tissue-resident macrophages before definitive blood stem cells exist.
+                        @m Microglia|SALL1, P2RY12, TMEM119, CX3CR1, SPI1, IRF8, HEXB|CCR2|IL-34 and CSF1→CSF1R, TGF-β1|The brain's resident macrophage: enters the brain from the yolk sac in weeks 4–5 and self-renews for life.
+                        Hofbauer cell|CD163, LYVE1, FOLR2, SPI1, CSF1R|HLA-DR (low)|CSF1, IL-10|Placental villous macrophage.
+                      @m ~Fetal liver monocyte|CD14, CCR2, CSF1R|||EMP-derived monocytes that settle in organs before birth and become long-lived resident macrophages. Adult monocytes can later top them up.
+                        Alveolar macrophage|PPARG, MARCO, FABP4, SIGLEC1|CCR2|GM-CSF (CSF2), TGF-β|Clears surfactant (fetal monocyte origin); PAP disease if GM-CSF fails.
+                        Kupffer cell|CLEC4F, VSIG4, CD5L, NR1H3, ID3, SPIC|CCR2|CSF1, BMP9, DLL4 from sinusoidal endothelium|Liver macrophage (partly yolk sac seeded).
+                        Langerhans cell|RUNX3, ID2, CD207, CD1A, EPCAM|CCR2|TGF-β1, IL-34|Epidermal immune sentinel (yolk sac and fetal liver monocyte origin).
+                        Large peritoneal macrophage|GATA6, ICAM2, TIMD4|CCR2|Retinoic acid from omentum|Body cavity macrophage.
+                        Hyalocyte (vitreous macrophage)|CX3CR1, CD163, PTPRC||CSF1|Macrophage of the vitreous body of the eye; helps keep it clear.

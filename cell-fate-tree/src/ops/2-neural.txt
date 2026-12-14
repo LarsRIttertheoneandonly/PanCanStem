@@ -1,0 +1,149 @@
+# neural plate border: crest and placodes split off between neural plate and epidermis
+@wrap Ectoderm : Neural crest
+~Neural plate border|PAX3, PAX7, ZIC1, MSX1, TFAP2A, DLX5|SOX1, high OTX2|intermediate BMP, WNT, FGF|The edge between neural plate and future epidermis; its cells choose between neural crest and placode fates.
+@move Cranial placodes > Neural plate border
+@rename Cranial placodes > Pre-placodal ectoderm (cranial placodes)
+# neural tube, then radial glia that make neurons first and glia later
+@wrap Neural plate (neuroectoderm) : Radial glia (neural stem cell) ; Choroid plexus epithelial cell
+~Neural tube (neurulation)|SOX1, SOX2, PAX6, NES, CDH2|CDH1, POU5F1|SHH from the floor plate, BMP and WNT from the roof plate, RA and FGF along the axis|The plate folds into a tube (days 22–28). Gradients now give every cell a position from front to back and from top to bottom.
+@move Astrocyte lineage > Radial glia (neural stem cell)
+@move Oligodendrocyte lineage > Radial glia (neural stem cell)
+@move Ependymal cell > Radial glia (neural stem cell)
+@rename Forebrain neurons > Forebrain (prosencephalon)
+# telencephalon: pallium makes excitatory neurons, subpallium makes inhibitory ones
+@wrap Forebrain (prosencephalon) : Cortical pyramidal neuron ; Hippocampal granule cell ; Hippocampal CA pyramidal neuron
+~Pallium (dorsal telencephalon)|FOXG1, EMX1, EMX2, PAX6, LHX2|GSX2, NKX2-1|WNT and BMP from the cortical hem, FGF8 from the front|The roof of the telencephalon; its radial glia make every excitatory neuron of the cortex and hippocampus.
+@wrap Pallium (dorsal telencephalon) : Cortical pyramidal neuron
+~Intermediate progenitor (cortex)|EOMES, NEUROG2, NEUROD1|PAX6|NOTCH off|Transit cells that divide once or twice before becoming neurons, multiplying the output of each radial glial cell.
+@under Pallium (dorsal telencephalon)
+  ~Outer radial glia|HOPX, PTPRZ1, TNC, FAM107A||LIF–STAT3, PDGFD|A second germinal layer that is huge in humans; it makes most upper-layer neurons and later astrocytes.
+  ~Cajal–Retzius cell|RELN, TP73, LHX1, CALB2|||Early neurons from the cortical hem; their Reelin tells migrating neurons where to stop. Most die after birth.
+@under Cortical pyramidal neuron
+  Layer 6 corticothalamic neuron|TBR1, FOXP2, SYT6|SATB2||Born first, deepest layer; sends axons back to the thalamus.
+  Layer 5 extratelencephalic neuron|BCL11B (CTIP2), FEZF2, POU3F1|SATB2, TBR1||Projects to brainstem and spinal cord; includes the giant Betz cells of the motor cortex.
+  Von Economo neuron|FEZF2, BCL11B, SLC18A2|||Large spindle-shaped layer 5 neurons of the anterior cingulate and insula, found in humans, great apes, whales and elephants.
+  Layer 4 spiny stellate neuron|RORB, SATB2|BCL11B||Star-shaped receivers of thalamic input in sensory cortex.
+  Layer 2/3 intratelencephalic neuron|CUX2, SATB2, LAMP5, POU3F2|BCL11B, FEZF2||Born last; link cortical areas with each other and across the corpus callosum.
+@wrap Forebrain (prosencephalon) : Cortical interneuron (PV and SST) ; Cortical interneuron (VIP and LAMP5) ; Striatal medium spiny neuron ; Olfactory bulb interneuron
+~Subpallium (ganglionic eminences)|FOXG1, GSX2, ASCL1, DLX1, DLX2|PAX6, EMX1|SHH from below, FGF8|The floor of the telencephalon: makes the striatum and the GABA interneurons that migrate up into the cortex.
+@wrap Subpallium (ganglionic eminences) : Cortical interneuron (PV and SST)
+~Medial ganglionic eminence|NKX2-1, LHX6, SOX6|GSX2|high SHH|Makes PV and SST interneurons, pallidal and basal forebrain neurons, and the first oligodendrocytes.
+@under Medial ganglionic eminence
+  Globus pallidus neuron|NKX2-1, LHX6, PVALB, NPAS1|||GABA neurons of the pallidum in the basal ganglia loops.
+  Basal forebrain cholinergic neuron|ISL1, LHX8, GBX2, CHAT||NGF|Supplies the cortex with acetylcholine for attention and memory; lost early in Alzheimer's disease.
+  Striatal cholinergic interneuron|LHX6, LHX8, ISL1, CHAT|||Large, constantly firing interneurons of the striatum.
+@under Cortical interneuron (PV and SST)
+  PV basket cell|PVALB, KCNC1, TAC1|SST||Fast-spiking cells that wrap pyramidal cell bodies and pace gamma rhythms.
+  Chandelier cell|PVALB, UNC5B, PTHLH|||Synapse only on the axon start of pyramidal neurons.
+  SST Martinotti cell|SST, CALB2, CHRNA2|PVALB||Inhibit the far dendrites of pyramidal neurons in layer 1.
+@wrap Subpallium (ganglionic eminences) : Striatal medium spiny neuron ; Olfactory bulb interneuron
+~Lateral ganglionic eminence|GSX2, ISL1, EBF1, SP8|NKX2-1|moderate SHH, RA|Makes the striatum's medium spiny neurons and, via the rostral migratory stream, olfactory bulb interneurons.
+@under Striatal medium spiny neuron
+  D1 medium spiny neuron (direct pathway)|DRD1, TAC1, PDYN, EBF1|DRD2, PENK|dopamine excites it|Projects to the substantia nigra: the "go" pathway of the basal ganglia.
+  D2 medium spiny neuron (indirect pathway)|DRD2, PENK, ADORA2A, SP9|DRD1, TAC1|dopamine inhibits it|Projects to the globus pallidus: the "no-go" pathway.
+@under Olfactory bulb interneuron
+  Olfactory bulb granule cell|SP8, GAD1, CALB2 (some)|||Axonless interneurons that sharpen odour signals.
+  Periglomerular cell|TH, CALB2, SP8|||Small interneurons around the glomeruli where the smell nerves arrive.
+@wrap Subpallium (ganglionic eminences) : Cortical interneuron (VIP and LAMP5)
+~Caudal ganglionic eminence|NR2F2, SP8, PROX1|NKX2-1, LHX6||Source of VIP, LAMP5 and other upper-layer interneurons.
+@under Cortical interneuron (VIP and LAMP5)
+  VIP interneuron|VIP, CALB2, CCK|PVALB, SST||Inhibit other interneurons, releasing the brake on pyramidal neurons.
+  LAMP5 neurogliaform cell|LAMP5, NDNF|||Release GABA into the space around them for slow, broad inhibition.
+# diencephalon: thalamus, hypothalamus, pineal, posterior pituitary, eye
+@wrap Forebrain (prosencephalon) : Thalamic relay neuron ; Hypothalamic magnocellular neuron ; Arcuate POMC and AgRP neuron
+~Diencephalon|OTX2, SIX3, GBX2 (thalamus), NKX2-1 (hypothalamus)|FOXG1|SHH from the zona limitans and the floor, WNT|Thalamus, prethalamus, hypothalamus, eye stalk, pineal and posterior pituitary.
+@wrap Diencephalon : Hypothalamic magnocellular neuron ; Arcuate POMC and AgRP neuron
+~Hypothalamus|NKX2-1, RAX, SIX3, OTP, SIM1|FOXG1|SHH, BMP7, FGF10|Runs hormones, temperature, hunger, thirst and sleep.
+@under Diencephalon < Hypothalamus
+  Thalamic reticular neuron|GAD1, PVALB, DLX2, SP9|||GABA neurons from the prethalamus that gate thalamic traffic to the cortex.
+@move Pinealocyte > Diencephalon
+@move Pituicyte (posterior pituitary) > Hypothalamus
+@move Tanycyte > Hypothalamus
+@under Hypothalamus
+  Parvocellular neuroendocrine neuron|CRH, TRH, GHRH, SST, OTP|||Release hormones into the portal vessels that steer the anterior pituitary.
+  Orexin (hypocretin) neuron|HCRT, LHX9|||Lateral hypothalamus; keep you awake. Losing them causes narcolepsy.
+  Suprachiasmatic clock neuron|VIP, AVP, SIX6, LHX1||light signals from the retina|The master 24-hour clock.
+@under Hypothalamic magnocellular neuron
+  Oxytocin neuron|OXT, SIM1, OTP|AVP||Milk let-down, labour contractions, social bonding.
+  Vasopressin neuron|AVP, SIM1, OTP|OXT||Antidiuretic hormone: tells the kidney to save water.
+@under Arcuate POMC and AgRP neuron
+  POMC neuron|POMC, CARTPT, NR5A2|AGRP|leptin excites it|Signals fullness.
+  AgRP/NPY neuron|AGRP, NPY|POMC|ghrelin excites it|Drives hunger.
+@move Optic cup (retinal progenitor) > Diencephalon
+@chain Optic cup (retinal progenitor)
+~Optic vesicle|RAX, PAX6, SIX3, LHX2|FOXG1|FGF from the surface ectoderm, BMP, SHH at the stalk|An outpocketing of the diencephalon that meets the surface ectoderm and folds into the optic cup.
+@wrap Optic cup (retinal progenitor) : Retinal ganglion cell ; Cone photoreceptor ; Retinal horizontal cell ; Retinal amacrine cell
+~Early retinal progenitor|ATOH7, FOXN4, OTX2, VSX2|||First wave of retinal birth: ganglion cells, cones, horizontal and amacrine cells.
+@wrap Optic cup (retinal progenitor) : Rod photoreceptor ; Retinal bipolar cell ; Müller glia
+~Late retinal progenitor|ASCL1, VSX2, OTX2, NRL (rods)|ATOH7|NOTCH, SHH from ganglion cells|Second wave: rods, bipolar cells and, last, Müller glia.
+@wrap Optic cup (retinal progenitor) : Early retinal progenitor ; Late retinal progenitor
+~Neural retina progenitor|VSX2, PAX6, RAX, SIX6, SOX2|MITF|FGF from the lens side|Inner layer of the optic cup; becomes the light-sensing retina.
+@under Cone photoreceptor
+  S cone (blue)|OPN1SW, RXRG|THRB||About one cone in ten; senses short wavelengths.
+  M/L cone (green and red)|OPN1MW, OPN1LW, THRB|OPN1SW|thyroid hormone|Sense middle and long wavelengths; the fovea is packed with them.
+@under Retinal bipolar cell
+  Rod bipolar cell|PRKCA, VSX2, ISL1|||Carry rod signals at night.
+  Cone bipolar cell|VSX2, VSX1, GRM6 (ON) or GRIK1 (OFF)|||About a dozen types that split the cone image into ON and OFF channels.
+@under Retinal amacrine cell
+  Starburst amacrine cell|CHAT, SOX2, MEGF10|||Compute the direction of motion.
+  AII amacrine cell|GJD2, PROX1, TFAP2B|||Pass rod signals into the cone pathways.
+@under Optic cup (retinal progenitor)
+  Ciliary body non-pigmented epithelium|PAX6, OTX1, AQP1|||Secretes the aqueous humour that fills the front of the eye.
+# midbrain and hindbrain
+@rename Midbrain and hindbrain neurons > Hindbrain (rhombencephalon)
+@under Radial glia (neural stem cell) < Hindbrain (rhombencephalon)
+  ~Midbrain (mesencephalon)|OTX2, EN1, EN2, PAX2, LMX1A (floor)|GBX2, HOX genes|FGF8 and WNT1 from the isthmus, SHH from the floor|Between forebrain and hindbrain, patterned by the isthmic organiser.
+@move Midbrain dopaminergic neuron > Midbrain (mesencephalon)
+@under Midbrain (mesencephalon)
+  Superior colliculus neuron|PAX7, TFAP2B, GATA3|||Turns the eyes and head toward what you see.
+  Oculomotor neuron|ISL1, PHOX2A, PHOX2B|||Motor neurons of cranial nerves III and IV that move the eyes.
+@under Midbrain dopaminergic neuron
+  Substantia nigra dopaminergic neuron|TH, SLC6A3, SOX6, ALDH1A1, KCNJ6|CALB1||Supplies dopamine to the striatum for movement; these die in Parkinson's disease.
+  Ventral tegmental dopaminergic neuron|TH, CALB1, OTX2, SLC6A3|SOX6||Reward and motivation.
+@wrap Hindbrain (rhombencephalon) : Cerebellar granule cell
+~Rhombic lip|ATOH1, PAX6, BARHL1|PTF1A|WNT1 and BMP from the roof plate|The upper lip of the hindbrain: makes cerebellar granule cells and precerebellar relay neurons.
+@under Rhombic lip
+  Unipolar brush cell|EOMES, GRM1, CALB2|||Excitatory interneurons of the balance part of the cerebellum.
+  Deep cerebellar nucleus neuron|TBR1, LHX9, MEIS2|||The output neurons of the cerebellum.
+  Pontine relay neuron|ATOH1, BARHL1, LHX2|||Carry cortical signals to the cerebellum as mossy fibres.
+@wrap Hindbrain (rhombencephalon) : Cerebellar Purkinje cell
+~Cerebellar ventricular zone|PTF1A, ASCL1, OLIG2, GSX1|ATOH1||Makes every GABA neuron of the cerebellum and its Bergmann glia.
+@move Bergmann glia > Cerebellar ventricular zone
+@under Cerebellar ventricular zone < Bergmann glia
+  Cerebellar GABA interneuron (basket, stellate, Golgi)|PAX2, PVALB, GAD1|||Inhibitory interneurons that tune Purkinje and granule cell firing.
+@under Hindbrain (rhombencephalon)
+  PreBötzinger respiratory neuron|DBX1, SST, TACR1|||A small medulla cluster that generates every breath.
+  Inferior olive neuron|FOXP2, CALB1, PTF1A (lineage)|||Send climbing fibres, one per Purkinje cell.
+# glia
+@nest Oligodendrocyte lineage : Oligodendrocyte precursor cell > Myelinating oligodendrocyte
+@chain Myelinating oligodendrocyte
+~Pre-myelinating oligodendrocyte|BCAS1, ENPP6, TCF7L2|PDGFRA||Newly made oligodendrocytes that test axons; many die unless they start a myelin sheath.
+@under Astrocyte lineage
+  Velate astrocyte|SLC1A3, ALDH1L1|||Thin, veil-like astrocytes of the cerebellar granule layer and olfactory bulb.
+  Interlaminar astrocyte|GFAP, CD44|||Primate-only astrocytes whose long processes run down through the cortex from layer 1.
+# spinal cord: from neuromesodermal progenitors
+@under Primitive streak (gastrulation)
+  ~Neuromesodermal progenitor (NMP)|SOX2, TBXT, NKX1-2, CDX2, HOX genes in order||WNT3A, FGF8, GDF11 (switches the HOX code)|Bipotent cells at the node–streak border that build the body from the neck down: high SOX2 makes spinal cord, high TBXT makes trunk mesoderm.
+    @e ~Spinal cord neural tube|SOX2, PAX6, HOX genes|TBXT|RA from the somites, SHH from the notochord, BMP from the roof|The posterior neural tube; opposing SHH and BMP gradients pattern 11 progenitor domains.
+@move Spinal cord neurons > Spinal cord neural tube
+@dissolve Spinal cord neurons
+@wrap Spinal cord neural tube : Spinal motor neuron ; Ventral spinal interneuron (V0–V3)
+~Ventral progenitor domains (p0–p3, pMN)|NKX6-1, OLIG2 (pMN), NKX2-2 (p3), DBX1|PAX3, PAX7|SHH, high to low|Ventral half of the cord, sorted by SHH dose.
+@wrap Spinal cord neural tube : Dorsal spinal interneuron (dI1–dI6)
+~Dorsal progenitor domains (dP1–dP6)|PAX3, PAX7, MSX1, OLIG3, PTF1A (dP4)|NKX6-1|BMP and WNT from the roof plate|Dorsal half: interneurons for touch, pain, itch and body position.
+@under Spinal cord neural tube
+  ~Floor plate cell|FOXA2, SHH, NTN1|||Midline cells that pattern the cord with SHH and guide axons across.
+  ~Roof plate cell|LMX1A, GDF7, WNT1, BMP6|||Dorsal midline organiser.
+@under Spinal motor neuron
+  Alpha motor neuron|MNX1, ISL1, CHAT, PRPH|ESRRG||Drive the force-making muscle fibres; the cells lost in ALS.
+  Gamma motor neuron|MNX1, ESRRG, GFRA1|||Set the tension of muscle spindles.
+  Preganglionic autonomic neuron|ISL1, NOS1, FOXP1|||Visceral motor neurons of the thoracic and sacral cord that drive the autonomic ganglia.
+@under Ventral spinal interneuron (V0–V3)
+  V0 commissural interneuron|EVX1, PITX2|||Cross the midline to alternate left and right legs.
+  V1 inhibitory interneuron and Renshaw cell|EN1, FOXP2, CALB1 (Renshaw)|||Renshaw cells give motor neurons negative feedback.
+  V2a excitatory interneuron|VSX2, SOX14|||Set the speed and left–right timing of walking.
+  V3 interneuron|SIM1, NKX2-2|||Balance the locomotor rhythm.
+@under Dorsal spinal interneuron (dI1–dI6)
+  Dorsal horn excitatory interneuron|LMX1B, TLX3, TAC1, GRP|PAX2||Relay pain, itch and temperature.
+  Dorsal horn inhibitory interneuron|PAX2, LBX1, GAD2, PRDM8|TLX3||Gate pain and itch; their loss causes chronic pain.
+  Spinocerebellar relay neuron|LHX2, LHX9, BARHL1|||dI1 neurons that report limb position to the cerebellum.

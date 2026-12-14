@@ -1,0 +1,108 @@
+# axial mesoderm
+@under Axial mesoderm
+  ~Node (left–right organiser) cell|FOXJ1, NODAL, DAND5, NOTO||leftward fluid flow from spinning cilia|Cilia in a small pit push fluid to the left, which tells the embryo its left from its right.
+@under Notochord
+  ~Notochordal (vacuolated) cell|TBXT, KRT8, KRT18|||Vacuole-filled cells at the centre of the disc in children, replaced by chondrocyte-like cells by adulthood.
+# trunk paraxial mesoderm comes from neuromesodermal progenitors
+@move Paraxial (presomitic) mesoderm > Neuromesodermal progenitor (NMP)
+@flag Paraxial (presomitic) mesoderm : @m
+@wrap Sclerotome : Tenocyte ; Ligament fibroblast
+~Syndetome|SCX, MKX, EGR1||FGF from the myotome, TGFβ|A thin stripe of sclerotome under the myotome that makes the tendons of the back.
+@wrap Sclerotome : Axial chondrocyte ; Annulus fibrosus cell
+~Vertebral sclerotome|PAX1, PAX9, NKX3-2, SOX9||SHH from the notochord, NOGGIN|Wraps the notochord and neural tube to build vertebrae and discs; each vertebra forms from halves of two neighbouring sclerotomes.
+@under Axial chondrocyte
+  Vertebral osteoblast|RUNX2, SP7, COL1A1||IHH, WNT|Replaces each vertebra's cartilage model with bone.
+@under Sclerotome
+  Spinal meningeal fibroblast|FOXC1, CRABP2, PTGDS|||Builds the dura and arachnoid around the spinal cord.
+  Dorsal aorta smooth muscle cell|ACTA2, MYH11, TAGLN|||Sclerotome cells take over the wall of the dorsal aorta.
+@wrap Dermomyotome : Skeletal muscle lineage
+~Myotome|MYF5, MYOD1, PAX3|PAX1|WNT from the neural tube and ectoderm, SHH from the notochord|The muscle-forming part of each somite: its upper edge makes the back muscles, its lower edge the body wall and, by migration, the limb muscles.
+@wrap Skeletal muscle lineage : Type I (slow) muscle fibre ; Type IIa (fast oxidative) muscle fibre ; Type IIx (fast glycolytic) muscle fibre ; Intrafusal (muscle spindle) fibre
+~Myocyte (fusing myoblast)|MYOG, MYMK, MYMX, MYH3|PAX7, MYF5||Myoblasts stop dividing and fuse into fibres with many nuclei; the nerve later sets each fibre's type.
+@chain Myocyte (fusing myoblast)
+~Myoblast|MYOD1, MYF5, DES|PAX7|FGF and IGF; myostatin and TGFβ hold it back|Dividing muscle precursors.
+@move Myoblast > Satellite cell (muscle stem cell)
+@under Intrafusal (muscle spindle) fibre
+  Nuclear bag fibre|MYH7B, MYH6, EGR3||NRG1 from sensory axons|Swollen middle packed with nuclei; senses how fast a muscle stretches.
+  Nuclear chain fibre|MYH7B, EGR3|||Thin, with nuclei in a row; senses static length.
+@chain Dermal papilla cell
+~Dermal condensate|SOX2, LEF1, FOXD1, CDKN1A||WNT and FGF20 from the hair placode|Fibroblasts that gather under each hair placode and tell it to grow.
+@under Dermal condensate
+  Dermal sheath cell|ACTA2, TAGLN, ITGA8|||Smooth-muscle-like cup around the follicle that shrinks it during regression.
+# head mesoderm
+@under Mesoderm
+  ~Cranial paraxial mesoderm|TBX1, PITX2, TCF21, MSC|PAX3|BMP and WNT inhibitors from the head, FGF|Unsegmented head mesoderm in front of the somites: eye muscles, the back of the skull and head blood vessels.
+    Extraocular muscle fibre|PITX2, MYH13, TBX1|PAX3||The fastest muscles in the body; spared in Duchenne muscular dystrophy.
+    Mesodermal skull osteoblast|RUNX2, SP7, MSX2|||Parietal and occipital bones and the skull base.
+# kidney: one nephron, step by step
+@under Intermediate mesoderm
+  ~Mesonephric tubules|PAX2, PAX8, LHX1, WT1|||Tubules of the temporary fetal kidney (weeks 4–10); in males a few survive as the efferent ducts of the testis.
+    Efferent duct ciliated cell|FOXJ1, ESR1|||Stirs sperm along from the testis to the epididymis.
+    Efferent duct non-ciliated cell|ESR1, AQP1, SLC9A3||oestrogen|Takes back most of the fluid leaving the testis.
+@wrap Metanephric mesenchyme (nephron progenitor) : Podocyte ; Parietal epithelial cell
+~Proximal S-segment (glomerular)|WT1, MAFB, FOXC2, TCF21||VEGFA from podocytes draws in capillaries|The cup at the end of the S-shaped body: Bowman's capsule and podocytes.
+@wrap Metanephric mesenchyme (nephron progenitor) : Proximal tubule cell ; Loop of Henle thin limb cell
+~Medial S-segment (tubular)|HNF1B, HNF4A, CDH6||NOTCH2|Becomes the proximal tubule and the descending limb.
+@wrap Metanephric mesenchyme (nephron progenitor) : Thick ascending limb cell ; Distal convoluted tubule cell ; Macula densa cell
+~Distal S-segment|POU3F3, IRX1, IRX2, MECOM|||Becomes the thick ascending limb, macula densa and distal tubule, and joins the collecting duct.
+@under Distal S-segment
+  Connecting tubule cell|CALB1, SLC8A1, AQP2|||Links each nephron to the collecting duct.
+@wrap Metanephric mesenchyme (nephron progenitor) : Proximal S-segment (glomerular) ; Medial S-segment (tubular) ; Distal S-segment
+~S-shaped body|HNF1B, LHX1, POU3F3 (distal), WT1 (proximal)||NOTCH, BMP, WNT|The nephron's ground plan: its three segments map onto the mature tubule from glomerulus to distal end.
+@chain S-shaped body
+~Pretubular aggregate|WNT4, FGF8, PAX8, LHX1|SIX2, CITED1|WNT9B from the ureteric bud|Progenitors next to a ureteric tip clump together and turn epithelial.
+~Renal vesicle|LHX1, JAG1, DLL1, CCND1||NOTCH|The first hollow ball of each nephron, already split into a distal and a proximal half.
+~Comma-shaped body|LHX1, JAG1, HNF1B|||The vesicle folds; a cleft opens where the glomerular capillaries will grow in.
+@move Ureteric bud > Mesonephric (Wolffian) duct
+@wrap Ureteric bud : Collecting duct principal cell ; Type A intercalated cell ; Type B intercalated cell
+~Ureteric trunk (collecting duct progenitor)|GATA3, ELF5, HNF1B, FOXI1 (intercalated)|RET|NOTCH (principal), FOXI1 (intercalated)|Stalks behind the tips become collecting ducts with a salt-and-pepper mix of principal and intercalated cells.
+@under Ureteric bud
+  ~Ureteric tip|RET, WNT11, ETV5, SOX9||GDNF from the cap mesenchyme|Branching tips that induce about a million nephrons per kidney.
+@under Renal stroma
+  Renal pericyte|PDGFRB, RGS5, FOXD1 (lineage)|||Wraps the capillaries around the tubules; turns into scar-making myofibroblasts in kidney disease.
+  Medullary interstitial cell|PTGS2, TNC|||Lipid-laden cells between the loops of Henle that make prostaglandins.
+# gonads: one bipotential ridge, then the sex decision in the supporting cells
+@wrap Adrenogonadal primordium : Testis somatic cells ; Ovary somatic cells
+~Bipotential gonad (genital ridge)|NR5A1, GATA4, WT1, LHX9, EMX2|||Identical in both sexes until week 6; the choice is made by the supporting cells.
+@under Bipotential gonad (genital ridge) < Testis somatic cells
+  ~Supporting cell precursor|NR5A1, GATA4, WT1, CBX2|||Chooses Sertoli (testis) or granulosa (ovary) fate: SRY tips it to SOX9, otherwise RSPO1, WNT4 and FOXL2 win.
+  Ovarian surface epithelial cell|WT1, KRT8, LGR5, PAX8|||Covers the ovary and heals it after each ovulation.
+@move Sertoli cell > Supporting cell precursor
+@move Granulosa cell > Supporting cell precursor
+@chain Granulosa cell
+~Pre-granulosa cell|FOXL2, RSPO1, WNT4, LGR5|SOX9|RSPO1–WNT4–β-catenin with FOXL2, no SRY|Wait until they wrap oocytes into follicles.
+@set Testis somatic cells
+~Testis interstitial progenitor|NR2F2, TCF21, ARX, WT1||DHH from Sertoli cells, PDGF|Cells between the testis cords that make Leydig and peritubular myoid cells.
+@set Ovary somatic cells
+~Ovarian stromal progenitor|NR2F2, TCF21, ARX, WT1||DHH and IHH from granulosa cells|Stroma that turns into theca around each growing follicle.
+@move Luteal cell > Granulosa cell
+@rename Luteal cell > Granulosa-lutein cell
+@under Granulosa cell
+  Cumulus cell|HAS2, PTGS2, TNFAIP6||GDF9 and BMP15 from the oocyte|Granulosa cells that stay on the egg and are ovulated with it.
+@under Theca cell
+  Theca-lutein cell|CYP17A1, LHCGR, STAR||LH|Makes androgens in the corpus luteum that granulosa-lutein cells turn into oestrogen.
+@under Ovarian stromal progenitor
+  Ovarian stromal cell|NR2F2, ARX, DCN|||The dense spindle-cell stroma of the ovary.
+@wrap Testis interstitial progenitor : Leydig cell
+*Stem Leydig cell|NR2F2, PDGFRA, TCF21|CYP17A1|DHH from Sertoli cells, PDGF|Spindle cells of the interstitium that make adult Leydig cells at puberty.
+@under Testis interstitial progenitor
+  ~Fetal Leydig cell|INSL3, CYP17A1, STAR, HSD3B2||DHH, then hCG and LH|Make the testosterone and INSL3 that masculinise the fetus and pull the testes down.
+# adrenal cortex: capsule cells move inward and change zone as they go
+@nest Adrenal cortex : Zona glomerulosa cell > Zona fasciculata cell > Zona reticularis cell
+@under Adrenal cortex < Zona glomerulosa cell
+  Adrenal capsule progenitor|GLI1, WT1, RSPO3, NR5A1 (low)||SHH from the glomerulosa, RSPO3–WNT|Capsule cells that feed new cortical cells inward; the zones are stages of one migrating stream.
+  ~Fetal zone cell|CYP17A1, SULT2A1, NR5A1|HSD3B2|ACTH|Most of the fetal adrenal; makes the DHEA-S that the placenta turns into oestrogen. Gone soon after birth.
+# reproductive ducts
+@under Mesonephric (Wolffian) duct
+  Epididymal basal cell|KRT5, TP63, KRT14|||Flat cells under the epithelium that sense the lumen with long processes.
+@wrap Paramesonephric (Müllerian) duct : Endometrial stromal cell ; Decidual stromal cell ; Myometrial smooth muscle cell
+~Müllerian duct mesenchyme|HOXA10, HOXA11, WT1, PDGFRA||WNT7A from the duct, later oestrogen and progesterone|Mesenchyme around the duct that becomes endometrial stroma and uterine muscle.
+@nest Müllerian duct mesenchyme : Endometrial stromal cell > Decidual stromal cell
+@wrap Paramesonephric (Müllerian) duct : Fallopian tube ciliated cell ; Fallopian tube secretory cell
+~Oviduct epithelium|PAX8, HOXA9, WT1|||The duct's top end stays separate and becomes the fallopian tube.
+@wrap Paramesonephric (Müllerian) duct : Endometrial luminal epithelial cell ; Endometrial glandular epithelial cell
+~Uterine epithelium|PAX8, HOXA10, FOXA2 (glands)||WNT7A, progesterone|The fused lower ducts form the uterus; glands bud from its surface after birth.
+@under Uterine epithelium
+  Endometrial ciliated cell|FOXJ1, PAX8||oestrogen|Ciliated surface cells of the proliferative phase.
+@wrap Paramesonephric (Müllerian) duct : Ectocervical and vaginal squamous cell ; Endocervical columnar cell
+~Cervicovaginal epithelium|HOXA13, TP63 (squamous), KRT7 (columnar)|||The lowest part of the fused ducts: cervix and upper vagina.

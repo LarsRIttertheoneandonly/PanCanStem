@@ -1,0 +1,34 @@
+# group nodes whose children are subtypes are not counted again as a cell type; real cell types that are also branch points are
+@flag Cortical pyramidal neuron : -*
+@flag Cortical interneuron (PV and SST) : -*
+@flag Cortical interneuron (VIP and LAMP5) : -*
+@flag Striatal medium spiny neuron : -*
+@flag Olfactory bulb interneuron : -*
+@flag Hypothalamic magnocellular neuron : -*
+@flag Arcuate POMC and AgRP neuron : -*
+@flag Cone photoreceptor : -*
+@flag Retinal bipolar cell : -*
+@flag Retinal amacrine cell : -*
+@flag Midbrain dopaminergic neuron : -*
+@flag Spinal motor neuron : -*
+@flag Ventral spinal interneuron (V0–V3) : -*
+@flag Dorsal spinal interneuron (dI1–dI6) : -*
+@flag Nociceptor : -*
+@flag Low-threshold mechanoreceptor : -*
+@flag Proprioceptor : -*
+@flag Sympathetic neuron : -*
+@flag Adrenal chromaffin cell : -*
+@flag Enteric neuron : -*
+@flag Medullary thymic epithelial cell : -*
+@flag Inner root sheath cell : -*
+@flag Inner ear supporting cell : -*
+@flag Vestibular hair cell : -*
+@flag Taste receptor cell type II : -*
+@flag Mast cell : -*
+@flag Intrafusal (muscle spindle) fibre : -*
+@flag NK cell : -*
+@flag Salivary duct cell : -*
+@flag Classical monocyte : *
+@flag Naive CD4 helper T cell : *
+@flag Villous cytotrophoblast : *
+@flag Extravillous trophoblast (EVT) : *

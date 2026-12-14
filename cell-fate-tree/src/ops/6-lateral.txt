@@ -1,0 +1,158 @@
+# lateral plate: inner (splanchnic) versus outer (somatic) layer
+@wrap Lateral plate mesoderm : Cardiac mesoderm ; Haemogenic endothelium (definitive blood) ; Angioblast (endothelial lineage) ; Mural and smooth muscle cells ; Splanchnic mesenchyme and mesothelium
+~Splanchnic lateral plate mesoderm|FOXF1, HAND1, NKX2-5 (heart field), GATA4|PRRX1|BMP4, signals from the endoderm below|The inner layer, lying on the endoderm: heart, blood, vessels and the wall of the gut and lungs.
+# heart: two heart fields
+@wrap Cardiac mesoderm : Ventricular cardiomyocyte ; Atrioventricular node cell
+~First heart field|TBX5, HCN4, NKX2-5, HAND1|ISL1|BMP2, FGF, WNT blocked by DKK1|Forms the first beating tube (day 22); becomes the left ventricle and parts of the atria.
+@wrap Cardiac mesoderm : Atrial cardiomyocyte ; Sinoatrial node pacemaker cell
+~Second heart field|ISL1, TBX1, FGF10, MEF2C|TBX5 (front part)|FGF8, FGF10, SHH from the pharyngeal endoderm, RA at the back|Added to both ends of the tube: right ventricle and outflow tract at the front, atria and inflow at the back. Shares progenitors with the jaw and throat muscles.
+@under Second heart field
+  Outflow tract and right ventricle cardiomyocyte|HAND2, IRX4, MYL2|TBX5||Muscle of the right ventricle and the arterial pole.
+  Branchiomeric muscle fibre|TBX1, ISL1, MYF5, MYOD1|PAX3||Muscles for chewing, facial expression, swallowing and speech; their progenitors are siblings of second heart field cells.
+@move Purkinje fibre cell > Ventricular cardiomyocyte
+@move Valve interstitial cell > Endocardial cell
+@under Epicardium (proepicardium)
+  Coronary pericyte|PDGFRB, RGS5, KCNJ8|||Wraps the capillaries of the heart.
+# definitive blood: from the floor of the aorta
+@move Haemogenic endothelium (definitive blood) > Angioblast (endothelial lineage)
+@chain Haematopoietic stem cell
+~Intra-aortic haematopoietic cluster cell|RUNX1, GFI1, KIT, CD34||NOTCH1, blood-flow shear, inflammatory signals|Endothelial cells on the aorta floor round up and bud off as the first stem cells (week 5).
+@wrap Haematopoietic stem cell : Common myeloid progenitor ; Common lymphoid progenitor
+~Multipotent progenitor (MPP)|CD34, FLT3|HLF, MECOM|SCF, FLT3 ligand, TPO|Can still make every blood cell but no longer renews itself for life.
+@move Multipotent progenitor (MPP) > Long-term HSC (bone marrow)
+@chain Common lymphoid progenitor
+~Lymphoid-primed multipotent progenitor (LMPP)|FLT3, PTPRC (CD45RA), SATB1|GATA1, MPL|FLT3 ligand|Has lost red cell and platelet potential; heads toward lymphocytes.
+# red cells and platelets
+@move Platelet > Megakaryocyte
+@chain Megakaryocyte
+~Megakaryoblast|GATA1, FLI1, ITGA2B, MPL|KLF1|TPO via MPL|Copies its DNA without dividing until it holds 16 to 64 sets.
+@chain Erythrocyte
+~BFU-E (burst-forming unit–erythroid)|GATA1, KIT, CD34 (low)||SCF, IL-3|Earliest red-committed progenitor; forms big "bursts" in culture.
+~CFU-E (colony-forming unit–erythroid)|GATA1, KLF1, EPOR, TFRC||EPO, most sensitive stage|Depends on erythropoietin from the kidney to survive.
+~Proerythroblast|GATA1, KLF1, TFRC, TAL1||EPO, iron|First recognisable red cell precursor: big, with deep blue cytoplasm.
+~Basophilic erythroblast|HBB, HBA1, ALAS2|||Ribosomes fill the cell to make haemoglobin.
+~Polychromatic erythroblast|HBB, SLC4A1, GYPA|||Haemoglobin builds up; the last stage that divides.
+~Orthochromatic erythroblast|HBB, SLC4A1|MKI67|contact with the central macrophage of the erythroblastic island|The nucleus condenses and is pushed out.
+Reticulocyte|HBB, TFRC (falling)|||Young red cell with leftover ribosomes; matures within 1–2 days in the blood.
+@under Orthochromatic erythroblast
+  ~Pyrenocyte (extruded nucleus)||||The expelled nucleus in a thin rim of membrane, eaten at once by the macrophage.
+# granulocytes and monocytes
+@wrap Granulocyte–monocyte progenitor : Neutrophil ; Eosinophil ; Basophil
+~Myeloblast|CEBPA, CD34, KIT, MPO (starting)||G-CSF, GM-CSF, IL-3|Smallest recognisable granulocyte precursor, no granules yet.
+@wrap Myeloblast : Neutrophil ; Eosinophil ; Basophil
+~Promyelocyte|MPO, ELANE, AZU1, CEBPE|CD34|G-CSF|Makes the primary (azurophil) granules.
+@chain Neutrophil
+~Neutrophilic myelocyte|CEBPE, LTF, CAMP||G-CSF|Makes the specific granules; last dividing stage.
+~Metamyelocyte|LTF, MMP8, CAMP|MKI67||Kidney-shaped nucleus; no more division.
+~Band neutrophil|MMP9, CXCR2|||Horseshoe nucleus; released early in infection.
+@chain Eosinophil
+~Eosinophilic myelocyte|GATA1, CEBPE, IL5RA, CLC||IL-5|Fills with orange-staining granules of major basic protein. Human data suggest eosinophils branch off close to the red cell side.
+@chain Basophil
+~Basophil progenitor|GATA2, CEBPA, FCER1A, HDC||IL-3|Shares an early progenitor with mast cells and eosinophils.
+@wrap Granulocyte–monocyte progenitor : Classical monocyte ; Dendritic cell progenitor
+~Monocyte–dendritic cell progenitor (MDP)|IRF8, CSF1R, CX3CR1, FLT3|CEBPE|M-CSF, FLT3 ligand|IRF8 steers away from granulocytes toward monocytes and dendritic cells.
+@chain Classical monocyte
+~Monoblast|IRF8, KLF4, CSF1R, CEBPB||M-CSF|Large precursor with a round nucleus.
+~Promonocyte|CSF1R, CD14, LYZ|||Indented nucleus; leaves the marrow as a monocyte.
+@chain Mast cell
+~Mast cell progenitor|GATA2, KIT, FCER1A, CPA3||SCF, IL-3|Leaves the marrow immature and finishes in tissues.
+@under Mast cell
+  Mucosal mast cell|TPSAB1, KIT|CMA1|IL-3, IL-9|Tryptase-only mast cells of the gut and airway lining.
+  Connective tissue mast cell|TPSAB1, CMA1, CPA3||SCF|Tryptase-and-chymase mast cells of skin and vessel walls.
+@chain Osteoclast
+~Preosteoclast (fusing)|NFATC1, DCSTAMP, OCSTAMP, ACP5||RANKL, M-CSF|Precursors that fuse into giant bone-dissolving cells.
+@under Classical monocyte
+  Monocyte-derived dendritic cell|CD209, CD1C, ITGAX||GM-CSF, IL-4|Forms where there is inflammation.
+  Monocyte-derived macrophage|C1QA, CD68, MRC1||M-CSF|Joins or replaces resident macrophages after injury or infection.
+@wrap Dendritic cell progenitor : cDC1 ; cDC2
+~Pre-cDC|ZBTB46, FLT3, IRF8 or IRF4||FLT3 ligand|Leaves the marrow and finishes as cDC1 (IRF8, BATF3) or cDC2 (IRF4) in tissues.
+# T cells in the thymus
+@wrap T cell lineage (thymus) : Naive CD4 helper T cell ; Cytotoxic CD8 T cell ; NKT cell ; MAIT cell
+~Double-positive thymocyte (CD4+ CD8+)|RAG1, RAG2, CD4, CD8A, RORC||self peptide on cortical epithelium (positive selection)|Rearranges the TCRα gene; about 95% die by neglect or negative selection.
+@wrap T cell lineage (thymus) : Double-positive thymocyte (CD4+ CD8+)
+~DN4 thymocyte (β-selected)|PTCRA, CD3E, MKI67||pre-TCR signal, NOTCH1|Cells that built a working TCRβ chain multiply fast.
+@wrap T cell lineage (thymus) : DN4 thymocyte (β-selected) ; γδ T cell
+~DN3 thymocyte (TCR rearrangement)|RAG1, RAG2, PTCRA, IL2RA||NOTCH1 via DLL4 from thymic epithelium, IL-7|Rearranges TCR genes: a strong γδ signal makes a γδ T cell, a pre-TCR an αβ T cell.
+@wrap T cell lineage (thymus) : DN3 thymocyte (TCR rearrangement)
+~DN2 thymocyte (T-lineage commitment)|BCL11B, GATA3, TCF7, KIT|SPI1|NOTCH1 via DLL4, IL-7, SCF|BCL11B switches on: from here the cell can only become a T cell.
+@chain Naive CD4 helper T cell
+~CD4 single-positive thymocyte|ZBTB7B, CD4|CD8A, RUNX3|MHC class II recognition, AIRE-driven negative selection in the medulla|Chose CD4 because its receptor saw MHC class II.
+@chain Cytotoxic CD8 T cell
+~CD8 single-positive thymocyte|RUNX3, CD8A|ZBTB7B, CD4|MHC class I recognition|Chose CD8 because its receptor saw MHC class I.
+@under Cytotoxic CD8 T cell
+  Effector memory CD8 T cell|GZMK, KLRG1, CX3CR1|CCR7||Patrols blood and tissues after an infection.
+  Tissue-resident memory CD8 T cell|CD69, ITGAE, CXCR6|S1PR1, KLF2|TGFβ, IL-15|Stays in skin, gut and other barriers as a first line of defence.
+# B cells: bone marrow stages, then the germinal centre
+@move Germinal centre B cell > Naive B cell
+@move Memory B cell > Germinal centre B cell
+@move Plasma cell > Germinal centre B cell
+@chain Plasma cell
+~Plasmablast|PRDM1, XBP1, IRF4, MKI67|PAX5, BCL6|IL-21, IL-6, APRIL|Dividing antibody-secreting cells; the best settle as long-lived plasma cells in the bone marrow.
+@wrap B cell lineage (bone marrow) : Naive B cell ; Marginal zone B cell
+~Transitional B cell|CD24, CD38, IGHM, IGHD||BAFF|Recent marrow leavers that finish maturing in the spleen.
+@wrap B cell lineage (bone marrow) : Transitional B cell
+~Immature B cell|IGHM, IGK or IGL, CD19|RAG1 (after selection)||Tests its new antibody on self: strong self-binding means receptor editing or death.
+@wrap B cell lineage (bone marrow) : Immature B cell
+~Pre-B cell|IGLL1, VPREB1, PAX5||IL-7, pre-BCR signal|Has a working heavy chain; now rearranges a light chain.
+@wrap B cell lineage (bone marrow) : Pre-B cell
+~Pro-B cell|PAX5, EBF1, RAG1, RAG2, DNTT||IL-7, CXCL12, SCF|PAX5 locks in the B fate; rearranges the heavy chain.
+@under B cell lineage (bone marrow)
+  B-1 B cell|CD5, CD27, CD43||fetal liver origin|Fetal-derived B cells that make "natural" IgM.
+# innate lymphoid cells
+@wrap Innate lymphoid lineage : ILC1 ; ILC2 ; ILC3 ; Lymphoid tissue inducer cell
+~Innate lymphoid cell progenitor (ILCP)|ZBTB16, ID2, GATA3, TCF7||IL-7, NOTCH|Makes the helper-like innate lymphoid cells.
+@under NK cell
+  CD56bright NK cell|NCAM1, GZMK, SELL|FCGR3A|IL-15|Cytokine-making NK cells of lymph nodes and tissues.
+  CD56dim NK cell|FCGR3A, GZMB, PRF1, KIR genes||IL-15|Most blood NK cells: kill infected and tumour cells.
+  Decidual NK cell|NCAM1, ITGA1, KIR2DL4||IL-15 from decidual stroma|The commonest immune cell of early pregnancy; helps widen the spiral arteries.
+# vessels: arteries, veins, capillaries, lymphatics
+@move Lymphatic endothelial cell > Venous endothelial cell
+@move High endothelial venule cell > Venous endothelial cell
+@move Blood–brain barrier endothelial cell > Capillary endothelial cell
+@move Glomerular endothelial cell > Capillary endothelial cell
+@move Liver sinusoidal endothelial cell > Capillary endothelial cell
+@under Capillary endothelial cell
+  Lung aerocyte (aCap)|CA4, EDNRB, APLN||VEGFA from alveolar type 1 cells|Large, thin capillary cells specialised for gas exchange.
+  Lung general capillary cell (gCap)|PLVAP, APLNR, KIT|||Control vessel tone and act as capillary stem cells.
+@under Lymphatic endothelial cell
+  Schlemm's canal endothelial cell|PROX1, KDR, FLT4||VEGFC, ANGPT–TIE2|Drains aqueous humour from the eye; fails in glaucoma.
+@chain Lymphatic endothelial cell
+~Lymphatic endothelial progenitor|PROX1, SOX18, NR2F2||VEGFC|Cells in the cardinal veins switch on PROX1 and bud off to form the lymph sacs.
+# gut, lung and lymphoid stroma
+@wrap Splanchnic mesenchyme and mesothelium : Hepatic stellate cell
+~Septum transversum mesenchyme|WT1, TBX18, GATA4, LHX2||BMP and FGF to the liver bud|A sheet between heart and gut that the liver bud grows into; gives liver stellate cells and part of the diaphragm.
+@under Septum transversum mesenchyme
+  Portal fibroblast|ELN, THY1, MSLN|||Fibroblasts around the portal tracts; drive bile duct scarring.
+@wrap Splanchnic mesenchyme and mesothelium : Intestinal telocyte ; Intestinal trophocyte
+~Gut wall mesenchyme|FOXF1, FOXF2, NKX3-2, BARX1 (stomach)||SHH and IHH from the gut lining|Builds the muscle layers, pacemaker cells and stem cell niche of the gut.
+@move Visceral (gut) smooth muscle cell > Gut wall mesenchyme
+@move Interstitial cell of Cajal > Gut wall mesenchyme
+@wrap Splanchnic mesenchyme and mesothelium : Lung alveolar fibroblast ; Lung lipofibroblast ; Alveolar myofibroblast
+~Lung mesenchyme|TBX4, TBX5, FOXF1, WNT2||SHH from the lung lining, FGF10, RA|Surrounds the branching airways and signals back to them.
+@move Airway smooth muscle cell > Lung mesenchyme
+@wrap Splanchnic mesenchyme and mesothelium : Fibroblastic reticular cell ; Follicular dendritic cell
+~Lymphoid tissue organiser cell|CXCL13, CCL19, MADCAM1, VCAM1||lymphotoxin from lymphoid tissue inducer cells, RANKL|Stromal cells where each lymph node starts; they become the node's scaffold.
+# limbs and body wall
+@wrap Somatic lateral plate (limb bud and body wall) : Limb skeletal lineage ; Bone marrow stromal (skeletal stem) cell ; Synovial fibroblast
+~Limb bud mesenchyme|PRRX1, TBX5 (arm), TBX4 and PITX1 (leg), HAND2 (back half)||FGF8 from the apical ridge, SHH from the polarising zone, WNT7A from the back|Grows out under the apical ectodermal ridge; three signalling centres set its three axes.
+@wrap Limb skeletal lineage : Articular chondrocyte ; Fibrocartilage chondrocyte
+~Joint interzone cell|GDF5, WNT9A, PRG4|SOX9|WNT9A, GDF5|A stripe that interrupts the cartilage model where a joint will form.
+@move Synovial fibroblast > Joint interzone cell
+@nest Limb skeletal lineage : Growth plate (proliferating) chondrocyte > Hypertrophic chondrocyte
+@chain Growth plate (proliferating) chondrocyte
+*Resting zone chondrocyte|PTHLH, SFRP5, SOX9||PTHrP–IHH loop|Skeletal stem cells at the top of each growth plate that feed the columns.
+@wrap Limb skeletal lineage : Osteoblast ; Osteocyte
+~Osteoprogenitor|RUNX2, SP7, ALPL|SOX9|IHH from hypertrophic chondrocytes, WNT, BMP|Perichondrial cells that turn the cartilage model into bone.
+@nest Osteoprogenitor : Osteoblast > Osteocyte
+@under Osteoblast
+  Bone lining cell|RUNX2, ALPL (low)|||Flat, resting osteoblasts covering bone surfaces; can be woken to build again.
+@move Bone marrow adipocyte > Bone marrow stromal (skeletal stem) cell
+@under Bone marrow stromal (skeletal stem) cell
+  CXCL12-abundant reticular cell|CXCL12, LEPR, KITLG, EBF3|||The niche cells that hold blood stem cells in the marrow.
+@under Limb bud mesenchyme
+  Limb tenocyte|SCX, MKX, TNMD||TGFβ, FGF from muscle|Limb tendons come from lateral plate, unlike those of the back.
+  *Muscle connective tissue fibroblast|TCF7L2, OSR1, PDGFRA|||Fibroblasts that lay out the pattern of the limb muscles.
+    Fibro-adipogenic progenitor|PDGFRA, TCF21, CD34|||Muscle-resident stromal cells that help regeneration but turn into fat and scar in chronic disease.
+@wrap Somatic lateral plate (limb bud and body wall) : White adipocyte ; Beige adipocyte
+*Preadipocyte|PDGFRA, PPARG, ICAM1, CEBPA||insulin, glucocorticoids, BMP4|Committed fat precursors in the stromal fraction of fat tissue.
+@move Myofibroblast (wound) > Ventral dermal fibroblast

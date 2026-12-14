@@ -1,0 +1,56 @@
+# cleavage: the steps between the zygote and the morula
+@chain Morula (compaction)
+~2-cell embryo|DUX4, ZSCAN4, KLF17 (minor genome activation)|||First cleavage, about 30 hours after fertilisation. The embryo still runs on the egg's stored mRNA (NLRP5, OOEP, KHDC3L, TLE6).
+~4-cell embryo|DUX4, LEUTX, TPRX1, ZSCAN4|maternal mRNA (cleared by BTG4)||Day 2. Blastomeres are still equivalent; DUX4 and LEUTX start the main wave of zygotic genes.
+~8-cell embryo (major genome activation)|KLF17, DPPA3, TPRX1, ZSCAN4, TEAD4|DUX4||Day 3: the embryo's own genome takes over. Next the cells flatten against each other (compaction) and become polarised.
+# trophectoderm: the polar side implants first, the mural side becomes the smooth chorion
+@wrap Trophectoderm : Villous cytotrophoblast
+~Polar trophectoderm|CDX2, GATA3, TFAP2C, NR2F2, KRT7|POU5F1, NANOG|HIPPO pathway off (YAP1–TEAD4 on), FGF4 from the inner cell mass|The trophectoderm touching the inner cell mass. In humans it attaches to the uterine wall first, around day 7.
+@move Primitive syncytium > Polar trophectoderm < Villous cytotrophoblast
+@wrap Polar trophectoderm : Villous cytotrophoblast
+~Cytotrophoblast shell (primary cytotrophoblast)|TP63, TEAD4, ELF5, EGFR|||Single trophoblast cells under the primitive syncytium. From day 12 they push into it as the first villi and keep making syncytium and invasive trophoblast.
+@under Trophectoderm
+  ~Mural trophectoderm|CDX2, GATA3, KRT7|POU5F1|HIPPO pathway off (YAP1–TEAD4 on)|The trophectoderm on the far side of the blastocoel; it implants last and ends up in the fetal membranes.
+    Chorion laeve trophoblast|KRT7, HLA-G, PAPPA2|||Trophoblast of the smooth chorion in the fetal membranes, where the villi regress in the third month.
+@dissolve Syncytiotrophoblast
+# invasive trophoblast: villus tip > cell column > extravillous trophoblast and its routes
+@move Cell column trophoblast > Villous cytotrophoblast < Extravillous trophoblast (EVT)
+@move Extravillous trophoblast (EVT) > Cell column trophoblast
+@move Placental bed giant cell > Interstitial EVT
+@under Extravillous trophoblast (EVT)
+  Endolymphatic EVT|HLA-G, ITGA1|||Extravillous trophoblast that invades uterine lymphatic vessels, a route described alongside the vascular and glandular ones.
+# epiblast: naive > formative > primed
+@wrap Epiblast : Ectoderm ; Primitive streak (gastrulation) ; Primordial germ cell (PGC)
+~Primed epiblast (embryonic disc)|OTX2, SOX2, POU5F1, ZIC2, SOX11|KLF4, KLF17, DPPA3, TFCP2L1|FGF2, NODAL, ACTIVIN, WNT3 at the posterior end|The flat epiblast disc of week 2, ready to gastrulate. Human "primed" stem cells in the lab match this stage.
+@wrap Epiblast : Primed epiblast (embryonic disc) ; Amnion
+~Formative epiblast|OTX2, SOX3, DNMT3B, POU3F1|KLF17, DPPA3, DPPA5|FGF, NODAL|Right after implantation (days 8–10): naive genes switch off and the cells become able to make germ cells and germ layers.
+@rename Epiblast > Epiblast (naive pluripotent)
+# extraembryonic mesoderm: somatic (chorion, amnion, stalk) versus splanchnic (yolk sac)
+@wrap Extraembryonic mesoderm : Chorionic villous stromal fibroblast ; Amniotic mesenchymal cell ; Placental villous endothelial cell ; Umbilical cord
+~Extraembryonic somatic mesoderm|HAND1, ISL1, BMP4, POSTN|||Lines the trophoblast and the outside of the amnion; builds the chorionic plate, the villous cores and the connecting stalk.
+@wrap Extraembryonic mesoderm : Yolk sac blood island (haemangioblast)
+~Extraembryonic splanchnic mesoderm|HAND1, FOXF1, GATA4, KDR||BMP4, VEGFA|Covers the yolk sac; the first blood islands and vessels form here in week 3.
+@rename Umbilical cord > Connecting stalk (umbilical cord)
+@under Yolk sac blood island (haemangioblast)
+  ~Yolk sac endothelial cell|PECAM1, CDH5, KDR, TAL1||VEGFA|Lines the vitelline vessels, which join the embryo's own circulation in week 4.
+  ~Erythro-myeloid progenitor (EMP)|KIT, CSF1R, GATA1, RUNX1|||Second yolk sac wave from about day 21: makes the first macrophages, mast cells and fetal red cells, and seeds the fetal liver before stem cells exist.
+    @m ~Fetal liver monocyte|CD14, CCR2, CSF1R|||EMP-derived monocytes that settle in organs before birth and become long-lived resident macrophages. Adult monocytes can later top them up.
+@move Yolk sac macrophage (EMP-derived) > Erythro-myeloid progenitor (EMP) < Fetal liver monocyte
+@flag Microglia : @m
+@move Alveolar macrophage > Fetal liver monocyte
+@move Kupffer cell > Fetal liver monocyte
+@move Langerhans cell > Fetal liver monocyte
+@move Large peritoneal macrophage > Fetal liver monocyte
+@under Fetal liver monocyte
+  Hyalocyte (vitreous macrophage)|CX3CR1, CD163, PTPRC||CSF1|Macrophage of the vitreous body of the eye; helps keep it clear.
+# germ line as the real chain of steps
+@nest Male germ line (prospermatogonium) : Spermatogonial stem cell > Differentiating spermatogonium > Primary spermatocyte > Round spermatid > Spermatozoon
+@chain Round spermatid
+*Secondary spermatocyte|CCNA1, SYCP3 (falling)|||Lasts only hours: the first meiotic division halves the chromosomes and the second follows at once.
+@chain Spermatozoon
+*Elongating spermatid|TNP1, TNP2, PRM1, PRM2, ODF1|histones (swapped for protamines)|testosterone acting through Sertoli cells|Spermiogenesis: the nucleus is packed with protamines, the acrosome caps it and the tail grows.
+@nest Female germ line (oogonium) : Oogonium > Primary oocyte (prophase I arrest) > Secondary oocyte (metaphase II)
+@under Primary oocyte (prophase I arrest)
+  ~First polar body||||The tiny sister cell from the first meiotic division at ovulation; it takes half the chromosomes and degenerates.
+@under Secondary oocyte (metaphase II)
+  ~Second polar body|||sperm entry (calcium waves set off by PLCZ1)|Given off only when a sperm gets in: meiosis II finishes and the zygote forms.

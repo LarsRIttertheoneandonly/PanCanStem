@@ -1,0 +1,159 @@
+# neural crest by axial level and route
+@under Neural crest
+  ~Vagal and sacral neural crest (enteric)|SOX10, PHOX2B, RET, EDNRB|HOX-negative cranial genes|GDNF via RET, EDN3 via EDNRB, RA|Colonises the whole gut from the neck end and the tail end; when it fails to reach the colon the result is Hirschsprung disease.
+@move Enteric neuron > Vagal and sacral neural crest (enteric)
+@move Enteric glia > Vagal and sacral neural crest (enteric)
+@set Autonomic neuron
+~Sympathoadrenal progenitor|PHOX2B, ASCL1, HAND2, GATA2, GATA3|SOX10|BMP from the dorsal aorta|Crest cells that gather beside the aorta; they become sympathetic neurons or, inside the adrenal gland, chromaffin cells.
+@set Glial and pigment lineage
+~Schwann cell precursor|SOX10, MPZ, CDH19, PLP1, FABP7|PHOX2B|NRG1 type III from axons|Crest cells that ride along growing nerves. Besides Schwann cells they make melanocytes, parasympathetic neurons, some chromaffin cells and nerve fibroblasts.
+@move Parasympathetic neuron > Schwann cell precursor
+@move Carotid body glomus cell > Schwann cell precursor
+@wrap Neural crest : Dorsal root ganglion sensory neuron ; Sympathoadrenal progenitor ; Schwann cell precursor
+~Trunk neural crest|SOX10, FOXD3, SOX9, HOX genes|CDH1|WNT1 and BMP4 to leave the tube; semaphorins and ephrins steer the routes|Leaves the dorsal neural tube from neck to sacrum along a ventral route (neurons, glia, adrenal) and a dorsolateral one under the skin (pigment cells).
+@under Trunk neural crest
+  ~Melanoblast|MITF, KIT, DCT, PAX3, SOX10|FOXD3|EDN3, KIT ligand, WNT|Crest cells on the dorsolateral route under the skin; Schwann cell precursors on nerves add more.
+@move Melanocyte > Melanoblast
+@move Stria vascularis intermediate cell > Melanoblast
+@under Melanoblast
+  Melanocyte stem cell (hair follicle)|DCT, PAX3, KIT|TYR, MITF (low)||Dormant pigment stem cells in the hair bulge; when they run out, hair turns grey.
+  Choroidal melanocyte (uvea)|MITF, PMEL, TYRP1|||Pigment cells of the choroid and iris stroma of the eye.
+@wrap Schwann cell precursor : Myelinating Schwann cell ; Non-myelinating (Remak) Schwann cell
+~Immature Schwann cell|SOX10, POU3F1, S100B, GAP43||NRG1, laminin, NOTCH|Sorts axons: large ones get a Schwann cell each and a myelin sheath, small ones are bundled by a Remak cell.
+@under Immature Schwann cell
+  Terminal Schwann cell|S100B, NGFR, GAP43|MPZ||Caps the neuromuscular junction and guides nerve regrowth after injury.
+@under Schwann cell precursor
+  Endoneurial fibroblast|PDGFRA, SOX9, CD34|||Fibroblasts inside peripheral nerves, partly made from Schwann cell precursors.
+# sensory neurons: two waves
+@wrap Dorsal root ganglion sensory neuron : Proprioceptor ; Low-threshold mechanoreceptor
+~Early sensory wave (NEUROG2)|NEUROG2, NTRK2, NTRK3, RUNX3||NT-3 from muscle|Born first: large neurons with thick myelinated axons for body position and fine touch.
+@wrap Dorsal root ganglion sensory neuron : Nociceptor
+~Late sensory wave (NEUROG1)|NEUROG1, NTRK1, RUNX1||NGF from the skin|Born second: small neurons for pain, temperature and itch.
+@under Late sensory wave (NEUROG1)
+  Cold thermoreceptor|TRPM8, NTRK1|||Fires when the skin cools; menthol triggers it too.
+  Pruriceptor (itch neuron)|NPPB, SST, IL31RA, MRGPRX1|||Responds to histamine and other itch signals.
+  C-tactile afferent|SLC17A8, GFRA2, TAFA4|||Slow touch fibres tuned to gentle stroking.
+@under Nociceptor
+  Peptidergic nociceptor|TAC1, CALCA, NTRK1, TRPV1|||Heat and inflammatory pain; releases CGRP and substance P.
+  Non-peptidergic nociceptor|MRGPRD, P2RX3, RET, GFRA2|||Mechanical pain from the skin.
+@under Low-threshold mechanoreceptor
+  Aβ rapidly adapting mechanoreceptor|NTRK2, RET, MAFA|||Vibration and flutter via Meissner and Pacinian corpuscles.
+  Aβ slowly adapting mechanoreceptor|NTRK3, PIEZO2|||Pressure and texture via Merkel cells.
+  Aδ down-hair mechanoreceptor|NTRK2, CALB1|||Light movement of fine hairs.
+@under Proprioceptor
+  Ia and II muscle spindle afferent|PVALB, RUNX3, NTRK3, PIEZO2||NT-3 from the spindle|Report muscle length.
+  Ib Golgi tendon organ afferent|PVALB, RUNX3, NTRK3|||Report muscle force.
+@under Sympathetic neuron
+  Noradrenergic sympathetic neuron|TH, DBH, SLC6A2, NPY||NGF from target organs|Most sympathetic neurons: speed the heart and tighten vessels.
+  Cholinergic sympathetic neuron|CHAT, VIP, SLC18A3|TH|cytokines from sweat glands|Supply sweat glands; they switch from noradrenaline to acetylcholine after reaching the gland.
+@under Adrenal chromaffin cell
+  Adrenaline chromaffin cell|PNMT, TH, DBH, CHGA||cortisol from the adrenal cortex|Most chromaffin cells; cortisol switches on PNMT.
+  Noradrenaline chromaffin cell|TH, DBH, CHGA|PNMT||The rest, out of reach of cortical cortisol.
+@under Enteric neuron
+  Enteric excitatory motor neuron|CHAT, TAC1|NOS1||Contracts gut muscle.
+  Enteric inhibitory motor neuron|NOS1, VIP|CHAT||Relaxes gut muscle.
+  Intrinsic primary afferent neuron|CALB2, NMU, CALCB|||Senses the gut contents and starts reflexes.
+# cranial crest mesenchyme by tissue
+@wrap Cranial neural crest mesenchyme : Craniofacial osteoblast ; Craniofacial chondrocyte
+~Craniofacial skeletal progenitor|RUNX2, SOX9, DLX5, MSX2|HOX genes|BMP, FGF, IHH, endothelin-1 in the lower jaw|Builds the face, the front of the skull, the jaws and the middle-ear bones.
+@wrap Cranial neural crest mesenchyme : Odontoblast ; Dental pulp cell ; Cementoblast ; Periodontal ligament fibroblast
+~Dental mesenchyme|PAX9, MSX1, BARX1, LHX8||BMP4, FGF, SHH and WNT from the enamel organ|Condenses under each tooth bud: the papilla makes dentine and pulp, the follicle makes cementum and ligament.
+@under Cementoblast
+  Cementocyte|SOST, DMP1, PHEX|||Cementoblasts walled into cementum near the root tip, like osteocytes in bone.
+@wrap Cranial neural crest mesenchyme : Corneal keratocyte ; Corneal endothelial cell ; Trabecular meshwork cell
+~Periocular mesenchyme|PITX2, FOXC1, LMX1B||RA from the optic cup|Crest cells around the eye: cornea, trabecular meshwork, sclera, iris stroma and ciliary muscle.
+@under Periocular mesenchyme
+  Ciliary muscle cell|ACTA2, DES, MYH11|||Smooth muscle that changes the shape of the lens to focus.
+  Scleral fibroblast|COL1A1, PITX2, MGP|||Makes the tough white coat of the eye.
+# skin
+@nest Epidermis : Basal keratinocyte > Spinous keratinocyte > Granular keratinocyte > Corneocyte
+@under Epidermis < Basal keratinocyte
+  ~Periderm|KRT6A, KRT17, GRHL3|||A temporary outer layer that stops fetal skin sticking to itself; shed before birth.
+@chain Hair follicle
+~Hair placode (hair germ)|EDAR, LEF1, SHH, WNT10B||WNT, EDA, FGF20; BMP blocked by NOGGIN|A thickening of the basal layer, triggered by the dermal condensate below, that grows down into a follicle.
+@nest Hair follicle : Hair follicle bulge stem cell > Hair matrix and cortex cell
+@rename Hair matrix and cortex cell > Hair matrix cell (transit-amplifying)
+@move Inner root sheath cell > Hair matrix cell (transit-amplifying)
+@move Outer root sheath cell > Hair follicle bulge stem cell
+@move Sebocyte > Hair follicle bulge stem cell
+@under Hair matrix cell (transit-amplifying)
+  Hair cortex cell|KRT31, KRT85, HOXC13, KRTAP genes|||Most of the hair shaft; hard keratin, coloured by melanocytes.
+  Hair medulla cell|KRT75, TCHH|||Loose core of thick hairs.
+  Hair cuticle cell|KRT32, KRT35, KRT82|||Overlapping scales on the shaft surface.
+@under Inner root sheath cell
+  Henle layer cell|TCHH, KRT71, KRT25|||Outer layer of the inner root sheath; hardens first.
+  Huxley layer cell|TCHH, KRT71, KRT27|||Middle layer, full of trichohyalin granules.
+  Companion layer cell|KRT75, KRT6A|||Lets the growing hair slide past the outer root sheath.
+@under Epidermis
+  *Nail matrix cell|KRT85, MSX2, LGR6, HOXC13||WNT|Makes the nail plate.
+    Onychocyte (nail plate)|KRT31, KRT85, KRT86, KRT34|||Hard-keratin cells fused into the nail.
+  ~Sweat gland bud|EN1, KRT14, SOX9||EDA, BMP, WNT|Down-growth of the basal layer, first on palms and soles.
+  Ceruminous gland cell|PIP, KRT7, AR|||Apocrine glands of the ear canal; with sebum they make earwax.
+  Gland of Moll cell|PIP, KRT7, AR|||Apocrine glands of the eyelid margin.
+@move Eccrine sweat gland secretory cell > Sweat gland bud
+@under Sweat gland bud
+  Sweat gland myoepithelial cell|ACTA2, KRT14, TP63|||Squeezes sweat out of the coil.
+  Eccrine sweat duct cell|KRT5, KRT14, KRT6A, KRT77|||Two-layered duct that takes salt back from sweat.
+@wrap Mammary gland : Mammary alveolar (milk) cell ; Mammary hormone-sensing luminal cell
+~Mammary luminal progenitor|KIT, ELF5, SOX9, KRT8, KRT18|ESR1|progesterone (via RANKL), prolactin|Inner-layer progenitors that pregnancy hormones expand into milk-making alveoli.
+# eye surface
+@nest Ocular surface ectoderm : Limbal epithelial stem cell > Corneal epithelial cell
+@under Ocular surface ectoderm
+  Conjunctival epithelial cell|KRT13, KRT19, MUC4, MUC16|||Lines the eyelids and the white of the eye.
+  Meibomian gland cell|PPARG, SOX9, ELOVL3, AWAT2|||Sebaceous glands in the eyelid that oil the tear film.
+  Lacrimal myoepithelial cell|ACTA2, TP63, KRT14|||Squeezes tears out of the acini.
+# mouth
+@wrap Oral ectoderm (stomodeum) : Ameloblast
+~Enamel organ (dental epithelium)|PITX2, SOX2, SHH, LEF1||FGF, BMP, WNT and EDA exchanged with the dental mesenchyme|The epithelial bud of each tooth; its inner layer becomes ameloblasts.
+@under Enamel organ (dental epithelium)
+  Epithelial rest of Malassez|KRT14, KRT19, TP63|||Leftover root-sheath cells in the periodontal ligament.
+@wrap Oral ectoderm (stomodeum) : Salivary serous acinar cell ; Salivary mucous acinar cell ; Salivary duct cell
+~Salivary gland bud|SOX9, SOX10, KRT5, FGFR2||FGF10 from the mesenchyme, parasympathetic nerves|Branches into the acini and ducts of the parotid, submandibular and sublingual glands.
+@under Salivary gland bud
+  Salivary myoepithelial cell|ACTA2, KRT14, TP63, MYH11|||Contracts around the acini to push saliva out.
+  Von Ebner gland cell|LCN1, LIPF|||Serous glands at the back of the tongue that rinse the taste buds.
+@under Salivary duct cell
+  Intercalated duct cell|KRT7, KRT19, SOX9|||Tiny ducts right after the acini; hold progenitors.
+  Striated duct cell|KRT7, ATP1A1, FXYD2|||Pump sodium out of saliva; their stripes are rows of mitochondria.
+@wrap Oral ectoderm (stomodeum) : Taste receptor cell type II ; Taste receptor cell type III ; Taste type I glial-like cell
+~Taste bud progenitor|SOX2, KRT5, KRT14, SHH||WNT, SHH from nerves|Basal cells that replace taste cells every one to two weeks. Buds at the back of the tongue come from endoderm instead.
+@under Taste receptor cell type II
+  Sweet and umami taste cell|TAS1R2, TAS1R3, TAS1R1|||Sense sugars and amino acids.
+  Bitter taste cell|TAS2R genes, GNAT3|||About 25 receptors for bitter compounds.
+# cranial placodes
+@wrap Adenohypophyseal placode (Rathke's pouch) : Somatotroph ; Lactotroph ; Thyrotroph
+~POU1F1 (PIT1) lineage|POU1F1, PROP1|||Pituitary cells that need PIT1: growth hormone, prolactin and TSH.
+@wrap Adenohypophyseal placode (Rathke's pouch) : Corticotroph ; Melanotroph
+~TBX19 (TPIT) lineage|TBX19, NEUROD1|||The POMC-making pituitary cells.
+@under Adenohypophyseal placode (Rathke's pouch)
+  Pituitary stem cell|SOX2, SOX9, PROP1||WNT, FGF|Marginal-zone stem cells that can replace hormone cells.
+@move Olfactory sustentacular cell > Olfactory horizontal basal cell
+@under Olfactory horizontal basal cell
+  *Globose basal cell|ASCL1, KIT, SOX2, LGR5|||Fast-dividing basal cells that make new smell neurons throughout life.
+  Bowman's gland cell|SOX9, AQP5, MUC5B|||Secretes the mucus that dissolves odours.
+@move Olfactory sensory neuron > Globose basal cell
+@move Olfactory microvillar cell > Globose basal cell
+@chain Olfactory sensory neuron
+~Immature olfactory neuron|NEUROD1, GAP43, DCX|OMP||Each new neuron picks one of about 400 odorant receptor genes and grows an axon to the bulb.
+@nest Lens placode : Lens epithelial cell > Lens fibre cell
+@chain Lens epithelial cell
+~Lens vesicle|PAX6, SOX2, FOXE3, PROX1||FGF from the retina, BMP|The placode pinches off; its back half stretches into the first fibres.
+@wrap Otic placode (inner ear) : Inner hair cell ; Outer hair cell ; Vestibular hair cell ; Inner ear supporting cell
+~Prosensory domain|SOX2, JAG1, ATOH1 (hair cells)||NOTCH lateral inhibition, FGF20|Patches that become sensory epithelia; NOTCH makes a mosaic of hair cells and supporting cells.
+@wrap Otic placode (inner ear) : Spiral ganglion neuron
+~Neurosensory domain|NEUROG1, NEUROD1, ISL1|||Neuroblasts of the hearing and balance ganglia.
+@under Neurosensory domain
+  Vestibular ganglion neuron|NEUROD1, ISL1, CALB2|||Carries balance signals to the brainstem.
+@wrap Otic placode (inner ear) : Prosensory domain ; Neurosensory domain ; Stria vascularis marginal cell
+~Otic vesicle (otocyst)|PAX2, PAX8, SOX2, LMX1A, GATA3||FGF3, FGF8, WNT from the hindbrain|The placode sinks into a hollow ball that folds into the cochlea and the vestibule.
+@under Otic vesicle (otocyst)
+  Endolymphatic sac cell|FOXI1, KCNJ16, SLC26A4|||Absorbs endolymph to keep inner-ear fluid volume right.
+@under Vestibular hair cell
+  Type I vestibular hair cell|OCM, SPP1, KCNA10|||Flask-shaped, cupped by a calyx nerve ending.
+  Type II vestibular hair cell|ANXA4, CALB2|||Cylinder-shaped, touched by small nerve endings.
+@under Inner ear supporting cell
+  Pillar cell|FGFR3, PROX1, NGFR|||Stiff pillars that form the tunnel of Corti.
+  Deiters cell|FGFR3, PROX1, S100B|||Cup the bases of the outer hair cells.
+  Inner phalangeal cell|SLC1A3, FABP7, SOX2|||Surround the inner hair cells and clear glutamate.
+  Hensen cell|GATA3, SOX2|||Tall cells at the outer edge of the organ of Corti.
+  Claudius cell|GATA3|||Cuboidal cells lining the floor beyond the organ of Corti.
