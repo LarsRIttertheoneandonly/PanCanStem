@@ -41,6 +41,22 @@ function setTF(f,anim){f=Math.min(1,Math.max(0,f));TT=f>=.9995?Infinity:tOf(f);i
 function grow(f0,ms,pw){GROW={f0,f1:1,t0:performance.now(),ms:Math.max(300,ms),pw:pw||1};setTF(f0,1)}
 $tsl.addEventListener('input',()=>{setSpin(0);D3.follow=0;setTF($tsl.value/1000)});
 $tplay.onclick=()=>{if(GROW){GROW=null;setTF($tsl.value/1000)}else{const f=$tsl.value/1000,f0=f>=.999?0:f;if(f0)grow(f0,16000*(1-f0));else{grow(0,16000,1.35);if(L3.k=='body')D3.followStart()}}};
+/* how to read the map: the axes, the controls and what is approximate */
+const ABOUT=`<h2>How to read the 3D map</h2><div class="ab">
+<h3>Up: developmental time</h3><p>Fertilization is on the floor and age 25 at the top. The scale is stretched like a logarithm so the first days, when most decisions are made, get room: the first five days take the lowest tenth, and birth is three quarters of the way up. The time axis marks the milestones.</p>
+<h3>The floor: the body seen from its left side</h3><p>Head to tail runs one way, back to belly the other, as in the outline on the floor. The placenta, umbilical cord and yolk sac lie outside the body on the belly side; the amnion arches over the back.</p>
+<h3>Each cell: where and when its type first appears</h3><p>A line leaves every cell upwards and bends over to each cell type it gives rise to. Up the lines you move forward in time; across the floor you move through the body.</p>
+<h3>Controls</h3><ul><li><b>Slider and ▶</b>: the embryo at one moment. Cells not yet born are hidden and lines grow up to the present.</li>
+<li><b>Body plan</b> shows the floor from straight above, drawn flat; <b>Timeline</b> shows time from the side, drawn flat.</li>
+<li><b>Cone</b> arranges the same tree by lineage only.</li>
+<li><b>Follow this fate</b>, in any cell's sheet: a marble runs from the zygote to that cell and the world grows with it.</li></ul>
+<h3>What is approximate</h3><ul><li>Times are rounded estimates of when each cell type first appears in the human embryo, from embryology texts and single-cell atlases. Many types keep arising for weeks or years afterwards.</li>
+<li>The body is one schematic, straightened embryo. Cells sit where their type is when it first appears: the testes form high in the abdomen, but sperm appear at puberty, in the scrotum.</li>
+<li>Blood: the yolk-sac wave and the stem cells of the aorta are shown; the fetal liver stage is folded into the route to the bone marrow.</li>
+<li>The <button data-id="c-neuromesodermal-progenitor-nmp">neuromesodermal progenitor</button> branch is kept for now; its sheet lists the evidence.</li></ul></div>`;
+function about(){if(JR.on)endJourney(0);CUR=null;setSel(null);$('shb').innerHTML=ABOUT;$('shb').scrollTop=0;$sh.classList.add('open');$sh.setAttribute('aria-hidden','false');
+ const was=$sh.dataset.o=='1';$sh.dataset.o='1';setTimeout(syncVis,was?30:290)}
+$('tinfo').onclick=about;
 function barH(){D3.bar=VIEW!='3d'||$('c3').hidden?0:$('c3').offsetHeight+12;$hint.style.bottom=(VIEW=='3d'?D3.bar+6:62)+'px'}
 const HINT={pyr:'Pinch or scroll to zoom · drag to move · tap any cell','3d':'Drag to turn · pinch or scroll to zoom · tap a cell · slide through time'},HINTED={};
 function hideHint(){$hint.classList.add('gone')}

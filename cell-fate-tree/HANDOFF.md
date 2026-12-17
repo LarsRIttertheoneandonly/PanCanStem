@@ -12,8 +12,9 @@ Re-arrange the 3D view so space reflects biology instead of a cone:
 - Previous version (pyramid + 3D cone): artifact
   https://claude.ai/artifact/Vpg62xXuQwJTYNU1XZndhN (slug e967ed81-9f85-4cf0-b5fe-8ac78f89cc7d).
   Do NOT overwrite it. Its sources are commit aa9e0f3; `pyramid.html` in the repo is that build, frozen.
-- New version (body × time): `spacetime.html`, built by `./build-st.sh`, published as a NEW artifact
-  (see the final status below for its link).
+- New version (body × time): `spacetime.html`, built by `./build-st.sh`. Artifact
+  https://claude.ai/artifact/WWpDR1iV7KxVsypLdJbaXT (slug ef02afe9-36d9-4ca9-b1d2-a60c4c4b12aa).
+  Republish with publish_files (slug + base_version from get_artifact).
 
 ## How it works
 1. `src/st.txt`: one line per cell, `name|time|ap dv|leaf-default-time`.
@@ -40,7 +41,8 @@ Re-arrange the 3D view so space reflects biology instead of a cone:
 - [x] 3D layout switch + decorations
 - [x] time slider, intro film, journeys in time
 - [x] checks: desktop dark/light, iPhone 13, iPhone SE, deep link, journey, pyramid, list
-- [ ] publish new artifact, commit, push (in progress)
+- [x] new artifact created, committed, pushed
+- [x] "How to read this map" panel (? button next to the time slider)
 
 ## Ideas for later
 - NMP: the user doubts it; a later version may give spinal cord/somites two origins.
