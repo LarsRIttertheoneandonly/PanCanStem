@@ -10,7 +10,9 @@ const BEYE=ell(-.88,-.04,.06,.06,20),BPLA=ell(.2,1.58,.5,.14),BYOLK=ell(-.15,1.1
 const ORG=[['Brain',-.66,-.5],['Eye',-.9,-.16],['Face and jaw',-.8,.38],['Inner ear',-.44,-.12],['Neck',-.38,.33],['Heart',-.17,.52],['Lungs',-.2,.11],
  ['Liver',.06,.53],['Stomach',-.06,.27],['Pancreas',.14,.2],['Gut',.38,.47],['Kidney',.37,-.16],['Gonads',.48,-.01],['Bladder',.77,.37],['Spinal cord',.44,-.43],
  ['Spine and marrow',.62,-.3],['Skin',.18,-.56],['Arm',-.13,.8],['Leg',.65,.74],['Umbilical cord',.21,1.2],['Yolk sac',-.15,1.1],['Placenta',.2,1.58],
- ['Amnion',.74,-.76],['Uterine wall (mother)',.2,1.95]];
+ ['Amnion',.74,-.76],['Uterine wall (mother)',.2,1.95],
+ /* smaller places, at the centre of their cells; drawn only where they do not crowd the big names */
+ ['Pituitary',-.66,.16],['Teeth',-.92,.3],['Thymus',-.23,.41],['Breast',-.06,.56],['Spleen',.03,.13],['Uterus',.64,.13]];
 /* milestones on the time axis; bold ones survive when space is short */
 const MILE=[[0,'Fertilization',1],[1,'Day 1'],[3,'Day 3'],[5,'Day 5 · blastocyst',1],[8,'Day 8 · implanted'],[14,'Day 14 · gastrulation',1],
  [21,'Day 21 · neural tube'],[28,'Week 4',1],[42,'Week 6'],[56,'Week 8 · organs laid down',1],[84,'Week 12'],[140,'Week 20',1],[266,'Birth',1],

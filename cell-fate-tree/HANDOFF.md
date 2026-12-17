@@ -48,3 +48,6 @@ Re-arrange the 3D view so space reflects biology instead of a cone:
 - NMP: the user doubts it; a later version may give spinal cord/somites two origins.
 - Fetal liver haematopoiesis is not shown (the blood tree routes through bone marrow).
 - Leaf-time jitter to break up rows of cells that share a time.
+- An "organ census" (tap an organ, list its cells) needs an explicit organ field per cell:
+  grouping by nearest floor label was checked and is too rough (e.g. back muscles fall
+  under "Kidney"), so it was not built.
