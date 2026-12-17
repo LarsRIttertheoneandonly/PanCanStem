@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Human cell fate pyramid (3D)</title>
-<meta name="claude:search" content="Human cell fate as a pyramid and a 3D cone: the totipotent zygote at the apex, every fate decision one level lower, and more than 450 adult cell types plus the placenta and yolk sac lineages along the base. Zoom the top-down pyramid or turn the 3D tree with your fingers; every cell is drawn as a microscope-style schematic at the same true scale. Tap a cell for the genes switched on and off and the growth factors behind each decision, follow a fate with a marble rolling from the zygote down to it, and read sourced notes on debated lineages such as neuromesodermal progenitors. A mobile-first developmental biology atlas, like an interactive Waddington landscape or embryology flowchart.">
+<title>Human cell fate map: body × time (3D)</title>
+<meta name="claude:search" content="Human cell fate decisions in space and time: a 3D map where up is developmental time, from fertilization to adulthood, and the floor is the body seen from the side, head to tail and back to belly. Every one of about 780 cell states, from the totipotent zygote to more than 450 adult cell types plus placenta, yolk sac and amnion, sits where and when it first appears. Scrub or play development, follow one fate from the zygote, switch to a lineage cone or a top-down pyramid, with genes switched on and off and the growth factors at each step.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
@@ -39,7 +39,7 @@ main{flex:1;position:relative;min-height:0}
 #stage{position:absolute;inset:0;overflow:hidden}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
 #stage canvas:active{cursor:grabbing}
-.zm{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zm{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;transition:right .2s}
 .zm button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;font-weight:600;box-shadow:0 2px 8px #0002;line-height:1}
 .zm #zf{font-size:13px}
 .pill{position:absolute;left:10px;top:10px;right:64px;display:flex;justify-content:flex-start}
@@ -95,9 +95,19 @@ main{flex:1;position:relative;min-height:0}
 .steps{margin:6px 0 0;padding-left:24px;font-size:14px}.steps li{margin:2px 0}
 .steps button{border:0;background:none;padding:2px 0;font-weight:600;text-align:left;min-height:28px}
 .steps small{display:block;color:var(--mut);font-size:12.5px;line-height:1.3}
-.c3{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
-.c3 button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 13px;min-height:40px;font-weight:600;font-size:14px;box-shadow:0 2px 8px #0002}
-.c3 button[aria-pressed=true]{border-color:var(--eo);color:var(--eo)}
+.c3{position:absolute;left:10px;right:10px;bottom:10px;max-width:560px;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.c3>*{pointer-events:auto}
+.cb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cb>button,.lseg{border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:40px;font-weight:600;font-size:14px;box-shadow:0 2px 8px #0002}
+.cb>button{padding:5px 13px}.cb>button[aria-pressed=true]{border-color:var(--eo);color:var(--eo)}
+.lseg{display:flex;padding:3px}.lseg button{border:0;background:none;border-radius:999px;padding:4px 11px;font-weight:700;color:var(--mut)}
+.lseg button[aria-pressed=true]{background:var(--eo);color:var(--card)}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px #0002;padding:6px 10px 7px}
+.tl.cone{opacity:.97}.tr{display:flex;align-items:center;gap:8px}
+#tplay{flex:none;width:40px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:800;color:var(--eo)}
+#tsl{flex:1;min-width:0;accent-color:var(--eo);height:28px}
+#tcap{font-size:12.5px;line-height:1.3;color:var(--mut);margin-top:3px;min-height:16px}#tcap b{color:var(--ink);font-weight:800}
+.when{color:var(--mut)}
 #jr{position:absolute;left:10px;right:10px;bottom:10px;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 28px #0004;padding:10px 12px;z-index:4}
 #jr .jh{display:flex;align-items:baseline;gap:8px}#jr .jn{font:800 17px/1.2 Archivo,system-ui,sans-serif;flex:1}#jr .js{color:var(--mut);font-size:13px;white-space:nowrap}
 #jr .jg{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;max-height:64px;overflow:hidden}#jr .chip{font-size:13px;min-height:26px;padding:2px 7px}
@@ -118,8 +128,8 @@ main{flex:1;position:relative;min-height:0}
 .tree small{color:var(--mut);font-size:12.5px}
 .lf{display:flex;gap:7px;align-items:center;margin-left:31px}.lf button{font-weight:400}
 .src{color:var(--mut);font-size:13.5px;margin-top:18px}
-@media (max-width:440px){.r1 h1{font-size:19px}}
-@media (max-width:360px){.r1 h1{font-size:16px;white-space:normal;line-height:1.05}}
+@media (max-width:440px){.r1 h1{font-size:19px}.cb{gap:5px}.cb>button,.lseg{font-size:13px;min-height:36px}.cb>button{padding:4px 10px}.lseg button{padding:4px 8px}}
+@media (max-width:360px){.r1 h1{font-size:16px;white-space:normal;line-height:1.05}#st{display:none}#spin{display:none}.cb>button,.lseg{font-size:12.5px}.cb>button{padding:4px 9px}.lseg button{padding:3px 7px}#tcap{font-size:12px}}
 @media (min-width:900px){
  .top{display:grid;grid-template-columns:auto minmax(260px,420px) 1fr;gap:6px 16px;align-items:center}
  .r1{grid-column:1}.srch{grid-column:2}#st{grid-column:3;margin:0;text-align:right}.lins{grid-column:1/4}
@@ -131,20 +141,20 @@ main{flex:1;position:relative;min-height:0}
 </head>
 <body>
 <header class="top">
- <div class="r1"><h1>Cell fate pyramid</h1><div class="seg" role="group" aria-label="View"><button data-v="pyr" aria-pressed="true">Pyramid</button><button data-v="3d" aria-pressed="false">3D</button><button data-v="list" aria-pressed="false">List</button></div></div>
+ <div class="r1"><h1>Cell fate map</h1><div class="seg" role="group" aria-label="View"><button data-v="3d" aria-pressed="true">3D</button><button data-v="pyr" aria-pressed="false">Pyramid</button><button data-v="list" aria-pressed="false">List</button></div></div>
  <p id="st"></p>
  <div class="srch"><input id="q" type="search" placeholder="Search a cell, gene or growth factor" autocomplete="off" aria-label="Search"><div id="res" hidden></div></div>
  <nav class="lins" id="lins" aria-label="Jump to a lineage"></nav>
 </header>
 <main>
- <section id="stage" aria-label="Zoomable cell fate pyramid">
-  <canvas id="cvp" aria-label="Cell fate pyramid: the zygote at the top, every decision one row lower, adult cells along the base. Drag to move, pinch or scroll to zoom, tap a cell to open it."></canvas>
-  <canvas id="cv3" hidden aria-label="Cell fate tree in 3D: a cone with the zygote at the apex and adult cells around the base. Drag to turn, pinch or scroll to zoom, two fingers to move, tap a cell to open it."></canvas>
+ <section id="stage" aria-label="Cell fate map in 3D and as a pyramid">
+  <canvas id="cvp" hidden aria-label="Cell fate pyramid: the zygote at the top, every decision one row lower, adult cells along the base. Drag to move, pinch or scroll to zoom, tap a cell to open it."></canvas>
+  <canvas id="cv3" aria-label="Cell fate map in 3D: up is developmental time, the floor is the body seen from the side, head to tail and back to belly; each cell type sits where and when it first appears. Drag to turn, pinch or scroll to zoom, two fingers to move, tap a cell to open it."></canvas>
   <div class="pill" id="pill" hidden><span>results<button id="pc">Clear</button></span></div>
   <div class="zm"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zf" aria-label="Show the whole tree">All</button></div>
-  <div class="c3" id="c3" hidden><button id="spin" aria-pressed="true">⟳ Spin</button><button id="vtop">Top</button><button id="vside">Side</button></div>
+  <div class="c3" id="c3"><div class="tl" id="tl"><div class="tr"><button id="tplay" aria-label="Play development">▶</button><input id="tsl" type="range" min="0" max="1000" value="1000" aria-label="Developmental time"></div><div id="tcap" aria-live="polite"></div></div><div class="cb"><div class="lseg" role="group" aria-label="3D arrangement"><button data-l="body" aria-pressed="true">Body × time</button><button data-l="cone" aria-pressed="false">Cone</button></div><button id="spin" aria-pressed="true" aria-label="Spin">⟳</button><button id="vtop">Body plan</button><button id="vside">Timeline</button></div></div>
   <div id="jr" hidden role="status" aria-live="polite"></div>
-  <div id="hint">Pinch or scroll to zoom · drag to move · tap any cell</div>
+  <div id="hint">Drag to turn · pinch or scroll to zoom · tap a cell · slide through time</div>
  </section>
  <section id="list" hidden>
   <h2>Cell types per lineage</h2><div class="bars" id="bars"></div>

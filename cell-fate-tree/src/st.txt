@@ -1,0 +1,797 @@
+# Space-time annotations for the 3D "body x time" layout.
+# name|time|ap dv|leaf default time      (empty fields inherit)
+# time: d = days after fertilization, w = weeks after fertilization, m = months after birth, y = years after birth (birth = 38 w = 266 d)
+# ap: -1 head ... +1 tail.  dv: -1 back ... +1 belly. The body spans about -0.6..0.8 in dv; membranes and placenta lie outside it.
+# Each cell sits where (and when) its type first appears.
+Zygote (totipotent)|0|0 0.15
+2-cell embryo|1.25d|0 0.15
+4-cell embryo|2d|0 0.15
+8-cell embryo (major genome activation)|3d|0 0.15
+Morula (compaction)|3.8d|0 0.15
+Trophectoderm|4.5d|0.1 0.5
+Polar trophectoderm|5d|0.15 0.7
+Primitive syncytium|7.5d|0.05 1.0
+Cytotrophoblast shell (primary cytotrophoblast)|9d|0.22 1.05
+Villous cytotrophoblast|13d|0.2 1.42
+Trophoblast stem cell|13.5d|0.32 1.5
+Villous syncytiotrophoblast|15d|0.08 1.5
+Cell column trophoblast|16d|0.45 1.6
+Extravillous trophoblast (EVT)|18d|0.4 1.74
+Interstitial EVT|5w|0.3 1.8
+Placental bed giant cell|8w
+Endovascular EVT|6w|0.55 1.78
+Endoglandular EVT|7w|0.2 1.82
+Endolymphatic EVT|8w|0.65 1.72
+Mural trophectoderm|5d|-0.25 0.65
+Chorion laeve trophoblast|10w|-0.4 1.35
+Inner cell mass|4.5d|0 0.05
+Hypoblast (primitive endoderm)|6d|-0.12 0.5
+Anterior hypoblast (AVE-like)|9d|-0.45 0.5
+Parietal (primary) yolk sac endoderm|9d|-0.24 1.16
+Visceral (secondary) yolk sac endoderm|12d|-0.06 1.2
+Epiblast (naive pluripotent)|6d|0 0
+Formative epiblast|8d|0 -0.05
+Primed epiblast (embryonic disc)|10d|0.05 -0.08
+Amnion|8d|-0.1 -0.62
+Amniotic epithelial cell|10d|0.15 -0.72
+Extraembryonic mesoderm|11d|0.45 0.75
+Extraembryonic somatic mesoderm|13d|0.55 0.95
+Chorionic villous stromal fibroblast|3w|0.6 1.45
+Amniotic mesenchymal cell|3w|0.45 -0.74
+Placental villous endothelial cell|3w|-0.1 1.52
+Connecting stalk (umbilical cord)|14d|0.3 0.95
+Wharton's jelly mesenchymal cell|5w|0.27 1.15
+Umbilical vein endothelial cell (HUVEC)|4w|0.13 1.05
+Umbilical artery smooth muscle cell|6w|0.13 1.25
+Extraembryonic splanchnic mesoderm|13d|-0.15 0.92
+Yolk sac blood island (haemangioblast)|16d|-0.2 1.02
+Primitive erythrocyte|18d|-0.3 1.08
+Yolk sac endothelial cell|18d|-0.12 1.24
+Erythro-myeloid progenitor (EMP)|20d|-0.05 1.0
+Yolk sac macrophage (EMP-derived)|22d|-0.28 0.9
+Microglia|4.5w|-0.66 -0.3
+Hofbauer cell|3.5w|-0.2 1.48
+Fetal liver monocyte|5w|0.08 0.42
+Alveolar macrophage|34w|-0.24 0.12
+Kupffer cell|7w|0.0 0.5
+Langerhans cell|7w|-0.1 -0.55
+Large peritoneal macrophage|10w|0.25 0.5
+Hyalocyte (vitreous macrophage)|8w|-0.86 0.02
+# ---- ectoderm: brain and eye
+Ectoderm|16d|-0.15 -0.3
+Neural plate (neuroectoderm)|18d|-0.35 -0.4
+Neural tube (neurulation)|22d|-0.45 -0.42
+Radial glia (neural stem cell)|23d|-0.58 -0.33
+Forebrain (prosencephalon)|23.5d|-0.74 -0.22
+Pallium (dorsal telencephalon)|5w|-0.72 -0.42
+Intermediate progenitor (cortex)|7w
+Cortical pyramidal neuron|7.5w|-0.75 -0.46
+Layer 6 corticothalamic neuron|8w
+Layer 5 extratelencephalic neuron|9w
+Von Economo neuron|35w
+Layer 4 spiny stellate neuron|14w
+Layer 2/3 intratelencephalic neuron|17w
+Hippocampal granule cell|16w|-0.56 -0.24
+Hippocampal CA pyramidal neuron|10w|-0.58 -0.3
+Outer radial glia|10w
+Cajal–Retzius cell|5.5w|-0.8 -0.5
+Subpallium (ganglionic eminences)|5.5w|-0.7 -0.15
+Medial ganglionic eminence|6w
+Cortical interneuron (PV and SST)|8w|-0.78 -0.36
+PV basket cell|12w
+Chandelier cell|18w
+SST Martinotti cell|10w
+Globus pallidus neuron|7w
+Basal forebrain cholinergic neuron|7w
+Striatal cholinergic interneuron|8w
+Caudal ganglionic eminence|8w
+Cortical interneuron (VIP and LAMP5)|12w|-0.66 -0.44
+VIP interneuron|16w
+LAMP5 neurogliaform cell|16w
+Lateral ganglionic eminence|6w
+Striatal medium spiny neuron|8w
+D1 medium spiny neuron (direct pathway)|9w
+D2 medium spiny neuron (indirect pathway)|9w
+Olfactory bulb interneuron|12w|-0.95 -0.12
+Olfactory bulb granule cell|14w
+Periglomerular cell|14w
+Diencephalon|24d|-0.58 -0.12
+Thalamic relay neuron|7w
+Thalamic reticular neuron|7w
+Hypothalamus|5.5w|-0.62 0.02
+Hypothalamic magnocellular neuron|7w
+Oxytocin neuron|10w
+Vasopressin neuron|10w
+Arcuate POMC and AgRP neuron|8w
+POMC neuron|10w
+AgRP/NPY neuron|12w
+Pituicyte (posterior pituitary)|9w|-0.62 0.12
+Tanycyte|14w
+Parvocellular neuroendocrine neuron|9w
+Orexin (hypocretin) neuron|14w
+Suprachiasmatic clock neuron|12w
+Pinealocyte|10w|-0.5 -0.34
+Optic vesicle|24.5d|-0.86 -0.04
+Optic cup (retinal progenitor)|30d|-0.88 -0.02
+Neural retina progenitor|5w
+Early retinal progenitor|6w
+Retinal ganglion cell|6.5w
+Cone photoreceptor|8w
+S cone (blue)|10w
+M/L cone (green and red)|12w
+Retinal horizontal cell|8w
+Retinal amacrine cell|8w
+Starburst amacrine cell|9w
+AII amacrine cell|14w
+Late retinal progenitor|11w
+Rod photoreceptor|12w
+Retinal bipolar cell|16w
+Rod bipolar cell|18w
+Cone bipolar cell|17w
+Müller glia|16w
+Retinal pigment epithelium|5w
+Ciliary and iris pigment epithelium|10w
+Iris sphincter and dilator muscle|20w
+Ciliary body non-pigmented epithelium|12w
+Midbrain (mesencephalon)|25d|-0.48 -0.44
+Midbrain dopaminergic neuron|6.5w
+Substantia nigra dopaminergic neuron|7w
+Ventral tegmental dopaminergic neuron|7w
+Superior colliculus neuron|8w
+Oculomotor neuron|5w
+Hindbrain (rhombencephalon)|25d|-0.38 -0.32
+Serotonergic raphe neuron|5w
+Noradrenergic locus coeruleus neuron|5w
+Cerebellar ventricular zone|7w|-0.38 -0.5
+Cerebellar Purkinje cell|8w
+Cerebellar GABA interneuron (basket, stellate, Golgi)|20w
+Bergmann glia|20w
+Rhombic lip|6w|-0.33 -0.44
+Cerebellar granule cell|24w
+Unipolar brush cell|20w
+Deep cerebellar nucleus neuron|7w
+Pontine relay neuron|10w
+Cranial motor neuron|4.5w|-0.4 -0.2
+PreBötzinger respiratory neuron|8w
+Inferior olive neuron|7w
+Astrocyte lineage|15w|-0.62 -0.28
+Protoplasmic astrocyte|20w
+Fibrous astrocyte|20w
+Velate astrocyte|24w
+Interlaminar astrocyte|30w
+Oligodendrocyte lineage|8w|-0.52 -0.2
+Oligodendrocyte precursor cell|9w
+Pre-myelinating oligodendrocyte|20w
+Myelinating oligodendrocyte|28w
+Ependymal cell|22w|-0.6 -0.18
+Choroid plexus epithelial cell|7w|-0.5 -0.08
+# ---- neural crest
+Neural plate border|19d|-0.28 -0.48
+Neural crest|21d|-0.3 -0.52
+Trunk neural crest|24d|0.18 -0.5
+Dorsal root ganglion sensory neuron|5w|0.22 -0.33
+Late sensory wave (NEUROG1)|6w|0.3 -0.33
+Nociceptor|8w
+Peptidergic nociceptor|10w
+Non-peptidergic nociceptor|14w
+Cold thermoreceptor|12w
+Pruriceptor (itch neuron)|14w
+C-tactile afferent|14w
+Early sensory wave (NEUROG2)|5w|0.14 -0.33
+Proprioceptor|6.5w
+Ia and II muscle spindle afferent|8w
+Ib Golgi tendon organ afferent|8w
+Low-threshold mechanoreceptor|7w
+Aβ rapidly adapting mechanoreceptor|9w
+Aβ slowly adapting mechanoreceptor|9w
+Aδ down-hair mechanoreceptor|12w
+Sympathoadrenal progenitor|4.5w|0.16 -0.16
+Sympathetic neuron|6w|0.04 -0.2
+Noradrenergic sympathetic neuron|7w
+Cholinergic sympathetic neuron|30w
+Adrenal chromaffin cell|7w|0.24 -0.12
+Adrenaline chromaffin cell|12w
+Noradrenaline chromaffin cell|9w
+Schwann cell precursor|5w|-0.04 -0.08
+Immature Schwann cell|9w|0.05 0.05
+Myelinating Schwann cell|18w
+Non-myelinating (Remak) Schwann cell|20w
+Terminal Schwann cell|14w
+Satellite glial cell|7w|0.26 -0.28
+Olfactory ensheathing cell|6w|-0.94 0.06
+Parasympathetic neuron|7w|-0.12 0.32
+Carotid body glomus cell|8w|-0.34 0.22
+Endoneurial fibroblast|10w|0.1 -0.02
+Melanoblast|6w|-0.05 -0.52
+Melanocyte|10w|0.32 -0.54
+Stria vascularis intermediate cell|10w|-0.44 -0.04
+Melanocyte stem cell (hair follicle)|16w|-0.68 -0.6
+Choroidal melanocyte (uvea)|20w|-0.9 -0.07
+Cranial neural crest mesenchyme|4w|-0.7 0.16
+Craniofacial skeletal progenitor|6w|-0.76 0.24
+Craniofacial osteoblast|8w
+Craniofacial chondrocyte|6.5w
+Dental mesenchyme|6.5w|-0.9 0.3
+Odontoblast|16w
+Dental pulp cell|16w
+Cementoblast|6m
+Cementocyte|1y
+Periodontal ligament fibroblast|6m
+Periocular mesenchyme|5w|-0.93 -0.1
+Corneal keratocyte|9w
+Corneal endothelial cell|8w
+Trabecular meshwork cell|16w
+Ciliary muscle cell|16w
+Scleral fibroblast|10w
+Facial dermal fibroblast|9w|-0.84 0.2
+Forebrain meningeal cell|8w|-0.7 -0.56
+Forebrain and facial pericyte|8w|-0.8 -0.3
+Cardiac neural crest|4.5w|-0.28 0.3
+Outflow tract smooth muscle cell|6.5w|-0.2 0.4
+Vagal and sacral neural crest (enteric)|4.5w|-0.1 0.25
+Enteric neuron|7w|0.28 0.38
+Enteric excitatory motor neuron|9w
+Enteric inhibitory motor neuron|9w
+Intrinsic primary afferent neuron|10w
+Enteric glia|9w|0.36 0.34
+# ---- cranial placodes
+Pre-placodal ectoderm (cranial placodes)|20d|-0.72 0.04
+Adenohypophyseal placode (Rathke's pouch)|4w|-0.68 0.14
+POU1F1 (PIT1) lineage|8w
+Somatotroph|9w
+Lactotroph|12w
+Thyrotroph|12w
+TBX19 (TPIT) lineage|7w
+Corticotroph|8w
+Melanotroph|10w
+Gonadotroph|10w
+Folliculostellate cell|20w
+Pituitary stem cell|10w
+Lens placode|28d|-0.97 -0.03
+Lens vesicle|5w
+Lens epithelial cell|6w
+Lens fibre cell|6.5w
+Olfactory placode|28d|-0.97 0.12
+Olfactory horizontal basal cell|7.5w
+Olfactory sustentacular cell|9.5w
+Globose basal cell|8w
+Immature olfactory neuron|8.5w
+Olfactory sensory neuron|9w
+Olfactory microvillar cell|12w
+Bowman's gland cell|12w
+GnRH neuron|6w|-0.62 0.06
+Otic placode (inner ear)|22d|-0.44 -0.08
+Otic vesicle (otocyst)|28d
+Prosensory domain|7w
+Inner hair cell|10w
+Outer hair cell|11w
+Vestibular hair cell|8w
+Type I vestibular hair cell|11w
+Type II vestibular hair cell|10w
+Inner ear supporting cell|10w
+Pillar cell|12w
+Deiters cell|12w
+Inner phalangeal cell|12w
+Hensen cell|14w
+Claudius cell|14w
+Neurosensory domain|5w
+Spiral ganglion neuron|7w
+Vestibular ganglion neuron|6w
+Stria vascularis marginal cell|12w
+Endolymphatic sac cell|9w
+Epibranchial and trigeminal placodes|24d|-0.5 0.08
+Visceral sensory neuron|5w
+Trigeminal sensory neuron|4.5w
+# ---- surface ectoderm
+Surface ectoderm|20d|0.0 -0.48
+Epidermis|4w|0.22 -0.54
+Periderm|5w
+Basal keratinocyte|8w|0.12 -0.56
+Spinous keratinocyte|10w
+Granular keratinocyte|20w
+Corneocyte|22w
+Merkel cell|10w|0.42 -0.52
+Hair placode (hair germ)|9w|-0.6 -0.6
+Hair follicle|12w
+Hair follicle bulge stem cell|14w
+Hair matrix cell (transit-amplifying)|14.5w
+Inner root sheath cell|16w
+Henle layer cell|17w
+Huxley layer cell|17w
+Companion layer cell|17w
+Hair cortex cell|17w
+Hair medulla cell|20w
+Hair cuticle cell|17w
+Outer root sheath cell|15w
+Sebocyte|15w
+Apocrine gland cell|24w|-0.14 0.4
+Mammary gland|7w|-0.06 0.56
+Mammary luminal progenitor|20w
+Mammary alveolar (milk) cell|25y
+Mammary hormone-sensing luminal cell|11y
+Mammary myoepithelial cell|20w
+Nail matrix cell|10w|-0.14 0.78
+Onychocyte (nail plate)|17w
+Sweat gland bud|12w|0.64 0.78
+Eccrine sweat gland secretory cell|18w
+Sweat gland myoepithelial cell|20w
+Eccrine sweat duct cell|16w
+Ceruminous gland cell|20w|-0.46 0.04
+Gland of Moll cell|20w|-0.95 -0.12
+Ocular surface ectoderm|5w|-0.98 0.04
+Limbal epithelial stem cell|10w
+Corneal epithelial cell|12w
+Conjunctival goblet cell|16w
+Lacrimal gland acinar cell|16w
+Conjunctival epithelial cell|12w
+Meibomian gland cell|20w
+Lacrimal myoepithelial cell|20w
+Oral ectoderm (stomodeum)|24d|-0.84 0.32
+Enamel organ (dental epithelium)|7w|-0.94 0.34
+Ameloblast|18w
+Epithelial rest of Malassez|8m
+Oral mucosal keratinocyte|10w
+Salivary gland bud|6w|-0.7 0.34
+Salivary serous acinar cell|16w
+Salivary mucous acinar cell|16w
+Salivary duct cell|12w
+Intercalated duct cell|16w
+Striated duct cell|16w
+Salivary myoepithelial cell|16w
+Von Ebner gland cell|16w
+Taste bud progenitor|8w|-0.8 0.38
+Taste receptor cell type II|14w
+Sweet and umami taste cell|14.5w
+Bitter taste cell|14.5w
+Taste receptor cell type III|14w
+Taste type I glial-like cell|14w
+# ---- endoderm
+Primitive streak (gastrulation)|14d|0.42 0.02
+Definitive endoderm|16d|0.12 0.3
+Anterior foregut|22d|-0.3 0.28
+Pharyngeal endoderm|24d|-0.4 0.26
+Thymic epithelial progenitor (third pouch)|5w|-0.3 0.38
+Cortical thymic epithelial cell|8w|-0.24 0.42
+Medullary thymic epithelial cell|9w|-0.2 0.4
+AIRE+ mature mTEC|12w
+Hassall's corpuscle cell|14w
+Thymic tuft cell|14w
+Parathyroid primordium (third and fourth pouches)|5w|-0.38 0.3
+Parathyroid chief cell|8w
+Parathyroid oxyphil cell|8y
+Thyroid diverticulum|24d|-0.4 0.36
+Thyroid follicular cell|10w
+Ultimobranchial body (fourth pouch)|5w|-0.36 0.33
+Thyroid C cell (parafollicular)|10w
+Middle ear epithelial cell|8w|-0.46 0.1
+Tonsillar crypt epithelial cell|14w|-0.6 0.3
+Oesophagus|4w|-0.28 0.08
+Oesophageal basal cell|8w
+Oesophageal suprabasal cell|10w
+Oesophageal squamous cell|20w
+Oesophageal submucosal gland cell|18w
+Respiratory endoderm (lung bud)|26d|-0.24 0.18
+Proximal airway progenitor|7w|-0.3 0.16
+Airway basal cell|10w
+Club (secretory) cell|16w
+Deuterosomal cell|16.5w
+Airway multiciliated cell|17w
+Airway goblet cell|17w
+Pulmonary ionocyte|16w
+Airway tuft (brush) cell|16w
+Pulmonary neuroendocrine cell|10.5w
+Submucosal gland bud|10w
+Airway submucosal gland serous cell|16w
+Airway submucosal gland mucous cell|16w
+Airway myoepithelial cell|16w
+Distal tip progenitor|7w|-0.16 0.2
+Alveolar type 2 cell|22w
+Alveolar type 1 cell|24w
+Respiratory airway secretory cell|28w
+Posterior foregut|24d|0.0 0.38
+Stomach epithelium|5w|-0.06 0.32
+Gastric isthmus stem cell|9w
+Mucous neck cell|12w
+Chief (zymogenic) cell|16w
+Parietal cell|10w
+Gastric surface mucous (pit) cell|10w
+Gastric endocrine progenitor|10w
+Gastric G cell|12w
+Enterochromaffin-like cell|14w
+Gastric D cell|11w
+Gastric X/A cell|11w
+Hepatoblast (liver bud)|25d|0.06 0.44
+Fetal hepatocyte|6w|0.04 0.48
+Periportal hepatocyte|32w
+Midlobular hepatocyte|36w
+Pericentral hepatocyte|34w
+Ductal plate cell|7w|0.12 0.48
+Cholangiocyte|12w
+Pancreatic progenitor|27d|0.12 0.26
+Tip progenitor|7w
+Pancreatic acinar cell|12w
+Trunk progenitor (duct–endocrine)|7w
+Pancreatic duct cell|10w
+Centroacinar cell|14w
+NEUROG3-high precursor|8w
+Islet endocrine progenitor|8.2w
+β cell|8.5w
+α cell|8.7w
+δ cell|10w
+PP (γ) cell|10w
+ε cell|9.5w
+Ventral pancreato-biliary progenitor|4w|0.1 0.4
+Gallbladder epithelial cell|8w
+Extrahepatic bile duct cholangiocyte|8w
+Peribiliary gland cell|20w
+Midgut and hindgut|24d|0.34 0.4
+Small intestinal epithelium|5w|0.3 0.44
+Intestinal stem cell|9w
+Transit-amplifying cell|9.2w
+Absorptive progenitor|9.4w
+Enterocyte|9.6w
+M (microfold) cell|16w
+BEST4+ cell|12w
+Secretory progenitor|9.4w
+Intestinal goblet cell|9.6w
+Paneth cell|12w
+Intestinal tuft cell|12w
+Enteroendocrine progenitor|9.6w
+Enteroendocrine cell|9.8w
+Enterochromaffin cell|10w
+L cell|10.5w
+K cell|10.5w
+I cell|10.5w
+S cell|10.5w
+Mo cell|11w
+N cell|11w
+Brunner gland cell|12w|0.18 0.4
+Colonic epithelium|7w|0.56 0.32
+Colonic stem cell|10w
+Colonocyte|11w
+Colonic goblet cell|11w
+Deep crypt secretory cell|14w
+Colonic enteroendocrine L cell|11w
+Urogenital sinus (cloacal endoderm)|5w|0.78 0.32
+Urothelial basal cell|10w|0.74 0.4
+Urothelial intermediate cell|12w
+Umbrella cell|14w
+Prostate bud|10w|0.84 0.28
+Prostate basal cell|12w
+Prostate luminal cell|13w
+Prostate neuroendocrine cell|12.5w
+Prostate club cell|30w
+Bulbourethral gland cell|12w|0.88 0.36
+Bartholin gland cell|12w|0.9 0.3
+Urethral gland (Littre) cell|14w|0.86 0.42
+# ---- mesoderm
+Mesoderm|15d|0.3 -0.02
+Axial mesoderm|16d|0.05 -0.22
+Prechordal plate|17d|-0.5 -0.04
+Notochord|18d|0.1 -0.28
+Nucleus pulposus cell|10w|0.3 -0.32
+Notochordal (vacuolated) cell|7w|0.0 -0.3
+Node (left–right organiser) cell|17d|0.4 -0.12
+Intermediate mesoderm|20d|0.32 -0.18
+Metanephric mesenchyme (nephron progenitor)|5w|0.42 -0.22
+Pretubular aggregate|7w|0.38 -0.24
+Renal vesicle|7.5w
+Comma-shaped body|8w
+S-shaped body|8.5w
+Proximal S-segment (glomerular)|9w
+Podocyte|9.5w
+Parietal epithelial cell|9.5w
+Medial S-segment (tubular)|9w
+Proximal tubule cell|10w
+Loop of Henle thin limb cell|12w
+Distal S-segment|9w
+Thick ascending limb cell|11w
+Distal convoluted tubule cell|10w
+Macula densa cell|11w
+Connecting tubule cell|10w
+Renal stroma|5.5w|0.32 -0.3
+Mesangial cell|10w
+Juxtaglomerular renin cell|9w
+Renal interstitial fibroblast (EPO-producing)|30w
+Renal pericyte|10w
+Medullary interstitial cell|14w
+Adrenogonadal primordium|4.5w|0.28 -0.12
+Bipotential gonad (genital ridge)|5w|0.44 -0.08
+Supporting cell precursor|6w
+Sertoli cell|6.5w|0.42 -0.04
+Pre-granulosa cell|7w|0.5 -0.06
+Granulosa cell|16w
+Granulosa-lutein cell|12.5y|0.6 0.1
+Cumulus cell|30w
+Ovarian surface epithelial cell|8w
+Testis interstitial progenitor|7w|0.38 -0.1
+Stem Leydig cell|14w
+Leydig cell|11y|0.74 0.48
+Peritubular myoid cell|9w
+Fetal Leydig cell|8w
+Ovarian stromal progenitor|8w|0.52 -0.12
+Theca cell|26w
+Theca-lutein cell|12.5y|0.62 0.14
+Ovarian stromal cell|12w
+Adrenal cortex|5w|0.2 -0.2
+Adrenal capsule progenitor|9w
+Fetal zone cell|7w
+Zona glomerulosa cell|14w
+Zona fasciculata cell|24w
+Zona reticularis cell|6y
+Mesonephric (Wolffian) duct|24d|0.52 -0.12
+Epididymal principal cell|12w|0.48 -0.02
+Epididymal clear cell|16w
+Seminal vesicle and vas deferens epithelial cell|13w|0.72 0.2
+Ureteric bud|5w|0.5 -0.18
+Ureteric trunk (collecting duct progenitor)|7w|0.36 -0.2
+Collecting duct principal cell|12w
+Type A intercalated cell|14w
+Type B intercalated cell|14w
+Ureteric and renal pelvis urothelium|10w|0.44 -0.16
+Ureteric tip|5.5w
+Epididymal basal cell|16w
+Paramesonephric (Müllerian) duct|6w|0.52 0.0
+Oviduct epithelium|12w|0.56 0.06
+Fallopian tube ciliated cell|16w
+Fallopian tube secretory cell|16w
+Uterine epithelium|14w|0.68 0.16
+Endometrial luminal epithelial cell|20w
+Endometrial glandular epithelial cell|22w
+Endometrial ciliated cell|12y
+Müllerian duct mesenchyme|10w|0.66 0.1
+Endometrial stromal cell|20w
+Decidual stromal cell|13y
+Myometrial smooth muscle cell|18w
+Cervicovaginal epithelium|16w|0.76 0.22
+Ectocervical and vaginal squamous cell|20w
+Endocervical columnar cell|20w
+Mesonephric tubules|25d|0.42 -0.14
+Efferent duct ciliated cell|12w
+Efferent duct non-ciliated cell|12w
+Lateral plate mesoderm|17d|0.18 0.16
+Splanchnic lateral plate mesoderm|17.5d|0.0 0.3
+Cardiac mesoderm|18d|-0.25 0.34
+Second heart field|20d|-0.22 0.4
+Atrial cardiomyocyte|4.5w|-0.24 0.36
+Sinoatrial node pacemaker cell|5w|-0.28 0.34
+Outflow tract and right ventricle cardiomyocyte|4w|-0.2 0.46
+Branchiomeric muscle fibre|8w|-0.62 0.28
+First heart field|19d|-0.16 0.42
+Ventricular cardiomyocyte|22d|-0.14 0.44
+Purkinje fibre cell|7w
+Atrioventricular node cell|5w
+Endocardial cell|21d|-0.12 0.4
+Valve interstitial cell|7w
+Epicardium (proepicardium)|4w|-0.1 0.48
+Epicardial mesothelial cell|5w
+Cardiac fibroblast|7w
+Coronary vascular smooth muscle cell|8w
+Coronary pericyte|8w
+Angioblast (endothelial lineage)|18d|0.02 0.04
+Arterial endothelial cell|4w|0.06 -0.16
+Venous endothelial cell|4w|-0.04 0.18
+Lymphatic endothelial progenitor|6w|-0.32 0.08
+Lymphatic endothelial cell|7w
+Schlemm's canal endothelial cell|22w|-0.92 -0.05
+High endothelial venule cell|24w|-0.3 0.12
+Capillary endothelial cell|5w|0.0 0.08
+Blood–brain barrier endothelial cell|8w|-0.64 -0.28
+Glomerular endothelial cell|10w|0.36 -0.24
+Liver sinusoidal endothelial cell|8w|0.08 0.46
+Lung aerocyte (aCap)|34w|-0.18 0.16
+Lung general capillary cell (gCap)|28w|-0.22 0.2
+Haemogenic endothelium (definitive blood)|4w|0.12 -0.16
+Intra-aortic haematopoietic cluster cell|4.5w
+Haematopoietic stem cell|5w|0.1 0.3
+Long-term HSC (bone marrow)|11w|0.5 -0.36|14w
+Mural and smooth muscle cells|5w|0.06 0.04
+Vascular smooth muscle cell|6w
+Pericyte|6w
+Splanchnic mesenchyme and mesothelium|4w|0.16 0.34
+Mesothelial cell|5w|0.24 0.5
+Septum transversum mesenchyme|4w|-0.04 0.44
+Hepatic stellate cell|7w|0.06 0.46
+Portal fibroblast|9w
+Pancreatic stellate cell|12w|0.14 0.24
+Gut wall mesenchyme|6w|0.34 0.38
+Intestinal telocyte|10w
+Intestinal trophocyte|12w
+Visceral (gut) smooth muscle cell|8w
+Interstitial cell of Cajal|10w
+Lung mesenchyme|6w|-0.2 0.22
+Lung alveolar fibroblast|20w
+Lung lipofibroblast|24w
+Alveolar myofibroblast|36w
+Airway smooth muscle cell|8w
+Lymphoid tissue organiser cell|9w|-0.28 0.14
+Fibroblastic reticular cell|14w
+Follicular dendritic cell|20w
+Somatic lateral plate (limb bud and body wall)|20d|0.14 0.5
+Limb bud mesenchyme|4w|-0.1 0.6
+Limb skeletal lineage|5.5w|-0.12 0.68
+Joint interzone cell|7w
+Articular chondrocyte|10w
+Fibrocartilage chondrocyte|12w
+Synovial fibroblast|10w
+Resting zone chondrocyte|9w
+Growth plate (proliferating) chondrocyte|9.5w
+Hypertrophic chondrocyte|10w
+Osteoprogenitor|7w
+Osteoblast|8w
+Osteocyte|10w
+Bone lining cell|16w
+Elastic cartilage chondrocyte|12w|-0.44 0.0
+Bone marrow stromal (skeletal stem) cell|12w|0.62 0.62
+Bone marrow adipocyte|36w
+CXCL12-abundant reticular cell|12w
+Limb tenocyte|8w|0.6 0.7
+Muscle connective tissue fibroblast|8w|0.66 0.66
+Fibro-adipogenic progenitor|10w
+Preadipocyte|12w|0.42 0.56
+White adipocyte|14w
+Beige adipocyte|38w
+Ventral dermal fibroblast|9w|0.3 0.58
+Myofibroblast (wound)|30w
+Cranial paraxial mesoderm|20d|-0.55 0.04
+Extraocular muscle fibre|8w|-0.86 -0.09
+Mesodermal skull osteoblast|9w|-0.56 -0.56
+# ---- neuromesodermal progenitors: spinal cord and somites
+Neuromesodermal progenitor (NMP)|19.5d|0.72 -0.24
+Spinal cord neural tube|24d|0.36 -0.42
+Ventral progenitor domains (p0–p3, pMN)|4.5w|0.3 -0.38
+Spinal motor neuron|4.6w
+Alpha motor neuron|5w
+Gamma motor neuron|6w
+Preganglionic autonomic neuron|5.5w
+Ventral spinal interneuron (V0–V3)|5w
+V0 commissural interneuron|5.5w
+V1 inhibitory interneuron and Renshaw cell|5.5w
+V2a excitatory interneuron|5.5w
+V3 interneuron|5.2w
+Dorsal progenitor domains (dP1–dP6)|4.5w|0.44 -0.46
+Dorsal spinal interneuron (dI1–dI6)|5w
+Dorsal horn excitatory interneuron|6w
+Dorsal horn inhibitory interneuron|6w
+Spinocerebellar relay neuron|5.5w
+Floor plate cell|25d|0.5 -0.36
+Roof plate cell|25d|0.5 -0.48
+Paraxial (presomitic) mesoderm|20d|0.62 -0.3
+Somite|21d|0.36 -0.34
+Sclerotome|4w|0.36 -0.28
+Vertebral sclerotome|5w|0.42 -0.3
+Axial chondrocyte|6w
+Vertebral osteoblast|9w
+Annulus fibrosus cell|9w
+Syndetome|5w|0.28 -0.24
+Tenocyte|7w
+Ligament fibroblast|8w
+Spinal meningeal fibroblast|7w|0.26 -0.44
+Dorsal aorta smooth muscle cell|5w|0.14 -0.18
+Dermomyotome|4w|0.3 -0.4
+Myotome|4.5w|0.26 -0.36
+Skeletal muscle lineage|5w
+Satellite cell (muscle stem cell)|6w
+Myoblast|6.5w
+Myocyte (fusing myoblast)|7w
+Type I (slow) muscle fibre|8w
+Type IIa (fast oxidative) muscle fibre|14w
+Type IIx (fast glycolytic) muscle fibre|20w
+Intrafusal (muscle spindle) fibre|11w
+Nuclear bag fibre|12w
+Nuclear chain fibre|14w
+Dorsal dermal fibroblast|8w|0.24 -0.5
+Papillary fibroblast|14w
+Reticular fibroblast|14w
+Dermal condensate|10w|-0.58 -0.58
+Dermal papilla cell|12w
+Dermal sheath cell|14w
+Brown adipocyte|20w|-0.3 -0.44
+# ---- germ line
+Primordial germ cell (PGC)|12d|0.62 0.3
+Migrating gonocyte|4.5w|0.5 0.18
+Male germ line (prospermatogonium)|7w|0.4 -0.06
+Spermatogonial stem cell|4m|0.74 0.48
+Differentiating spermatogonium|10y
+Primary spermatocyte|11y
+Secondary spermatocyte|12y
+Round spermatid|12.4y
+Elongating spermatid|12.7y
+Spermatozoon|13y
+Female germ line (oogonium)|7w|0.48 -0.04
+Oogonium|8w
+Primary oocyte (prophase I arrest)|11w
+Secondary oocyte (metaphase II)|12.5y|0.6 0.08
+Second polar body|25y
+First polar body|12.6y
+# ---- blood from the bone marrow (leaves default to 14 w; later ones below)
+Multipotent progenitor (MPP)|11.5w
+Common myeloid progenitor|12w|0.62 -0.34
+Megakaryocyte–erythroid progenitor|12.5w|0.72 -0.28
+Lymphoid-primed multipotent progenitor (LMPP)|12w|0.38 -0.36
+Common lymphoid progenitor|12.3w|0.3 -0.36
+Granulocyte–monocyte progenitor|12.3w|0.56 -0.26
+Mast cell progenitor|12.6w|0.64 -0.18
+Mucosal mast cell|16w|0.32 0.48
+Connective tissue mast cell|14w|0.14 -0.5
+Monocyte–dendritic cell progenitor (MDP)|12.6w|0.46 -0.22
+Classical monocyte|13.5w
+Splenic red pulp macrophage|14w|0.02 0.14
+Intestinal macrophage|14w|0.3 0.5
+Monocyte-derived dendritic cell|16w
+Osteoclast|14w|0.56 -0.4
+T cell lineage (thymus)|12.5w|-0.22 0.42
+Naive CD4 helper T cell|14w|-0.06 0.2
+Th1 cell|1m
+Th2 cell|1m
+Th17 cell|2m|0.3 0.46
+T follicular helper cell|2m
+Regulatory T cell|14.5w
+Memory T cell|6m
+Cytotoxic CD8 T cell|14.2w|-0.02 0.22
+Effector memory CD8 T cell|6m
+Tissue-resident memory CD8 T cell|1y|0.22 0.5
+NKT cell|14w
+MAIT cell|16w|0.06 0.46
+γδ T cell|13.3w|0.2 0.46
+B cell lineage (bone marrow)|12.5w|0.22 -0.32
+Transitional B cell|14w|0.02 0.16
+Naive B cell|15w
+Germinal centre B cell|1m|-0.28 0.12
+Memory B cell|6m
+Plasmablast|1.2m
+Plasma cell|1.5m|0.5 -0.38
+Marginal zone B cell|1y|0.04 0.12
+B-1 B cell|13w
+Innate lymphoid lineage|12.3w|0.14 -0.28
+NK cell|12.6w
+Decidual NK cell|13y|0.68 0.18
+Innate lymphoid cell progenitor (ILCP)|12.6w
+ILC2|14w|-0.2 0.2
+ILC3|13w|0.3 0.44
+Lymphoid tissue inducer cell|12.8w|-0.28 0.12
+BFU-E (burst-forming unit–erythroid)|13w
+CFU-E (colony-forming unit–erythroid)|13.5w
+Proerythroblast|14w
+Basophilic erythroblast|14.5w
+Polychromatic erythroblast|15w
+Orthochromatic erythroblast|15.5w
+Reticulocyte|16w
+Erythrocyte|16.5w
+Pyrenocyte (extruded nucleus)|16w
+Megakaryoblast|13w|0.8 -0.22
+Megakaryocyte|13.5w
+Platelet|14w
+Myeloblast|12.6w
+Promyelocyte|13w
+Neutrophilic myelocyte|13.5w
+Metamyelocyte|14w
+Band neutrophil|14.5w
+Neutrophil|15w
+Eosinophilic myelocyte|13.5w
+Eosinophil|14.5w
+Basophil progenitor|13.5w
+Basophil|14.5w
+Mast cell|13.5w
+Monoblast|13w
+Promonocyte|13.3w
+Non-classical monocyte|15w
+Preosteoclast (fusing)|13.8w
+Monocyte-derived macrophage|14.5w
+Dendritic cell progenitor|13w|0.4 -0.16
+Pre-cDC|13.5w
+cDC1|14.5w
+cDC2|14.5w
+Plasmacytoid dendritic cell|14w
+DN2 thymocyte (T-lineage commitment)|12.8w
+DN3 thymocyte (TCR rearrangement)|13.1w
+DN4 thymocyte (β-selected)|13.4w
+Double-positive thymocyte (CD4+ CD8+)|13.7w
+CD4 single-positive thymocyte|13.9w
+CD8 single-positive thymocyte|13.9w
+Pro-B cell|12.8w
+Pre-B cell|13.2w
+Immature B cell|13.6w
+CD56bright NK cell|13.5w
+CD56dim NK cell|15w
+ILC1|14w

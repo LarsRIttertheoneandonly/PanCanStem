@@ -1,20 +1,23 @@
 /* ---------- fate journey: a marble rolls from the zygote down the path, pausing at every decision ---------- */
 const JR={on:0,steps:[],i:0,ph:0,t0:0,el:0,pts:null,cum:null,paused:0,target:null},JMOVE=950,JHOLD=1400;
 function startJourney(n){const p=path(n);if(p.length<2)return;if(VIEW=='list')view('pyr');setSpin(0);
- JR.on=1;JR.steps=p;JR.target=n;JR.paused=0;closeSh(1);setSel(n);$jr.hidden=false;$('c3').hidden=true;hideHint();jrGo(1);TICK=jrTick;AV.need()}
+ JR.on=1;JR.steps=p;JR.target=n;JR.paused=0;closeSh(1);setSel(n);$jr.hidden=false;$('c3').hidden=true;barH();hideHint();GROW=null;jrGo(1);TICK=jrTick;AV.need()}
 function jrGo(i){JR.i=i;JR.ph=0;JR.t0=0;JR.el=0;const n=JR.steps[i],pts=AV.epts(n),cum=[0];
  for(let j=1;j<pts.length;j++){let d=0;for(let q=0;q<pts[j].length;q++)d+=(pts[j][q]-pts[j-1][q])**2;cum.push(cum[j-1]+Math.sqrt(d))}
  JR.pts=pts;JR.cum=cum;jrCard();AV.track(n);setMarb(0)}
 function setMarb(f){const c=JR.cum,d=f*c[c.length-1];let j=1;while(j<c.length-1&&c[j]<d)j++;const a=JR.pts[j-1],b=JR.pts[j],u=Math.min(1,Math.max(0,(d-c[j-1])/((c[j]-c[j-1])||1)));
- MARB={v:AV,x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u,z:a.length>2?a[2]+(b[2]-a[2])*u:0}}
+ MARB={v:AV,x:a[0]+(b[0]-a[0])*u,y:a[1]+(b[1]-a[1])*u,z:a.length>2?a[2]+(b[2]-a[2])*u:0};
+ /* in body x time, the world grows with the marble: only what exists by then is drawn */
+ if(AV===D3&&L3.k=='body'&&!MO)setTF(Math.min(1,MARB.y/STH+.003),1)}
 function jrTick(t){if(!JR.on||JR.paused)return 0;if(!JR.t0)JR.t0=t-JR.el;const e=t-JR.t0;
  if(JR.ph==0){const p=Math.min(1,e/JMOVE);setMarb(p<.5?2*p*p:1-(-2*p+2)**2/2);if(p>=1){JR.ph=1;JR.t0=t;JR.el=0}return 1}
  if(e>JHOLD){if(JR.i>=JR.steps.length-1){endJourney(1);return 0}jrGo(JR.i+1)}return 1}
 function jrPause(){JR.paused=!JR.paused;if(JR.paused)JR.el=performance.now()-JR.t0;else{JR.t0=0;AV.track(JR.steps[JR.i]);AV.need()}jrCard()}
 function stopJourney(){if(JR.on&&!JR.paused)jrPause()}
-function endJourney(open){if(!JR.on)return;JR.on=0;TICK=null;MARB=null;$jr.hidden=true;$('c3').hidden=VIEW!='3d';syncVis();if(open)pick(JR.target,0);else AV.need()}
+function endJourney(open){if(!JR.on)return;JR.on=0;TICK=null;MARB=null;$jr.hidden=true;$('c3').hidden=VIEW!='3d';barH();syncVis();
+ if(TT<Infinity&&VIEW=='3d'){const f=+$tsl.value/1000;GROW={f0:f,f1:1,t0:performance.now(),ms:2600};D3.need()}if(open)pick(JR.target,0);else AV.need()}
 function jrCard(){const n=JR.steps[JR.i],N=JR.steps.length-1,ch=(a,cl,m)=>a.slice(0,m).map(g=>`<span class="chip ${cl}">${esc(g)}</span>`).join('');
- $jr.innerHTML=`<div class="jh"><span class="jn">${esc(n.nm)}</span><span class="js">step ${JR.i} of ${N}</span></div>
+ $jr.innerHTML=`<div class="jh"><span class="jn">${esc(n.nm)}</span><span class="js">step ${JR.i} of ${N} · ${tfmt(n.t)}</span></div>
  <div class="jg">${ch(n.on,'on',4)}${ch(n.off,'off',2)}${ch(n.sig,'sg',2)}</div>
  <div class="jc"><button data-j="p" aria-label="Previous step">◀</button><button data-j="t" aria-label="${JR.paused?'Play':'Pause'}">${JR.paused?'▶':'❚❚'}</button><button data-j="n" aria-label="Next step">▶▶</button><button class="jx" data-j="x" aria-label="Stop the journey">✕</button></div>`;syncVis()}
 $jr.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;const j=b.dataset.j;
@@ -24,13 +27,30 @@ $jr.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)retu
 /* ---------- views: pyramid, 3D, list ---------- */
 function setSpin(on){D3.spin=on?1:0;$('spin').setAttribute('aria-pressed',on?'true':'false');if(on)D3.need()}
 $('spin').onclick=()=>setSpin(!D3.spin);$('vtop').onclick=()=>{setSpin(0);D3.view(1.5)};$('vside').onclick=()=>{setSpin(0);D3.view(.1)};
-const HINT={pyr:'Pinch or scroll to zoom · drag to move · tap any cell','3d':'Drag to turn · pinch or scroll to zoom · two fingers to move · tap a cell'},HINTED={};
+/* arrangement: body x time, or the lineage cone */
+function setLay(k){D3.layout(k);for(const b of document.querySelectorAll('[data-l]'))b.setAttribute('aria-pressed',b.dataset.l==k);
+ $('vtop').textContent=k=='body'?'Body plan':'Top';$('vside').textContent=k=='body'?'Timeline':'Side';$('tl').classList.toggle('cone',k=='cone')}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{endJourney(0);setLay(b.dataset.l)});
+/* developmental time: the slider runs evenly along the time axis, so every stage gets room */
+const $tsl=$('tsl'),$tcap=$('tcap'),$tplay=$('tplay');
+function setTF(f,anim){f=Math.min(1,Math.max(0,f));TT=f>=.9995?Infinity:tOf(f);if(!anim)GROW=null;$tsl.value=Math.round(f*1000);
+ const t=TT===Infinity?TMAX:TT,k=all.reduce((s,n)=>s+(n.t<=t),0);
+ $tcap.innerHTML=TT===Infinity?`<b>All stages</b> · ${all.length} cell states, from the zygote to adult cells`:`<b>${tfmt(t)}</b> · ${esc(stageAt(t))} · ${k} cell states`;
+ $tplay.textContent=GROW?'❚❚':'▶';$tplay.setAttribute('aria-label',GROW?'Pause':'Play development');D3.need()}
+/* from the start, the first days get more of the run: a power curve on the slider's own (already log-like) scale */
+function grow(f0,ms,pw){GROW={f0,f1:1,t0:performance.now(),ms:Math.max(300,ms),pw:pw||1};setTF(f0,1)}
+$tsl.addEventListener('input',()=>{setSpin(0);D3.follow=0;setTF($tsl.value/1000)});
+$tplay.onclick=()=>{if(GROW){GROW=null;setTF($tsl.value/1000)}else{const f=$tsl.value/1000,f0=f>=.999?0:f;if(f0)grow(f0,16000*(1-f0));else{grow(0,16000,1.35);if(L3.k=='body')D3.followStart()}}};
+function barH(){D3.bar=VIEW!='3d'||$('c3').hidden?0:$('c3').offsetHeight+12;$hint.style.bottom=(VIEW=='3d'?D3.bar+6:62)+'px'}
+const HINT={pyr:'Pinch or scroll to zoom · drag to move · tap any cell','3d':'Drag to turn · pinch or scroll to zoom · tap a cell · slide through time'},HINTED={};
 function hideHint(){$hint.classList.add('gone')}
 function hint(v){if(HINTED[v])return;HINTED[v]=1;$hint.textContent=HINT[v];$hint.classList.remove('gone');clearTimeout(hint.h);hint.h=setTimeout(hideHint,9000)}
-function sizeAll(){const r=$stg.getBoundingClientRect();if(r.width<2)return;DPR=Math.min(devicePixelRatio||1,2.5);PY.resize(r.width,r.height);D3.resize(r.width,r.height)}
+function sizeAll(){const r=$stg.getBoundingClientRect();if(r.width<2)return;DPR=Math.min(devicePixelRatio||1,2.5);barH();PY.resize(r.width,r.height);D3.resize(r.width,r.height)}
 function view(v){if(v==VIEW)return;endJourney(0);VIEW=v;const st=v!='list';$stg.hidden=!st;$('list').hidden=st;PY.cv.hidden=v!='pyr';D3.cv.hidden=v!='3d';$('c3').hidden=v!='3d';
  for(const b of document.querySelectorAll('[data-v]'))b.setAttribute('aria-pressed',b.dataset.v==v);
- if(!st){buildList();return}AV=v=='3d'?D3:PY;sizeAll();hint(v);if(CUR){render(CUR);setTimeout(()=>{syncVis();AV.show(CUR)},40)}AV.need()}
+ if(!st){buildList();return}AV=v=='3d'?D3:PY;sizeAll();hint(v);if(CUR){render(CUR);setTimeout(()=>{syncVis();AV.show(CUR)},40)}
+ /* the first visit to 3D plays development once, from fertilization to adulthood */
+ if(v=='3d'&&!view.grown){view.grown=1;if(!location.hash&&!RM){grow(0,14000,1.35);D3.followStart()}}AV.need()}
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>view(b.dataset.v));
 let BUILT=0;
 function buildList(){if(BUILT)return;BUILT=1;
@@ -47,6 +67,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
 new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});
 document.fonts&&document.fonts.ready.then(()=>{for(const n of all)n.tw=null;AV.need()});
 new ResizeObserver(sizeAll).observe($stg);
-theme();sizeAll();hint('pyr');
+/* reduced motion: no spinning and no intro film */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;if(RM)setSpin(0);
+setTF(1);theme();view('3d');
 const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(byId[h]&&byId[h]!==CUR)pick(byId[h],1)};setTimeout(fromHash,80);addEventListener('hashchange',fromHash);
-window.__cf={PY,D3,CAM,PV,VIS,byId,JR,view,startJourney,get sel(){return SEL&&SEL.nm},get av(){return AV===D3?'3d':'pyr'}};
+window.__cf={PY,D3,CAM,PV,VIS,byId,JR,view,startJourney,setLay,setTF,get L3(){return L3.k},get TT(){return TT},get MO(){return !!MO},get sel(){return SEL&&SEL.nm},get av(){return AV===D3?'3d':'pyr'}};

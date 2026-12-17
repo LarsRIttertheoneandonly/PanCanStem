@@ -40,12 +40,13 @@ function pick(n,fly){if(JR.on)endJourney(0);CUR=n;setSel(n);render(n);$sh.classL
 function closeSh(keep){if(!$sh.classList.contains('open'))return;$sh.dataset.o='';$sh.classList.remove('open','full');$sh.setAttribute('aria-hidden','true');CUR=null;if(!keep)setSel(null);syncVis();
  try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function syncVis(){const o=$sh.classList.contains('open'),r=$sh.getBoundingClientRect(),wide=innerWidth>=900;VIS.r=o&&wide?r.width:0;VIS.b=o&&!wide?Math.max(0,innerHeight-r.top):0;
- if(!$jr.hidden)VIS.b=Math.max(VIS.b,$stg.getBoundingClientRect().bottom-$jr.getBoundingClientRect().top+8);AV.need()}
+ if(!$jr.hidden)VIS.b=Math.max(VIS.b,$stg.getBoundingClientRect().bottom-$jr.getBoundingClientRect().top+8);$zm.style.right=VIS.r+10+'px';AV.need()}
+const $zm=document.querySelector('.zm');
 $sh.addEventListener('transitionend',syncVis);
 function render(n){const p=path(n),cn=n.kids.length,po=POT(n),vn=VIEW=='3d'?'3D':'pyramid';
  $('shb').innerHTML=`<nav class="crumbs" aria-label="Path from the zygote">${p.map((q,i)=>`${i?'<span>›</span>':''}<button data-id="${q.id}"${q===n?' aria-current="true"':''}>${esc(q.nm)}</button>`).join('')}</nav>
  <h2>${esc(n.nm)}</h2>
- <p class="meta">${dot(n.lin)}<b>${L[n.lin][0]}</b><span>${KIND(n)}</span>${n.z?`<span>${esc(n.z)}</span>`:''}<span class="pot" title="${esc(po[1])}">${po[0]} · ${esc(po[1])}</span></p>
+ <p class="meta">${dot(n.lin)}<b>${L[n.lin][0]}</b><span>${KIND(n)}</span>${n.z?`<span>${esc(n.z)}</span>`:''}<span class="pot" title="${esc(po[1])}">${po[0]} · ${esc(po[1])}</span><span class="when">First appears ${tWhen(n.t)}</span></p>
  <div class="figw"><canvas id="fc" role="img" aria-label="Drawing of ${esc(n.nm)} at true scale"></canvas>
   <div class="obj" role="group" aria-label="Objective">${[[240,'10×'],[60,'40×'],[24,'100×']].map(([v,t])=>`<button data-o="${v}" aria-pressed="${v==OBJ}">${t}</button>`).join('')}</div></div>
  <p class="cap">Schematic drawing, not a photograph. Every cell here is drawn at the same magnification, so sizes compare directly; the red blood cell beside it is 7.5 µm.</p>
