@@ -1,0 +1,21 @@
+# forks whose branching order is disputed: fork names (as in tree.txt, separated by ;) | what is disputed | source | DOI or PubMed number. Checked against titles and abstracts in PubMed.
+Bacteria;Terrabacteria + Gracilicutes | The first split among bacteria is contested. Another study puts it between Terrabacteria and Gracilicutes. | Coleman et al. 2021 | 10.1126/science.abe0511
+Archaea + Eukaryota | Studies disagree about where the archaeal tree begins. | Williams et al. 2017 | 10.1073/pnas.1618463114
+Eukaryota;Diphoda | The first split among eukaryotes is contested. Another study puts it among the excavates, single-celled organisms such as Euglena and its kin. | Al Jewari & Baldauf 2023 | 37115919
+Diaphoretickes | The order of the great algal and protist groups is not settled at this depth. | Burki et al. 2020 | 10.1016/j.tree.2019.08.008
+Archaeplastida + Cryptista;Archaeplastida | Many analyses of nuclear genes did not find green plants, red algae and glaucophytes to be one group. | Irisarri et al. 2022 | 10.1093/sysbio/syab036
+Metazoa | Other studies find that sponges, not comb jellies, split off first. | Steenwyk & King 2025 | 41232001
+ParaHoxozoa | Placozoans may instead be the closest relatives of corals and jellyfish. | Laumer et al. 2018 | 10.7554/eLife.36278
+Bilateria | Acoel worms may instead be close relatives of sea stars and acorn worms. | Philippe et al. 2019 | 31104936
+Nephrozoa | Some analyses find little support for the deuterostomes as one group. | Kapli et al. 2021 | 10.1126/sciadv.abe2741
+Cryptovermes | Some whole-genome trees put water bears next to roundworms instead of arthropods. | Yoshida et al. 2017 | 10.1371/journal.pbio.2002266
+Euchelicerata | Horseshoe crabs may instead belong among the arachnids. | Ballesteros et al. 2022 | 35137183
+Eumetabola | Lice may instead be closer to the insects with a pupa than to true bugs. | Johnson et al. 2018 | 10.1073/pnas.1815820115
+Spiralia;Lophotrochozoa;Trochozoa;Annelida to brachiopods;Nemertea + Lophophorata | The order of these worm and shellfish groups changes with the genes and species that a study uses. | Laumer et al. 2019 | 31288696
+Placentalia | Which placental mammals split off first has long been debated. | Esselstyn et al. 2017 | 10.1093/gbe/evx168
+Euarchontoglires | Tree shrews may instead be closer to rodents and rabbits. | Esselstyn et al. 2017 | 10.1093/gbe/evx168
+Scrotifera;Fereuungulata | Horses and rhinos may instead be closest to cattle and whales, or to bats. | Esselstyn et al. 2017 | 10.1093/gbe/evx168
+Rodentia | Which of the main rodent groups split off first is not settled. | Blanga-Kanfi et al. 2009 | 10.1186/1471-2148-9-71
+Neoaves;Columbaves to songbirds;Elementaves + Telluraves | The first splits among these birds followed each other quickly, and genome studies order them differently. | Wu et al. 2024 | 38346181
+Conifers + Gnetales | The place of Welwitschia and its kin among the conifers is debated. | Ran et al. 2018 | 29925623
+Mesangiospermae | Magnolias may instead be closer to the eudicots than the monocots are. | Yang et al. 2020 | 10.1016/j.xplc.2020.100027

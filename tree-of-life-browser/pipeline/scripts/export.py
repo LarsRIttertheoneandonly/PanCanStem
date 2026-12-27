@@ -82,13 +82,19 @@ def sid(k):
 REN={}
 for l in open(R+'src/rename.txt'):
     if l[0]!='#' and l.strip(): a=[q.strip() for q in l.rstrip('\n').split('|')]; assert a[0] in nm and not N[nm[a[0]]]['sp'],a[0]; REN[nm[a[0]]]=a[1:]
+DEB={}; deb=[]; nx={**nm,**{r[0]:i for i,r in REN.items() if r[0]}}  # both the names in tree.txt and the exact names work
+for l in open(R+'src/debated.txt'): # disputed forks: [sentence, number of the paper]
+    if l[0]=='#' or not l.strip(): continue
+    who,say,c,d=[q.strip() for q in l.split('|')]; s={'c':c,'d' if '/' in d else 'p':d}
+    if s not in deb: deb.append(s)
+    for a in who.split(';'): assert a in nx,a; DEB[nx[a]]=[say,deb.index(s)]
 rnd=lambda x,s=4: None if x is None else float(f'{x:.{s}g}'); nodes=[]
 for i,x in enumerate(N):
     o={'p':PA[i],'n':x['n'],'c':x['c'],'g':g[i],'r':SP.index(rep[i]),'L':rnd(L[i],5)}
     if x['sp']: o['s']=SP.index(i)
     else:
         o['a']=rnd(age[i],5); o['t']=TR[i]
-        if x['q'] or x['n']=='Eukaryota': o['q']=1
+        if i in DEB: o['q']=DEB[i]
         if i in F:
             d=D[i]; o['lo'],o['hi']=rnd(min(d['lo'],age[i])),rnd(max(d['hi'],age[i])); o['S']=[[sid(s[0]),rnd(s[1]),rnd(s[2]),rnd(s[3])]+([1] if str(s[0]) in MID else []) for s in d['src']]
             if not d['lo']-1e-6<=age[i]<=d['hi']+1e-6: o['m']='a'
@@ -127,7 +133,7 @@ iu=np.triu_indices(len(SP),1); js=lambda x:json.load(open(R+x)); ics=[]
 for rk,name,(a,b),col in js('work/ics.json'):
     if name.startswith('International'): continue
     ics.append([rk,name,a,b,col])
-out={'nodes':nodes,'sp':sp,'src':src,'ics':ics,'ev':js('work/events.json'),'idn':base64.b64encode(idn[iu].astype('<u2').tobytes()).decode(),'fit':fit,'lay':lay}
+out={'nodes':nodes,'sp':sp,'src':src,'deb':deb,'ics':ics,'ev':js('work/events.json'),'idn':base64.b64encode(idn[iu].astype('<u2').tobytes()).decode(),'fit':fit,'lay':lay}
 os.makedirs(R+'work/out',exist_ok=True); json.dump(out,open(R+'work/out/data.json','w'),ensure_ascii=False,separators=(',',':')); print('data KB',os.path.getsize(R+'work/out/data.json')//1000,'sources',len(src),'groups',np.bincount([g[i] for i in SP],minlength=9).tolist(),'interpolated',sum(o.get('m')=='i' for o in nodes),'adjusted',[o['n'] for o in nodes if o.get('m')=='a'])
 z=lambda a,b: idn[SP.index(nm[a]),SP.index(nm[b])]/100
 print('identity human vs:',{b:z('Homo sapiens',b) for b in ('Pan troglodytes','Mus musculus','Gallus gallus','Danio rerio','Drosophila melanogaster','Saccharomyces cerevisiae','Escherichia coli')})
