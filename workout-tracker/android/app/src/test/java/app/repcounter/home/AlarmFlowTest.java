@@ -1,5 +1,6 @@
 package app.repcounter.home;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
@@ -45,6 +46,13 @@ public class AlarmFlowTest {
 
     private void receive(String action) {
         new AlarmReceiver().onReceive(c, new Intent(action));
+    }
+
+    @Test public void readsWhatTheScreensSave() throws Exception {
+        String days = "{\"on\":true,\"t\":\"06:45\"},{\"on\":1,\"t\":\"18:00\"},{\"on\":false,\"t\":\"18:00\"},{\"on\":0,\"t\":\"18:00\"},"
+                + "{\"on\":true,\"t\":\"00:00\"},{\"on\":false,\"t\":\"18:00\"},{\"on\":true,\"t\":\"23:59\"}";
+        assertArrayEquals(new int[] {405, 1080, -1, -1, 0, -1, 1439}, Alarms.parse("{\"on\":true,\"days\":[" + days + "]}"));
+        assertArrayEquals(new int[] {-1, -1, -1, -1, -1, -1, -1}, Alarms.parse("{\"on\":false,\"days\":[" + days + "]}"));
     }
 
     @Test public void restartSetsTheAlarmAgain() {

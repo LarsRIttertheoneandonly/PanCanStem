@@ -1,5 +1,6 @@
 package app.repcounter.home;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
@@ -26,6 +27,7 @@ final class Store extends SQLiteOpenHelper {
     private static final String FILE = "log.db";
     private static final List<String> TYPES = Arrays.asList("exercise", "entry", "session", "kv");
     private static final long DAY = 24 * 60 * 60 * 1000L;
+    @SuppressLint("StaticFieldLeak") // holds the application context, which lives as long as the app
     private static Store instance;
 
     private final Context context;
@@ -118,7 +120,6 @@ final class Store extends SQLiteOpenHelper {
         File fresh = new File(log.getPath() + ".new");
         try {
             Files.copy(log.toPath(), fresh.toPath(), StandardCopyOption.REPLACE_EXISTING);
-            if (!fresh.setLastModified(System.currentTimeMillis())) throw new IOException("cannot date the copy");
             Files.move(fresh.toPath(), copy.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
             android.util.Log.w("RepCounter", "No copy of the log today", e);
@@ -132,7 +133,7 @@ final class Store extends SQLiteOpenHelper {
     private static void restore(Context c, SQLiteDatabase db) {
         File log = c.getDatabasePath(FILE);
         try {
-            db.close();
+            if (db.isOpen()) db.close(); // it is not open yet when Android finds the damage while opening it
             Files.move(log.toPath(), new File(log.getPath() + ".damaged").toPath(), StandardCopyOption.REPLACE_EXISTING);
             Files.deleteIfExists(new File(log.getPath() + "-journal").toPath());
             if (copyOf(log).exists()) Files.copy(copyOf(log).toPath(), log.toPath());

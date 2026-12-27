@@ -3,7 +3,7 @@
 (() => {
   const read = () => JSON.parse(localStorage.getItem('docs') || '{}');
   const calls = window.calls = [];
-  const flags = Object.assign({ notif: true, exact: true, fsi: true, battery: true, volume: 7, h24: true }, window.mockStatus);
+  const flags = Object.assign({ notif: true, fsi: true, battery: true, volume: 7, h24: true }, window.mockStatus);
   let alarms = null, route = window.mockRoute || '';
   const next = () => {
     if (!alarms || !alarms.on) return 0;

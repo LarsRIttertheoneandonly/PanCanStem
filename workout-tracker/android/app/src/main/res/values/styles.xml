@@ -3,6 +3,9 @@
     <!-- Light or dark also decides which one the web screens show (prefers-color-scheme). -->
     <style name="App" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
         <item name="android:colorAccent">@color/accent</item>
     </style>
     <style name="Alarm" parent="@android:style/Theme.Material.NoActionBar">
@@ -10,6 +13,7 @@
         <item name="android:colorAccent">@color/white</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
     </style>
     <style name="AlarmButton">
         <item name="android:layout_width">match_parent</item>

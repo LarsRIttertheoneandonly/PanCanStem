@@ -2,11 +2,13 @@ package app.repcounter.home;
 
 import android.app.Activity;
 import android.app.KeyguardManager;
-import android.os.Build;
+import android.graphics.Insets;
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.TextView;
+import android.window.OnBackInvokedDispatcher;
 
 /** The ringing screen. Shows on top of the lock screen. */
 public final class AlarmActivity extends Activity {
@@ -20,10 +22,9 @@ public final class AlarmActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        if (Build.VERSION.SDK_INT < 27) {
-            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
-        }
+        getWindow().setDecorFitsSystemWindows(false);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        setVolumeControlStream(AudioManager.STREAM_ALARM);
         setContentView(R.layout.alarm);
         open = this;
         String[] w = Alarms.todaysWorkout(this);
@@ -39,14 +40,12 @@ public final class AlarmActivity extends Activity {
         findViewById(R.id.dismiss).setOnClickListener(v -> leave());
         View root = findViewById(R.id.root);
         root.setOnApplyWindowInsetsListener((v, in) -> {
-            int[] bars = MainActivity.bars(in);
-            v.setPadding(bars[3], bars[0], bars[1], bars[2]);
+            Insets bars = MainActivity.bars(in);
+            v.setPadding(bars.left, bars.top, bars.right, bars.bottom);
             return in;
         });
-        if (Build.VERSION.SDK_INT >= 33) {
-            // Back must not hide a ringing alarm.
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> { });
-        }
+        // Back must not hide a ringing alarm.
+        getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, () -> { });
     }
 
     @Override protected void onResume() {
@@ -58,9 +57,6 @@ public final class AlarmActivity extends Activity {
         if (open == this) open = null;
         super.onDestroy();
     }
-
-    @SuppressWarnings("deprecation")
-    @Override public void onBackPressed() { }
 
     private void leave() {
         AlarmService.stop(this);

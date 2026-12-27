@@ -1,11 +1,11 @@
 package app.repcounter.home;
 
+import android.annotation.SuppressLint;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.os.Build;
 import android.os.UserManager;
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -34,7 +34,7 @@ final class Alarms {
 
     /** config: {"on":true,"days":[{"on":1,"t":"18:00"}, ... Monday to Sunday]} */
     static void save(Context c, String config) {
-        prefs(c).edit().putString("config", config).commit();
+        prefs(c).edit().putString("config", config).apply();
     }
 
     /** plan: {"2026-12-28":{"name":"Pull and Swing","focus":"Back and hips"}, ...} */
@@ -113,20 +113,11 @@ final class Alarms {
         set(c, TEST, System.currentTimeMillis() + 5_000);
     }
 
-    static boolean canBeExact(Context c) {
-        return Build.VERSION.SDK_INT < 31 || c.getSystemService(AlarmManager.class).canScheduleExactAlarms();
-    }
-
+    @SuppressLint("MissingPermission") // USE_EXACT_ALARM, which every alarm app gets when it is installed
     private static void set(Context c, String action, long at) {
-        AlarmManager am = c.getSystemService(AlarmManager.class);
-        PendingIntent fire = broadcast(c, action);
-        if (canBeExact(c)) {
-            // Like the clock app: exact, wakes the phone, and Android shows it as the next alarm.
-            PendingIntent show = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
-            am.setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), fire);
-        } else {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, fire);
-        }
+        // Like the clock app: exact, wakes the phone, and Android shows it as the next alarm.
+        PendingIntent show = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        c.getSystemService(AlarmManager.class).setAlarmClock(new AlarmManager.AlarmClockInfo(at, show), broadcast(c, action));
     }
 
     private static void cancel(Context c, String action) {

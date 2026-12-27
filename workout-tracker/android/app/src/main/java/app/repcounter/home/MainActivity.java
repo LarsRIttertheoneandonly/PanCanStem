@@ -9,17 +9,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
-import android.graphics.Color;
 import android.graphics.Insets;
 import android.media.AudioAttributes;
 import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.PowerManager;
 import android.os.VibrationEffect;
-import android.os.Vibrator;
 import android.provider.Settings;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
@@ -53,11 +50,11 @@ public final class MainActivity extends Activity {
             new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(SPEECH).build();
     private FrameLayout root;
     private WebView web;
-    private int[] bars = new int[4];
+    private Insets bars = Insets.NONE;
     private boolean loaded;
     private boolean darkBars;
     private boolean canGoBack;
-    private Object backCallback;
+    private final OnBackInvokedCallback goBack = () -> js("App.back()");
     private volatile String route = "";
     private TextToSpeech voice;
     private boolean voiceReady;
@@ -70,10 +67,7 @@ public final class MainActivity extends Activity {
     @SuppressLint("SetJavaScriptEnabled") // only the app's own files are ever loaded, and it has no internet permission
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        getWindow().setStatusBarColor(Color.TRANSPARENT);
-        getWindow().setNavigationBarColor(Color.TRANSPARENT);
-        if (Build.VERSION.SDK_INT >= 29) getWindow().setNavigationBarContrastEnforced(false);
-        if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
+        getWindow().setDecorFitsSystemWindows(false);
         web = new WebView(this);
         web.setBackgroundColor(getColor(R.color.bg));
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
@@ -134,68 +128,39 @@ public final class MainActivity extends Activity {
 
     /* ---- window ---- */
 
-    /** System bars and camera cutout as {top, right, bottom, left} in pixels. */
-    @SuppressWarnings("deprecation")
-    static int[] bars(WindowInsets in) {
-        if (Build.VERSION.SDK_INT >= 30) {
-            Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
-            return new int[] {i.top, i.right, i.bottom, i.left};
-        }
-        return new int[] {in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom(), in.getSystemWindowInsetLeft()};
+    /** The edges covered by system bars and camera, in pixels. */
+    static Insets bars(WindowInsets in) {
+        return in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
     }
 
     private WindowInsets onInsets(WindowInsets in) {
-        bars = bars(in);
-        int keyboard = 0;
-        if (Build.VERSION.SDK_INT >= 30) {
-            keyboard = in.getInsets(WindowInsets.Type.ime()).bottom;
-        } else if (bars[2] > 150 * getResources().getDisplayMetrics().density) {
-            keyboard = bars[2]; // older versions count the keyboard as a system bar
-        }
+        int keyboard = in.getInsets(WindowInsets.Type.ime()).bottom;
         root.setPadding(0, 0, 0, keyboard);
-        if (keyboard > 0) bars[2] = 0;
+        bars = bars(in);
+        if (keyboard > 0) bars = Insets.of(bars.left, bars.top, bars.right, 0);
         sendInsets();
         return in;
     }
 
     private void sendInsets() {
         float d = getResources().getDisplayMetrics().density;
-        js(String.format(Locale.US, "App.insets(%.1f,%.1f,%.1f,%.1f)", bars[0] / d, bars[1] / d, bars[2] / d, bars[3] / d));
+        js(String.format(Locale.US, "App.insets(%.1f,%.1f,%.1f,%.1f)", bars.top / d, bars.right / d, bars.bottom / d, bars.left / d));
     }
 
     /** Dark icons in the system bars on a light screen, light ones on a dark screen or during a workout. */
-    @SuppressWarnings("deprecation")
     private void styleBars() {
         boolean night = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        boolean darkIcons = !night && !darkBars;
-        if (Build.VERSION.SDK_INT >= 30) {
-            int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            getWindow().getInsetsController().setSystemBarsAppearance(darkIcons ? mask : 0, mask);
-        } else {
-            int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
-            if (darkIcons) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-            root.setSystemUiVisibility(flags);
-        }
+        int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+        getWindow().getInsetsController().setSystemBarsAppearance(night || darkBars ? 0 : mask, mask);
     }
 
     private void setCanGoBack(boolean on) {
+        if (on == canGoBack) return;
         canGoBack = on;
-        if (Build.VERSION.SDK_INT < 33) return;
-        // Only registered while there is something to go back to, so Android can close the app itself on the first screen.
-        if (on && backCallback == null) {
-            OnBackInvokedCallback callback = () -> js("App.back()");
-            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, callback);
-            backCallback = callback;
-        } else if (!on && backCallback != null) {
-            getOnBackInvokedDispatcher().unregisterOnBackInvokedCallback((OnBackInvokedCallback) backCallback);
-            backCallback = null;
-        }
-    }
-
-    @SuppressWarnings("deprecation") // Android 12 and older
-    @SuppressLint("GestureBackNavigation")
-    @Override public void onBackPressed() {
-        if (canGoBack) js("App.back()"); else super.onBackPressed();
+        // Only registered while there is something to go back to, so Android closes the app itself on the first screen.
+        OnBackInvokedDispatcher back = getOnBackInvokedDispatcher();
+        if (on) back.registerOnBackInvokedCallback(OnBackInvokedDispatcher.PRIORITY_DEFAULT, goBack);
+        else back.unregisterOnBackInvokedCallback(goBack);
     }
 
     private final class Client extends WebViewClient {
@@ -251,12 +216,13 @@ public final class MainActivity extends Activity {
 
     /* ---- permissions and settings ---- */
 
+    @SuppressLint("BatteryLife") // against the rules of the Play Store, where this app is not. An alarm has to ring.
     private void fix(String kind) {
         Uri app = Uri.parse("package:" + getPackageName());
         switch (kind) {
             case "notif":
                 boolean asked = getPreferences(MODE_PRIVATE).getBoolean("asked", false);
-                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
                         && (!asked || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))) {
                     getPreferences(MODE_PRIVATE).edit().putBoolean("asked", true).apply();
                     requestPermissions(new String[] {Manifest.permission.POST_NOTIFICATIONS}, 1);
@@ -264,11 +230,8 @@ public final class MainActivity extends Activity {
                     open(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
                 }
                 break;
-            case "exact":
-                if (Build.VERSION.SDK_INT >= 31) open(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, app));
-                break;
             case "fsi":
-                if (Build.VERSION.SDK_INT >= 34) open(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, app));
+                open(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, app));
                 break;
             case "battery":
                 open(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, app));
@@ -323,11 +286,9 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface public String status() throws JSONException {
-            boolean fullScreen = Build.VERSION.SDK_INT < 34 || getSystemService(NotificationManager.class).canUseFullScreenIntent();
             return new JSONObject()
                     .put("notif", AlarmService.allowed(c))
-                    .put("exact", Alarms.canBeExact(c))
-                    .put("fsi", fullScreen)
+                    .put("fsi", getSystemService(NotificationManager.class).canUseFullScreenIntent())
                     .put("battery", getSystemService(PowerManager.class).isIgnoringBatteryOptimizations(getPackageName()))
                     .put("volume", getSystemService(AudioManager.class).getStreamVolume(AudioManager.STREAM_ALARM))
                     .put("next", Alarms.nextTime(c))
@@ -377,7 +338,7 @@ public final class MainActivity extends Activity {
         }
 
         @JavascriptInterface public void buzz(int ms) {
-            getSystemService(Vibrator.class).vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE));
+            AlarmService.vibrator(c).vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE));
         }
     }
 }

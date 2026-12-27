@@ -25,7 +25,7 @@ public final class AlarmReceiver extends BroadcastReceiver {
                 AlarmService.stop(c);
                 break;
             default:
-                // Restart, app update, new time or time zone, permission change: Android may have dropped the alarm.
+                // Restart, app update, new time or time zone: Android may have dropped the alarm.
                 Alarms.schedule(c);
         }
     }

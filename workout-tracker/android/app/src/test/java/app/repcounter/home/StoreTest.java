@@ -73,12 +73,25 @@ public class StoreTest {
         Store.get(c).load(); // makes the daily copy
         restart();
         File log = c.getDatabasePath("log.db");
-        byte[] bytes = Files.readAllBytes(log.toPath());
-        for (int i = 0; i < bytes.length; i++) bytes[i] = (byte) (i * 31);
-        Files.write(log.toPath(), bytes);
-        assertEquals(5, new JSONObject(Store.get(c).load()).getJSONArray("entry").getJSONObject(0).getInt("n"));
-        Store.get(c).write("[" + entry("b", 8) + "]");
+        byte[] good = Files.readAllBytes(log.toPath());
+        for (int from : new int[] {0, 4096}) { // the whole file, then only what comes after its first page
+            byte[] bad = good.clone();
+            for (int i = from; i < bad.length; i++) bad[i] = (byte) (i * 31);
+            Files.write(log.toPath(), bad);
+            assertEquals(5, new JSONObject(Store.get(c).load()).getJSONArray("entry").getJSONObject(0).getInt("n"));
+            Store.get(c).write("[" + entry("b", 8) + "]");
+            restart();
+            assertEquals(2, new JSONObject(Store.get(c).load()).getJSONArray("entry").length());
+            restart();
+        }
+    }
+
+    @Test public void aDamagedLogWithoutACopyStartsEmptyInsteadOfCrashing() throws Exception {
+        Store.get(c).write("[" + entry("a", 5) + "]");
         restart();
-        assertEquals(2, new JSONObject(Store.get(c).load()).getJSONArray("entry").length());
+        Files.write(c.getDatabasePath("log.db").toPath(), new byte[9000]);
+        assertEquals("{}", Store.get(c).load());
+        Store.get(c).write("[" + entry("b", 8) + "]");
+        assertEquals(1, new JSONObject(Store.get(c).load()).getJSONArray("entry").length());
     }
 }

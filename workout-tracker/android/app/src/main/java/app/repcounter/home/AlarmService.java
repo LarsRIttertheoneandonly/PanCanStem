@@ -14,13 +14,14 @@ import android.media.AudioFocusRequest;
 import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.provider.Settings;
 import android.util.Log;
 import java.io.IOException;
@@ -45,7 +46,7 @@ public final class AlarmService extends Service {
         try {
             c.startForegroundService(new Intent(c, AlarmService.class));
         } catch (IllegalStateException e) {
-            // Only when the user has taken away the permission for exact alarms. The app shows a warning about that.
+            // Android starts services for alarms like this one. If a phone still refuses, a notification beats silence.
             Log.w("RepCounter", "Alarm service refused", e);
             c.getSystemService(NotificationManager.class).notify(RINGING, notification(c, false));
         }
@@ -57,11 +58,7 @@ public final class AlarmService extends Service {
     }
 
     @Override public int onStartCommand(Intent intent, int flags, int id) {
-        if (Build.VERSION.SDK_INT >= 34) {
-            startForeground(RINGING, notification(this, true), ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED);
-        } else {
-            startForeground(RINGING, notification(this, true));
-        }
+        startForeground(RINGING, notification(this, true), ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED);
         getSystemService(NotificationManager.class).cancel(MISSED);
         Alarms.cancelSnooze(this);
         if (!ringing) {
@@ -86,7 +83,8 @@ public final class AlarmService extends Service {
                 play(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.alarm));
             }
         }
-        getSystemService(Vibrator.class).vibrate(VibrationEffect.createWaveform(new long[] {0, 700, 500}, 0), ALARM);
+        vibrator(this).vibrate(VibrationEffect.createWaveform(new long[] {0, 700, 500}, 0),
+                VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM));
     }
 
     private boolean play(Uri sound) {
@@ -125,10 +123,14 @@ public final class AlarmService extends Service {
         ringing = false;
         handler.removeCallbacksAndMessages(null);
         if (player != null) player.release();
-        getSystemService(Vibrator.class).cancel();
+        vibrator(this).cancel();
         getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);
         if (wake != null && wake.isHeld()) wake.release();
         AlarmActivity.close();
+    }
+
+    static Vibrator vibrator(Context c) {
+        return c.getSystemService(VibratorManager.class).getDefaultVibrator();
     }
 
     @Override public IBinder onBind(Intent intent) {
@@ -165,12 +167,13 @@ public final class AlarmService extends Service {
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true)
+                .setDeleteIntent(Alarms.broadcast(c, Alarms.DISMISS)) // Android 14 and newer let you swipe it away
+                .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
                 .setContentIntent(ringing ? screen : start)
                 .addAction(action(c, R.string.start, start))
                 .addAction(action(c, R.string.snooze, Alarms.broadcast(c, Alarms.SNOOZE)))
                 .addAction(action(c, R.string.not_now, Alarms.broadcast(c, Alarms.DISMISS)));
         if (ringing) b.setFullScreenIntent(screen, true);
-        if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
         return b.build();
     }
 

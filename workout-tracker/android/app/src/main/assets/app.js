@@ -197,7 +197,6 @@ function workoutBody(w) {
 function problems() {
   const out = [];
   if (status.notif === false) out.push(['notif', 'Notifications are off, so the alarm cannot show up.', 'Allow']);
-  if (status.exact === false) out.push(['exact', 'Android may ring the alarm late.', 'Allow']);
   if (status.fsi === false) out.push(['fsi', 'The alarm cannot open on a locked phone.', 'Allow']);
   if (status.volume === 0) out.push(['volume', "Your phone's alarm volume is at zero.", 'Turn up']);
   if (status.battery === false) out.push(['battery', 'Your phone may put the app to sleep when you have not opened it for a while. Allow background use so the alarm always rings.', 'Allow']);
