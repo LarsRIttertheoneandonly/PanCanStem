@@ -86,6 +86,7 @@ Amphibia|hime21|295|287|303|3
 Batrachia|hime21|272|269|275|3
 Amniota|dosreis15|325|318|331|3
 Mammalia|dosreis15|183|165|201|3
+Placentalia|foley23|102|90.4|114.5|3
 Boreoeutheria|foley23|96|86.5|105.9|3
 Atlantogenata|foley23|94|80.5|108.2|3
 Euarchontoglires|foley23|80.7|75|88.3|3
@@ -167,6 +168,7 @@ def fit(D,gap=np.log(1.012)):
             v=g-(x[p]-x[c]); s=1/w[p]+1/w[c]; d=max(-lam[q],v/s); lam[q]+=d; x[p]+=d/w[p]; x[c]-=d/w[c]; mx=max(mx,abs(d))
         if mx<1e-9: break
     return {i:float(np.exp(x[ix[i]])) for i in ids}
+D[nid['Mussels + oysters']]=None   # one weak single estimate only: interpolate instead
 F=fit(D)
 if __name__=='__main__':
     pickle.dump((D,F),open(R+'work/dates.pkl','wb'))

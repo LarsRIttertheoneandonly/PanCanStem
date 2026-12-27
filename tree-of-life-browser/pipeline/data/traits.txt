@@ -25,7 +25,7 @@
 48 1 A a rich set of actin-like and membrane-shaping (ESCRT) proteins
 49 0 A energy from turning ammonia into nitrite
 52 1 A a nucleus and mitochondria
-54 0 d a fusion of three genes that make pyrimidines (CAD); the root here is debated
+54 0 d a fusion of three genes that make pyrimidines (CAD)
 55 1 A a single rear flagellum on swimming cells, such as sperm
 56 0 A single cells that gather into a slug and a spore stalk
 59 0 A a chitin cell wall and feeding by absorption
@@ -136,7 +136,7 @@
 268 1 A a movable upper jaw and a symmetrical tail fin
 270 0 g
 271 0 A a leaf-shaped, see-through larva
-274 0 A a swim bladder linked to the inner ear
+274 0 d a swim bladder linked to the inner ear
 275 1 A a chain of tiny bones that carries sound to the ear
 277 0 A no teeth in the jaws, only in the throat
 279 1 A muscles turned into electric organs
@@ -146,7 +146,7 @@
 287 1 A a tube-shaped snout, and fathers that carry the eggs
 290 0 A a beak of four fused teeth and a body that inflates
 292 0 A both eyes on one side of the head
-295 0 A a three-part tail and a hinge across the skull
+295 0 d a three-part tail and a hinge across the skull
 297 1 A limbs with fingers and toes
 299 1 A an embryo wrapped in its own water-filled membrane (amnion)
 300 0 A a ringed body without legs
