@@ -1,0 +1,634 @@
+# indentation = depth. N = named fork | common name ; S = species | common name | source (r RefSeq, n nr, t TSA, o organelle/partial from nr) ; ? after N = order debated
+N LUCA|all living things
+ N Bacteria|bacteria
+  N Deinococcota + Thermotogota|heat-lovers and extremophiles
+   N Deinococcota|tough and heat-loving bacteria
+    S Deinococcus radiodurans|radiation-proof bacterium|r
+    S Thermus aquaticus|hot-spring bacterium (source of Taq polymerase)|r
+   S Thermotoga maritima|sea-vent thermophile|r
+  N Terrabacteria + Gracilicutes|most bacteria
+   N Terrabacteria|land-adapted bacteria
+    N Cyanobacteriota + Chloroflexota|photosynthetic lineages
+     N Cyanobacteriota|cyanobacteria
+      S Nostoc punctiforme|chain-forming cyanobacterium|r
+      S Prochlorococcus marinus|smallest ocean photosynthesiser|r
+     S Chloroflexus aurantiacus|green non-sulfur bacterium|r
+    N Bacillota + Actinomycetota|Gram-positive bacteria
+     N Bacillota|firmicutes
+      S Bacillus subtilis|hay bacillus|r
+      S Lactobacillus acidophilus|yogurt bacterium|r
+     N Actinomycetota|actinobacteria
+      S Streptomyces coelicolor|antibiotic-making soil bacterium|r
+      S Mycobacterium tuberculosis|tuberculosis bacterium|r
+   N Gracilicutes|double-membraned bacteria
+    N Spirochaetota|spirochaetes
+     S Borreliella burgdorferi|Lyme disease spirochaete|r
+     S Treponema pallidum|syphilis spirochaete|r
+    N Hydrobacteria|core Gracilicutes
+     N PVC + FCB|planctomycetes, chlamydiae, bacteroidetes
+      N PVC group|planctomycetes and chlamydiae
+       S Gemmata obscuriglobus|budding planctomycete|r
+       S Chlamydia trachomatis|chlamydia|r
+      S Bacteroides thetaiotaomicron|gut bacterium|r
+     N Proteobacteria and allies|proteobacteria and allies
+      N Aquificota + Campylobacterota|vent and stomach bacteria
+       S Aquifex aeolicus|hydrogen-burning thermophile|r
+       S Helicobacter pylori|stomach-ulcer bacterium|r
+      N Myxococcota + Pseudomonadota|proteobacteria in the broad sense
+       S Myxococcus xanthus|swarming myxobacterium|r
+       N Pseudomonadota|proteobacteria
+        S Rickettsia prowazekii|typhus bacterium, a relative of mitochondria|r
+        S Escherichia coli|E. coli|r
+ N Archaea + Eukaryota|archaea, including the eukaryote line
+  N Euryarchaeota|methane-makers and salt-lovers
+   S Thermococcus kodakarensis|deep-sea-vent archaeon|r
+   N Methanogens and relatives|methanogens and haloarchaea
+    S Methanocaldococcus jannaschii|vent methanogen|r
+    N Halobacteriota|haloarchaea and Methanosarcina
+     S Methanosarcina acetivorans|methane-making archaeon|r
+     S Halobacterium salinarum|salt-loving archaeon|r
+  N Proteoarchaeota|TACK, Asgard archaea and eukaryotes
+   N Thermoproteota|TACK archaea
+    S Nitrosopumilus maritimus|ammonia-oxidising ocean archaeon|r
+    S Sulfolobus acidocaldarius|acid hot-spring archaeon|r
+   N Asgard + Eukaryota|Asgard archaea and eukaryotes
+    S Promethearchaeum syntrophicum|Asgard archaeon with tentacles|r
+    N Eukaryota|eukaryotes
+     N? Amorphea|amoebae, fungi and animals
+      N Amoebozoa|amoebae and slime moulds
+       S Dictyostelium discoideum|social slime mould|r
+       S Acanthamoeba castellanii|free-living amoeba|r
+      N Opisthokonta|fungi, animals and kin
+       N Fungi|fungi
+        S Batrachochytrium dendrobatidis|frog-killing chytrid|r
+        N Zygomycetes + Dikarya|terrestrial fungi
+         N Mucoromycota|moulds and root partners
+          S Rhizophagus irregularis|mycorrhizal root fungus|r
+          S Rhizopus microsporus|bread and tempeh mould|r
+         N Dikarya|mushrooms, moulds and yeasts
+          N Basidiomycota|club fungi
+           S Puccinia graminis|wheat stem rust|r
+           N Ustilago to mushrooms|smuts and mushrooms
+            S Ustilago maydis|corn smut (huitlacoche)|r
+            N Agaricomycotina|jelly yeasts and mushrooms
+             S Cryptococcus neoformans|cryptococcus yeast|r
+             N Agaricales|gilled mushrooms
+              S Agaricus bisporus|button mushroom|r
+              S Amanita muscaria|fly agaric|n
+          N Ascomycota|sac fungi
+           S Schizosaccharomyces pombe|fission yeast|r
+           N Saccharomyceta|yeasts and filamentous sac fungi
+            S Saccharomyces cerevisiae|baker's yeast|r
+            N Pezizomycotina|moulds, truffles and morels
+             S Morchella importuna|black morel|r
+             N Leotiomyceta|green moulds and bread moulds
+              S Penicillium rubens|penicillin mould|r
+              S Neurospora crassa|orange bread mould|r
+       N Holozoa|animals and their single-celled kin
+        S Capsaspora owczarzaki|snail-dwelling filasterean amoeba|r
+        N Choanozoa|collar cells and animals
+         N Choanoflagellata|choanoflagellates
+          S Salpingoeca rosetta|rosette-forming choanoflagellate|r
+          S Monosiga brevicollis|solitary choanoflagellate|r
+         N? Metazoa|animals
+          S Bolinopsis microptera|comb jelly|r
+          N Myriazoa|all animals except comb jellies
+           N Porifera|sponges
+            N Calcarea + Homoscleromorpha|calcareous and homoscleromorph sponges
+             S Sycon ciliatum|purse sponge|r
+             S Oscarella lobularis|homoscleromorph sponge|r
+            N Demospongiae|demosponges
+             S Amphimedon queenslandica|reef demosponge|r
+             S Halichondria panicea|breadcrumb sponge|r
+           N ParaHoxozoa|placozoans, cnidarians and bilaterians
+            S Trichoplax adhaerens|placozoan|r
+            N Planulozoa|cnidarians and bilaterians
+             N Cnidaria|corals, anemones and jellyfish
+              N Anthozoa|corals and anemones
+               S Dendronephthya gigantea|carnation soft coral|r
+               N Hexacorallia|sea anemones and stony corals
+                S Nematostella vectensis|starlet sea anemone|r
+                S Acropora millepora|staghorn coral|r
+              N Medusozoa|jellyfish and hydroids
+               S Hydra vulgaris|hydra|r
+               S Rhopilema esculentum|flame jellyfish|r
+             N? Bilateria|two-sided animals
+              S Symsagittifera roscoffensis|mint-sauce worm (acoel)|r
+              N Nephrozoa|protostomes and deuterostomes
+               N Protostomia|mouth-first animals
+                N Ecdysozoa|moulting animals
+                 S Priapulus caudatus|penis worm|r
+                 N Cryptovermes|roundworms, tardigrades and arthropods
+                  N Nematoda|roundworms
+                   S Trichinella spiralis|trichina worm|r
+                   S Caenorhabditis elegans|lab roundworm|r
+                  N Panarthropoda|legged moulters
+                   S Paramacrobiotus metropolitanus|tardigrade (water bear)|r
+                   N Antennopoda|velvet worms and arthropods
+                    S Euperipatoides rowelli|velvet worm|o
+                    N Arthropoda|arthropods
+                     N Chelicerata|spiders, scorpions and horseshoe crabs
+                      S Limulus polyphemus|Atlantic horseshoe crab|r
+                      N Arachnida|arachnids
+                       S Ixodes scapularis|deer tick|r
+                       N Arachnopulmonata|scorpions and spiders
+                        S Centruroides sculpturatus|bark scorpion|r
+                        S Argiope bruennichi|wasp spider|r
+                     N Mandibulata|jawed arthropods
+                      N Myriapoda|centipedes and millipedes
+                       S Scolopendra cingulata|banded centipede|n
+                       S Archispirostreptus syriacus|giant millipede|n
+                      N Pancrustacea|crustaceans and insects
+                       N Multicrustacea|crabs, shrimps and barnacles
+                        S Amphibalanus amphitrite|striped barnacle|r
+                        N Decapoda|shrimps, lobsters and crabs
+                         S Penaeus vannamei|whiteleg shrimp|r
+                         N Pleocyemata|lobsters and crabs
+                          S Homarus americanus|American lobster|r
+                          S Eriocheir sinensis|Chinese mitten crab|r
+                       N Allotriocarida|water fleas and insects
+                        S Daphnia pulex|water flea|r
+                        N Hexapoda|six-legged arthropods
+                         S Folsomia candida|springtail|r
+                         N Insecta|insects
+                          S Thermobia domestica|firebrat (silverfish)|r
+                          N Pterygota|winged insects
+                           N Palaeoptera|mayflies and dragonflies
+                            S Cloeon dipterum|pond olive mayfly|r
+                            S Ischnura elegans|blue-tailed damselfly|r
+                           N Neoptera|wing-folding insects
+                            N Polyneoptera|locusts, stick insects and cockroaches
+                             S Schistocerca americana|American grasshopper|r
+                             N Dictyoptera + Phasmatodea|stick insects and cockroaches
+                              S Bacillus rossius|Mediterranean stick insect|r
+                              N Blattodea|cockroaches and termites
+                               S Periplaneta americana|American cockroach|r
+                               S Zootermopsis nevadensis|dampwood termite|r
+                            N Eumetabola|bugs and metamorphosing insects
+                             N Acercaria|lice, thrips and true bugs
+                              S Pediculus humanus|human louse|r
+                              N Condylognatha|thrips and true bugs
+                               S Frankliniella occidentalis|western flower thrips|r
+                               N Hemiptera|true bugs
+                                S Acyrthosiphon pisum|pea aphid|r
+                                S Halyomorpha halys|marmorated stink bug|r
+                             N Holometabola|insects with metamorphosis
+                              N Hymenoptera|wasps, bees and ants
+                               S Nasonia vitripennis|jewel wasp|r
+                               N Aculeata|stinging wasps, bees and ants
+                                S Vespa mandarinia|giant hornet|r
+                                N Bees + ants|bees and ants
+                                 S Apis mellifera|honey bee|r
+                                 S Atta cephalotes|leafcutter ant|r
+                              N Aparaglossata|beetles, butterflies and flies
+                               N Neuropteroidea|lacewings and beetles
+                                S Chrysoperla carnea|green lacewing|r
+                                N Coleoptera|beetles
+                                 S Photinus pyralis|common eastern firefly|r
+                                 N Cucujiformia|ladybirds and flour beetles
+                                  S Coccinella septempunctata|seven-spot ladybird|r
+                                  S Tribolium castaneum|red flour beetle|r
+                               N Panorpida|butterflies, caddisflies and flies
+                                N Amphiesmenoptera|caddisflies and butterflies
+                                 S Rhyacophila brunnea|green rock-worm caddisfly|r
+                                 N Lepidoptera|moths and butterflies
+                                  S Bombyx mori|silk moth|r
+                                  S Danaus plexippus|monarch butterfly|r
+                                N Antliophora|fleas and flies
+                                 S Ctenocephalides felis|cat flea|r
+                                 N Diptera|flies and mosquitoes
+                                  S Aedes aegypti|yellow-fever mosquito|r
+                                  N Schizophora|house flies and fruit flies
+                                   S Drosophila melanogaster|fruit fly|r
+                                   S Musca domestica|house fly|r
+                N? Spiralia|spirally cleaving animals
+                 N Rotifera|wheel animals
+                  S Adineta ricciae|bdelloid rotifer|n
+                  S Brachionus plicatilis|monogonont rotifer|n
+                 N Lophotrochozoa|flatworms, molluscs, segmented worms
+                  S Schistosoma mansoni|blood fluke|r
+                  N Trochozoa|molluscs, annelids and lamp shells
+                   N Mollusca|molluscs
+                    S Liolophura sinensis|chiton|r
+                    N Conchifera|shelled molluscs
+                     N Cephalopoda|octopuses and squids
+                      S Octopus bimaculoides|California two-spot octopus|r
+                      S Euprymna scolopes|Hawaiian bobtail squid|r
+                     N Gastropoda + Bivalvia|snails and bivalves
+                      N Bivalvia|clams, mussels and oysters
+                       S Mytilus edulis|blue mussel|r
+                       N Oysters + scallops|oysters and scallops
+                        S Magallana gigas|Pacific oyster|r
+                        S Pecten maximus|king scallop|r
+                      N Gastropoda|snails and slugs
+                       S Patella vulgata|common limpet|r
+                       N Apogastropoda|apple snails and sea hares
+                        S Pomacea canaliculata|golden apple snail|r
+                        S Aplysia californica|California sea hare|r
+                   N Annelida to brachiopods|worms and lamp shells
+                    N Annelida|segmented worms
+                     S Galeolaria caespitosa|coral tubeworm|n
+                     S Helobdella robusta|freshwater leech|r
+                    N Nemertea + Lophophorata|ribbon worms and lophophorates
+                     S Lineus longissimus|bootlace worm|r
+                     N Lophophorata|lamp shells and moss animals
+                      S Lingula anatina|lamp shell (Lingula)|r
+                      S Watersipora subatra|red bryozoan|r
+               N Deuterostomia|mouth-second animals
+                N Ambulacraria|sea stars, urchins and acorn worms
+                 S Saccoglossus kowalevskii|acorn worm|r
+                 N Echinodermata|echinoderms
+                  S Antedon bifida|feather star|r
+                  N Eleutherozoa|sea stars, urchins and sea cucumbers
+                   N Asterozoa|sea stars and brittle stars
+                    S Asterias rubens|common sea star|r
+                    S Amphiura filiformis|brittle star|r
+                   N Echinozoa|sea urchins and sea cucumbers
+                    S Strongylocentrotus purpuratus|purple sea urchin|r
+                    S Apostichopus japonicus|Japanese sea cucumber|r
+                N Chordata|chordates
+                 S Branchiostoma lanceolatum|lancelet|r
+                 N Olfactores|tunicates and vertebrates
+                  S Ciona intestinalis|vase tunicate|r
+                  N Vertebrata|vertebrates
+                   N Cyclostomata|jawless fishes
+                    S Myxine glutinosa|Atlantic hagfish|r
+                    S Petromyzon marinus|sea lamprey|r
+                   N Gnathostomata|jawed vertebrates
+                    N Chondrichthyes|cartilaginous fishes
+                     S Callorhinchus milii|elephant shark (chimaera)|r
+                     N Elasmobranchii|sharks and rays
+                      S Mobula birostris|giant manta ray|r
+                      N Galeomorphii|modern sharks
+                       S Rhincodon typus|whale shark|r
+                       S Carcharodon carcharias|great white shark|r
+                    N Osteichthyes|bony vertebrates
+                     N Actinopterygii|ray-finned fishes
+                      S Polypterus senegalus|grey bichir|r
+                      N Actinopteri|sturgeons, gars and teleosts
+                       S Acipenser ruthenus|sterlet sturgeon|r
+                       N Neopterygii|gars and teleosts
+                        S Lepisosteus oculatus|spotted gar|r
+                        N Teleostei|teleost fishes
+                         N Eloposteoglossocephala|eels and bonytongues
+                          S Anguilla anguilla|European eel|r
+                          S Scleropages formosus|Asian arowana|r
+                         N Clupeocephala|most living fishes
+                          N Otocephala|herrings, carps and catfishes
+                           S Clupea harengus|Atlantic herring|r
+                           N Otophysi|carps, piranhas and electric fishes
+                            S Danio rerio|zebrafish|r
+                            N Characiphysae|piranhas and electric eels
+                             S Pygocentrus nattereri|red-bellied piranha|r
+                             S Electrophorus electricus|electric eel|r
+                          N Euteleostei|salmon, cod and spiny-rayed fishes
+                           S Salmo salar|Atlantic salmon|r
+                           N Acanthomorpha|cods and spiny-rayed fishes
+                            S Gadus morhua|Atlantic cod|r
+                            N Percomorpha|perch-like fishes
+                             N Pelagiaria + Syngnatharia|tunas and seahorses
+                              S Thunnus albacares|yellowfin tuna|r
+                              S Hippocampus comes|tiger-tail seahorse|r
+                             N Carangaria to Eupercaria|flatfishes, clownfishes and puffers
+                              S Takifugu rubripes|tiger puffer (fugu)|r
+                              N Carangaria + Ovalentaria|flatfishes and clownfishes
+                               S Hippoglossus hippoglossus|Atlantic halibut|r
+                               S Amphiprion ocellaris|clownfish|r
+                     N Sarcopterygii|lobe-finned vertebrates
+                      S Latimeria chalumnae|coelacanth|r
+                      N Rhipidistia|lungfishes and tetrapods
+                       S Protopterus annectens|African lungfish|r
+                       N Tetrapoda|four-limbed vertebrates
+                        N Amphibia|amphibians
+                         S Rhinatrema bivittatum|two-lined caecilian|r
+                         N Batrachia|salamanders and frogs
+                          S Ambystoma mexicanum|axolotl|r
+                          N Anura|frogs and toads
+                           S Xenopus tropicalis|western clawed frog|r
+                           N Neobatrachia|modern frogs
+                            S Rana temporaria|common frog|r
+                            N Bufonidae + Dendrobatidae|toads and poison frogs
+                             S Bufo bufo|common toad|r
+                             S Dendrobates tinctorius|dyeing poison frog|r
+                        N Amniota|amniotes
+                         N Mammalia|mammals
+                          N Monotremata|egg-laying mammals
+                           S Ornithorhynchus anatinus|platypus|r
+                           S Tachyglossus aculeatus|short-beaked echidna|r
+                          N Theria|live-bearing mammals
+                           N Marsupialia|marsupials
+                            S Monodelphis domestica|gray short-tailed opossum|r
+                            N Australidelphia|Australian marsupials
+                             S Sarcophilus harrisii|Tasmanian devil|r
+                             N Diprotodontia|koalas and kangaroos
+                              S Phascolarctos cinereus|koala|r
+                              S Notamacropus eugenii|tammar wallaby|r
+                           N? Placentalia|placental mammals
+                            N Atlantogenata|southern placentals
+                             N Xenarthra|armadillos, sloths and anteaters
+                              S Dasypus novemcinctus|nine-banded armadillo|r
+                              N Pilosa|sloths and anteaters
+                               S Choloepus didactylus|two-toed sloth|r
+                               S Tamandua tetradactyla|southern tamandua|r
+                             N Afrotheria|elephants, manatees and aardvarks
+                              N Tethytheria|elephants and manatees
+                               S Loxodonta africana|African elephant|r
+                               S Trichechus manatus|West Indian manatee|r
+                              N Afroinsectiphilia|aardvarks, tenrecs and elephant shrews
+                               S Orycteropus afer|aardvark|r
+                               N Afroinsectivora|tenrecs and elephant shrews
+                                S Echinops telfairi|lesser hedgehog tenrec|r
+                                S Elephantulus edwardii|Cape elephant shrew|r
+                            N Boreoeutheria|northern placentals
+                             N Euarchontoglires|rodents, rabbits and primates
+                              N Glires|rodents and rabbits
+                               N Lagomorpha|rabbits and pikas
+                                S Oryctolagus cuniculus|European rabbit|r
+                                S Ochotona princeps|American pika|r
+                               N Rodentia|rodents
+                                N Sciuromorpha + Hystricomorpha|squirrels and guinea pigs
+                                 S Sciurus carolinensis|grey squirrel|r
+                                 N Hystricomorpha|guinea pigs and mole-rats
+                                  S Cavia porcellus|guinea pig|r
+                                  S Heterocephalus glaber|naked mole-rat|r
+                                N Mouse-related rodents|beavers, mice and rats
+                                 S Castor canadensis|American beaver|r
+                                 N Murinae|mice and rats
+                                  S Mus musculus|house mouse|r
+                                  S Rattus norvegicus|brown rat|r
+                              N Euarchonta|tree shrews, colugos and primates
+                               S Tupaia belangeri|northern tree shrew|r
+                               N Primatomorpha|colugos and primates
+                                S Galeopterus variegatus|Sunda colugo|r
+                                N Primates|primates
+                                 N Strepsirrhini|lemurs and lorises
+                                  S Lemur catta|ring-tailed lemur|r
+                                  S Nycticebus coucang|slow loris|r
+                                 N Haplorhini|tarsiers, monkeys and apes
+                                  S Carlito syrichta|Philippine tarsier|r
+                                  N Simiiformes|monkeys and apes
+                                   N Platyrrhini|New World monkeys
+                                    S Callithrix jacchus|common marmoset|r
+                                    S Cebus imitator|white-faced capuchin|r
+                                   N Catarrhini|Old World monkeys and apes
+                                    N Cercopithecidae|Old World monkeys
+                                     S Rhinopithecus roxellana|golden snub-nosed monkey|r
+                                     N Cercopithecinae|macaques and baboons
+                                      S Macaca mulatta|rhesus macaque|r
+                                      S Papio anubis|olive baboon|r
+                                    N Hominoidea|apes
+                                     S Symphalangus syndactylus|siamang|r
+                                     N Hominidae|great apes
+                                      S Pongo abelii|Sumatran orangutan|r
+                                      N Homininae|African great apes
+                                       S Gorilla gorilla|western gorilla|r
+                                       N Hominini|humans and chimpanzees
+                                        S Homo sapiens|human|r
+                                        N Pan|chimpanzee and bonobo
+                                         S Pan troglodytes|chimpanzee|r
+                                         S Pan paniscus|bonobo|r
+                             N Laurasiatheria|bats, whales, hoofed mammals and carnivores
+                              N Eulipotyphla|moles, shrews and hedgehogs
+                               S Talpa occidentalis|Iberian mole|r
+                               N Shrews + hedgehogs|shrews and hedgehogs
+                                S Sorex araneus|common shrew|r
+                                S Erinaceus europaeus|European hedgehog|r
+                              N? Scrotifera|bats, hoofed mammals and carnivores
+                               N Chiroptera|bats
+                                N Yinpterochiroptera|fruit bats and horseshoe bats
+                                 S Pteropus vampyrus|large flying fox|r
+                                 S Rhinolophus ferrumequinum|greater horseshoe bat|r
+                                N Yangochiroptera|vampire and mouse-eared bats
+                                 S Desmodus rotundus|common vampire bat|r
+                                 S Myotis lucifugus|little brown bat|r
+                               N Fereuungulata|hoofed mammals and carnivores
+                                N Artiodactyla|even-toed hoofed mammals and whales
+                                 S Camelus dromedarius|dromedary camel|r
+                                 N Artiofabula|pigs, cattle and whales
+                                  S Sus scrofa|wild boar and pig|r
+                                  N Cetruminantia|ruminants, hippos and whales
+                                   N Pecora|deer, cattle and goats
+                                    S Cervus elaphus|red deer|r
+                                    N Bovidae|cattle and goats
+                                     S Bos taurus|cattle|r
+                                     S Capra hircus|goat|r
+                                   N Whippomorpha|hippos and whales
+                                    S Hippopotamus amphibius|hippopotamus|r
+                                    N Cetacea|whales and dolphins
+                                     S Balaenoptera musculus|blue whale|r
+                                     N Odontoceti|toothed whales
+                                      S Physeter macrocephalus|sperm whale|r
+                                      S Orcinus orca|orca|r
+                                N Perissodactyla + Ferae|horses, pangolins and carnivores
+                                 N Perissodactyla|odd-toed hoofed mammals
+                                  S Equus caballus|horse|r
+                                  S Diceros bicornis|black rhinoceros|r
+                                 N Ferae|pangolins and carnivores
+                                  S Manis javanica|Sunda pangolin|r
+                                  N Carnivora|carnivorans
+                                   N Feliformia|cats and hyenas
+                                    S Hyaena hyaena|striped hyena|r
+                                    N Felidae|cats
+                                     S Panthera leo|lion|r
+                                     S Felis catus|domestic cat|r
+                                   N Caniformia|dogs, bears and seals
+                                    S Canis lupus|wolf and dog|r
+                                    N Arctoidea|bears, otters and seals
+                                     N Ursidae|bears
+                                      S Ailuropoda melanoleuca|giant panda|r
+                                      S Ursus arctos|brown bear|r
+                                     N Pinnipedia + Musteloidea|seals and otters
+                                      S Phoca vitulina|harbor seal|r
+                                      S Lutra lutra|Eurasian otter|r
+                         N Sauropsida|reptiles and birds
+                          N Lepidosauria|tuatara, lizards and snakes
+                           S Sphenodon punctatus|tuatara|o
+                           N Squamata|lizards and snakes
+                            S Eublepharis macularius|leopard gecko|r
+                            N Episquamata|wall lizards, iguanas and snakes
+                             S Podarcis muralis|common wall lizard|r
+                             N Toxicofera|snakes, monitors and iguanas
+                              N Serpentes|snakes
+                               S Python bivittatus|Burmese python|r
+                               N Colubroides|rattlesnakes and cobras
+                                S Crotalus tigris|tiger rattlesnake|r
+                                S Pseudonaja textilis|eastern brown snake|r
+                              N Anguimorpha + Iguania|monitors, chameleons and anoles
+                               S Varanus komodoensis|Komodo dragon|r
+                               N Iguania|anoles and chameleons
+                                S Anolis carolinensis|green anole|r
+                                S Furcifer pardalis|panther chameleon|n
+                          N Archelosauria|turtles, crocodiles and birds
+                           N Testudines|turtles
+                            S Emydura macquarii|Macquarie turtle|r
+                            N Cryptodira|sea turtles and tortoises
+                             S Chelonia mydas|green sea turtle|r
+                             S Chelonoidis abingdonii|Galápagos tortoise|r
+                           N Archosauria|crocodiles and birds
+                            N Crocodylia|crocodilians
+                             S Alligator mississippiensis|American alligator|r
+                             S Crocodylus porosus|saltwater crocodile|r
+                            N Aves|birds
+                             N Palaeognathae|ostriches, emus and kiwis
+                              S Struthio camelus|ostrich|r
+                              N Emus + kiwis|emus and kiwis
+                               S Dromaius novaehollandiae|emu|r
+                               S Apteryx mantelli|North Island brown kiwi|r
+                             N Neognathae|most living birds
+                              N Galloanserae|ducks and chickens
+                               N Anatidae|ducks and swans
+                                S Anas platyrhynchos|mallard|r
+                                S Cygnus olor|mute swan|r
+                               N Phasianidae|chickens and turkeys
+                                S Gallus gallus|chicken|r
+                                S Meleagris gallopavo|turkey|r
+                              N? Neoaves|modern birds
+                               S Phoenicopterus ruber|American flamingo|n
+                               N Columbaves to songbirds|all other modern birds
+                                N Columbaves|pigeons and cuckoos
+                                 S Columba livia|rock pigeon|r
+                                 S Cuculus canorus|common cuckoo|r
+                                N Elementaves + Telluraves|water birds and core land birds
+                                 N Elementaves|hummingbirds, cranes and penguins
+                                  S Calypte anna|Anna's hummingbird|r
+                                  N Gruimorphae + Aequornithes|cranes, gulls and penguins
+                                   N Gruimorphae|cranes and gulls
+                                    S Grus americana|whooping crane|r
+                                    S Larus argentatus|herring gull|r
+                                   N Aequornithes|penguins and pelicans
+                                    S Aptenodytes forsteri|emperor penguin|r
+                                    S Pelecanus crispus|Dalmatian pelican|r
+                                 N Telluraves|core land birds
+                                  N Afroaves|eagles, owls and woodpeckers
+                                   N Eagles + owls|eagles and owls
+                                    S Aquila chrysaetos|golden eagle|r
+                                    S Tyto alba|barn owl|r
+                                   N Picocoraciae|hornbills, bee-eaters and woodpeckers
+                                    S Buceros rhinoceros|rhinoceros hornbill|r
+                                    N Bee-eaters + woodpeckers|bee-eaters and woodpeckers
+                                     S Merops nubicus|northern carmine bee-eater|r
+                                     S Dryobates pubescens|downy woodpecker|r
+                                  N Australaves|falcons, parrots and songbirds
+                                   S Falco peregrinus|peregrine falcon|r
+                                   N Psittacopasserae|parrots and songbirds
+                                    N Psittaciformes|parrots
+                                     S Strigops habroptila|kakapo|r
+                                     S Melopsittacus undulatus|budgerigar|r
+                                    N Passeriformes|songbirds
+                                     S Corvus brachyrhynchos|American crow|r
+                                     N Passerides|tits and finches
+                                      S Parus major|great tit|r
+                                      S Taeniopygia guttata|zebra finch|r
+     N? Diphoda|plants, algae and most protists
+      N Discoba|euglenids, trypanosomes and kin
+       S Naegleria gruberi|shape-shifting amoeboflagellate|r
+       N Euglenozoa|euglenids and trypanosomes
+        S Eutreptiella gymnastica|euglenid alga|t
+        S Trypanosoma brucei|sleeping-sickness parasite|r
+      N Diaphoretickes|plants, algae and SAR
+       N TSAR + Haptista|SAR and haptophytes
+        S Emiliania huxleyi|chalk-forming haptophyte|r
+        N SAR|diatoms, ciliates, forams and kin
+         N Rhizaria|forams and kin
+          S Plasmodiophora brassicae|clubroot parasite|n
+          S Reticulomyxa filosa|giant freshwater foram|n
+         N Halvaria|stramenopiles and alveolates
+          N Stramenopiles|diatoms, kelps and water moulds
+           S Phytophthora infestans|potato blight|r
+           N Ochrophyta|diatoms and brown algae
+            S Thalassiosira pseudonana|diatom|r
+            S Laminaria digitata|oarweed kelp|n
+          N Alveolata|ciliates, malaria parasites, dinoflagellates
+           S Paramecium tetraurelia|paramecium|r
+           N Myzozoa|dinoflagellates and apicomplexans
+            S Symbiodinium microadriaticum|coral-dwelling dinoflagellate|n
+            N Apicomplexa|malaria parasites and kin
+             S Plasmodium falciparum|malaria parasite|r
+             S Toxoplasma gondii|toxoplasma|r
+       N Archaeplastida + Cryptista|plants, red algae and cryptophytes
+        S Guillardia theta|cryptophyte alga|r
+        N Archaeplastida|plants and red algae
+         N Rhodophyta|red algae
+          S Cyanidioschyzon merolae|hot-spring red alga|r
+          S Chondrus crispus|Irish moss|r
+         N Glaucophyta + Viridiplantae|glaucophytes and green plants
+          S Gloeochaete wittrockiana|glaucophyte alga|t
+          N Viridiplantae|green plants
+           N Chlorophyta|green algae
+            S Ostreococcus tauri|smallest free-living eukaryote|r
+            N Core chlorophytes|core green algae
+             S Caulerpa racemosa|sea grapes alga|n
+             N Volvocales|chlamydomonas and volvox
+              S Chlamydomonas reinhardtii|two-flagellum green alga|r
+              S Volvox carteri|volvox|r
+           N Streptophyta|land plants and their algal kin
+            S Klebsormidium nitens|filamentous soil alga|n
+            N Phragmoplastophyta|stoneworts, desmids and land plants
+             S Chara braunii|stonewort|n
+             N Anydrophyta|desmids and land plants
+              S Closterium sp. NIES-68|crescent desmid|n
+              N Embryophyta|land plants
+               N Bryophytes|mosses, liverworts and hornworts
+                S Anthoceros agrestis|field hornwort|o
+                N Setaphyta|liverworts and mosses
+                 S Marchantia polymorpha|common liverwort|n
+                 S Physcomitrium patens|spreading earthmoss|r
+               N Tracheophyta|vascular plants
+                N Lycopodiopsida|clubmosses and spikemosses
+                 S Diphasiastrum complanatum|groundcedar clubmoss|n
+                 S Selaginella moellendorffii|spikemoss|r
+                N Euphyllophyta|ferns and seed plants
+                 N Polypodiopsida|ferns and horsetails
+                  S Equisetum arvense|field horsetail|o
+                  N Leptosporangiate ferns|true ferns
+                   S Azolla caroliniana|mosquito fern|r
+                   S Adiantum capillus-veneris|maidenhair fern|r
+                 N Spermatophyta|seed plants
+                  N Acrogymnospermae|conifers, cycads and ginkgo
+                   N Cycads + Ginkgo|cycads and ginkgo
+                    S Cycas revoluta|sago cycad|o
+                    S Ginkgo biloba|ginkgo|o
+                   N Conifers + Gnetales|conifers and gnetophytes
+                    S Cryptomeria japonica|Japanese cedar|r
+                    N Pinaceae + Gnetales|pines and gnetophytes
+                     S Pinus sylvestris|Scots pine|n
+                     S Welwitschia mirabilis|welwitschia|o
+                  N Magnoliopsida|flowering plants
+                   S Amborella trichopoda|amborella|r
+                   N Nymphaeales to eudicots|water lilies and other flowers
+                    S Nymphaea colorata|blue water lily|r
+                    N Mesangiospermae|core flowering plants
+                     S Magnolia sinica|magnolia|r
+                     N Monocots + Eudicots|monocots and eudicots
+                      N Liliopsida|monocots
+                       S Phalaenopsis equestris|moth orchid|r
+                       N Commelinids|palms, bananas and grasses
+                        S Phoenix dactylifera|date palm|r
+                        N Zingiberales + Poales|bananas and grasses
+                         S Musa acuminata|banana|r
+                         N Poaceae|grasses
+                          S Zea mays|maize|r
+                          N BOP grasses|rice and wheat
+                           S Oryza sativa|rice|r
+                           S Triticum aestivum|bread wheat|r
+                      N eudicotyledons|eudicots
+                       S Papaver somniferum|opium poppy|r
+                       N Proteales to core eudicots|lotus and core eudicots
+                        S Nelumbo nucifera|sacred lotus|r
+                        N Core eudicots|roses, daisies and kin
+                         N Superasterids|cacti, tomatoes and sunflowers
+                          S Carnegiea gigantea|saguaro cactus|n
+                          N Asterids|tomatoes and sunflowers
+                           S Solanum lycopersicum|tomato|r
+                           S Helianthus annuus|sunflower|r
+                         N Superrosids|grapes, roses and cabbages
+                          S Vitis vinifera|grapevine|r
+                          N Rosids|beans, roses, oaks and cabbages
+                           N Malvids|thale cress and cacao
+                            S Arabidopsis thaliana|thale cress|r
+                            S Theobroma cacao|cacao|r
+                           N Fabids|beans, roses and oaks
+                            S Glycine max|soybean|r
+                            N Rosales + Fagales|roses and oaks
+                             S Rosa chinensis|China rose|r
+                             S Quercus robur|English oak|r
