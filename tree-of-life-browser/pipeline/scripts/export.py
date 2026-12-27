@@ -134,6 +134,7 @@ if not seq: # without the alignment, keep the identities of the last export (sam
 for rk,name,(a,b),col in js('work/ics.json'):
     if name.startswith('International'): continue
     ics.append([rk,name,a,b,col])
+if os.path.exists(R+'work/compare.json'): fit['pub']=js('work/compare.json') # agreement with published trees, from compare.py
 out={'nodes':nodes,'sp':sp,'src':src,'deb':deb,'ics':ics,'ev':js('work/events.json'),'idn':base64.b64encode(idn[iu].astype('<u2').tobytes()).decode(),'fit':fit,'lay':lay}
 os.makedirs(R+'work/out',exist_ok=True); json.dump(out,open(R+'work/out/data.json','w'),ensure_ascii=False,separators=(',',':')); print('data KB',os.path.getsize(R+'work/out/data.json')//1000,'sources',len(src),'groups',np.bincount([g[i] for i in SP],minlength=9).tolist(),'interpolated',sum(o.get('m')=='i' for o in nodes),'adjusted',[o['n'] for o in nodes if o.get('m')=='a'])
 z=lambda a,b: idn[SP.index(nm[a]),SP.index(nm[b])]/100

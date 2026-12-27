@@ -89,7 +89,7 @@ svg .fill{fill:currentColor}
 h2{font:800 24px/1.12 var(--sans);margin:0;letter-spacing:-.005em;text-wrap:balance}
 .sub{margin:2px 0 0;color:var(--mist);font-size:16px;line-height:1.25}
 h3{font:700 18px/1.25 var(--sans);margin:22px 0 8px}
-#body p{margin:0 0 10px}
+:where(#body) p{margin:0 0 10px}
 .crumbs{display:flex;flex-wrap:wrap;gap:0 4px;margin:4px 0 6px;font-size:15px;color:var(--mist)}
 .crumbs button{min-height:32px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
 .crumbs button::after{content:"\2009\203A";display:inline-block;text-decoration:none;margin-left:3px;color:var(--mist)}
