@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6.5" android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M44,47 L40.5,33.500 A5.500,5.500 0,0 1,45.800 26.500 L62.200,26.500 A5.500,5.500 0,0 1,67.500 33.500 L64,47" />
+    <!-- body with the tally cut out, so it also works as a one-colour icon -->
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M54,41 A20.500,20.500 0,1 1,54 82 A20.500,20.500 0,1 1,54 41 Z" />
+    <path android:strokeColor="#FF175A4A" android:strokeWidth="2.800" android:strokeLineCap="round"
+        android:pathData="M45,54 L45,69 M51,54 L51,69 M57,54 L57,69 M63,54 L63,69 M40.500,66 L67.500,57" />
+</vector>

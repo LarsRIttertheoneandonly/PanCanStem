@@ -1,0 +1,180 @@
+package app.repcounter.home;
+
+import android.app.Notification;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.ServiceInfo;
+import android.graphics.drawable.Icon;
+import android.media.AudioAttributes;
+import android.media.AudioFocusRequest;
+import android.media.AudioManager;
+import android.media.MediaPlayer;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Handler;
+import android.os.IBinder;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.provider.Settings;
+import android.util.Log;
+import java.io.IOException;
+
+/** Rings: sound on the alarm volume, vibration, and a notification that opens AlarmActivity on a locked phone. */
+public final class AlarmService extends Service {
+    private static final int RINGING = 1, MISSED = 2;
+    private static final String CHANNEL = "alarm", CHANNEL_MISSED = "missed";
+    private static final long RING_MS = 3 * 60_000;
+    private static final AudioAttributes ALARM = new AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
+
+    static volatile boolean ringing;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final AudioFocusRequest focus =
+            new AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(ALARM).build();
+    private MediaPlayer player;
+    private PowerManager.WakeLock wake;
+
+    static void start(Context c) {
+        try {
+            c.startForegroundService(new Intent(c, AlarmService.class));
+        } catch (IllegalStateException e) {
+            // Only when the user has taken away the permission for exact alarms. The app shows a warning about that.
+            Log.w("RepCounter", "Alarm service refused", e);
+            c.getSystemService(NotificationManager.class).notify(RINGING, notification(c, false));
+        }
+    }
+
+    static void stop(Context c) {
+        c.stopService(new Intent(c, AlarmService.class));
+        c.getSystemService(NotificationManager.class).cancel(RINGING);
+    }
+
+    @Override public int onStartCommand(Intent intent, int flags, int id) {
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(RINGING, notification(this, true), ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED);
+        } else {
+            startForeground(RINGING, notification(this, true));
+        }
+        getSystemService(NotificationManager.class).cancel(MISSED);
+        Alarms.cancelSnooze(this);
+        if (!ringing) {
+            ringing = true;
+            wake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RepCounter:alarm");
+            wake.acquire(RING_MS + 10_000);
+            ring();
+        }
+        handler.removeCallbacksAndMessages(null);
+        handler.postDelayed(this::giveUp, RING_MS);
+        return START_NOT_STICKY;
+    }
+
+    private void ring() {
+        AudioManager audio = getSystemService(AudioManager.class);
+        int mode = audio.getMode();
+        boolean inCall = mode == AudioManager.MODE_IN_CALL || mode == AudioManager.MODE_IN_COMMUNICATION;
+        if (!inCall) {
+            audio.requestAudioFocus(focus);
+            // The alarm sound chosen in the phone's settings, or the app's own if that one cannot be played.
+            if (!play(Settings.System.DEFAULT_ALARM_ALERT_URI)) {
+                play(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.alarm));
+            }
+        }
+        getSystemService(Vibrator.class).vibrate(VibrationEffect.createWaveform(new long[] {0, 700, 500}, 0), ALARM);
+    }
+
+    private boolean play(Uri sound) {
+        MediaPlayer p = new MediaPlayer();
+        try {
+            p.setAudioAttributes(ALARM);
+            p.setDataSource(this, sound);
+            p.setLooping(true);
+            p.prepare();
+            p.start();
+            player = p;
+            return true;
+        } catch (IOException | RuntimeException e) {
+            Log.w("RepCounter", "Cannot play " + sound, e);
+            p.release();
+            return false;
+        }
+    }
+
+    /** Nobody answered: go quiet and leave a normal notification. */
+    private void giveUp() {
+        String[] w = Alarms.todaysWorkout(this);
+        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        getSystemService(NotificationManager.class).notify(MISSED, new Notification.Builder(this, CHANNEL_MISSED)
+                .setSmallIcon(R.drawable.ic_stat)
+                .setColor(getColor(R.color.work))
+                .setContentTitle(getString(R.string.missed))
+                .setContentText(w == null ? getString(R.string.missed_any) : getString(R.string.missed_text, w[0]))
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build());
+        stopSelf();
+    }
+
+    @Override public void onDestroy() {
+        ringing = false;
+        handler.removeCallbacksAndMessages(null);
+        if (player != null) player.release();
+        getSystemService(Vibrator.class).cancel();
+        getSystemService(AudioManager.class).abandonAudioFocusRequest(focus);
+        if (wake != null && wake.isHeld()) wake.release();
+        AlarmActivity.close();
+    }
+
+    @Override public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    private static void channels(Context c) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        NotificationChannel alarm = new NotificationChannel(CHANNEL, c.getString(R.string.channel_alarm), NotificationManager.IMPORTANCE_HIGH);
+        alarm.setSound(null, null); // the service plays the sound itself, on the alarm volume
+        alarm.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        nm.createNotificationChannel(alarm);
+        nm.createNotificationChannel(new NotificationChannel(CHANNEL_MISSED, c.getString(R.string.channel_missed), NotificationManager.IMPORTANCE_LOW));
+    }
+
+    static boolean allowed(Context c) {
+        channels(c);
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        return nm.areNotificationsEnabled() && nm.getNotificationChannel(CHANNEL).getImportance() >= NotificationManager.IMPORTANCE_HIGH;
+    }
+
+    private static Notification notification(Context c, boolean ringing) {
+        channels(c);
+        String[] w = Alarms.todaysWorkout(c);
+        PendingIntent screen = PendingIntent.getActivity(c, 0,
+                new Intent(c, AlarmActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_USER_ACTION),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent start = PendingIntent.getActivity(c, 1, MainActivity.startIntent(c), PendingIntent.FLAG_IMMUTABLE);
+        Notification.Builder b = new Notification.Builder(c, CHANNEL)
+                .setSmallIcon(R.drawable.ic_stat)
+                .setColor(c.getColor(R.color.work))
+                .setContentTitle(w == null ? c.getString(R.string.time_to_train) : c.getString(R.string.time_to_train_name, w[0]))
+                .setContentText(w == null ? c.getString(R.string.twenty) : c.getString(R.string.twenty_focus, w[1]))
+                .setCategory(Notification.CATEGORY_ALARM)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setOngoing(true)
+                .setContentIntent(ringing ? screen : start)
+                .addAction(action(c, R.string.start, start))
+                .addAction(action(c, R.string.snooze, Alarms.broadcast(c, Alarms.SNOOZE)))
+                .addAction(action(c, R.string.not_now, Alarms.broadcast(c, Alarms.DISMISS)));
+        if (ringing) b.setFullScreenIntent(screen, true);
+        if (Build.VERSION.SDK_INT >= 31) b.setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE);
+        return b.build();
+    }
+
+    private static Notification.Action action(Context c, int text, PendingIntent does) {
+        return new Notification.Action.Builder((Icon) null, c.getString(text), does).build();
+    }
+}

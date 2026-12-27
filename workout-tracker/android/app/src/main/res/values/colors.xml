@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Same values as in assets/style.css -->
+    <color name="bg">#F2F4F3</color>
+    <color name="accent">#1F6F5C</color>
+    <color name="work">#175A4A</color>
+    <color name="white">#FFFFFF</color>
+    <color name="white_soft">#33FFFFFF</color>
+    <color name="ink">#0F4336</color>
+</resources>

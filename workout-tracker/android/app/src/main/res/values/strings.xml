@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rep Counter</string>
+    <string name="channel_alarm">Workout alarm</string>
+    <string name="channel_missed">Missed workout alarm</string>
+    <string name="time_to_train">Time to train</string>
+    <string name="time_to_train_name">Time to train: %1$s</string>
+    <string name="twenty">20 minutes</string>
+    <string name="twenty_focus">20 minutes, %1$s</string>
+    <string name="start">Start workout</string>
+    <string name="snooze">Snooze 10 min</string>
+    <string name="not_now">Not now</string>
+    <string name="missed">You missed your workout alarm</string>
+    <string name="missed_text">%1$s is still waiting. It takes 20 minutes.</string>
+    <string name="missed_any">There is still time for 20 minutes.</string>
+</resources>
