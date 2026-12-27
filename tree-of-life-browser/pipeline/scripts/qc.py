@@ -1,6 +1,6 @@
 """write per-gene FASTA, quick FAMSA alignment, find misfit sequences and misfit genes"""
 import json,os,sys,pickle,subprocess,collections,numpy as np,multiprocessing as mp,statistics
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import orth2 as o
+R='@WORK@/'; sys.path.insert(0,R+'src'); import orth2 as o
 A=R+'work/aln/'; os.makedirs(A,exist_ok=True); B=R+'mm/envs/phy/bin/'; AA='ACDEFGHIKLMNPQRSTVWY'; code=np.full(256,20,np.uint8)
 for i,c in enumerate(AA): code[ord(c)]=i
 def readfa(f):

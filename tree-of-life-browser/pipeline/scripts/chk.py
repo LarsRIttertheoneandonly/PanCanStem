@@ -1,6 +1,6 @@
-import sys,struct; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+import sys,struct; sys.path.insert(0,'@WORK@/src')
 import tax,rsidx,numpy as np
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 n=tax.names(); par=tax.parents()
 byname={}
 for t,(s,c) in n.items(): byname.setdefault(s.lower(),t)

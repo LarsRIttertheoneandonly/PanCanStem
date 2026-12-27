@@ -164,7 +164,7 @@ N LUCA|all living things
                               N Blattodea|cockroaches and termites
                                S Periplaneta americana|American cockroach|r
                                S Zootermopsis nevadensis|dampwood termite|r
-                            N Eumetabola|bugs and metamorphosing insects
+                            N Eumetabola|bugs and insects with a pupa
                              N Acercaria|lice, thrips and true bugs
                               S Pediculus humanus|human louse|r
                               N Condylognatha|thrips and true bugs
@@ -172,7 +172,7 @@ N LUCA|all living things
                                N Hemiptera|true bugs
                                 S Acyrthosiphon pisum|pea aphid|r
                                 S Halyomorpha halys|marmorated stink bug|r
-                             N Holometabola|insects with metamorphosis
+                             N Holometabola|insects with a pupa
                               N Hymenoptera|wasps, bees and ants
                                S Nasonia vitripennis|jewel wasp|r
                                N Aculeata|stinging wasps, bees and ants

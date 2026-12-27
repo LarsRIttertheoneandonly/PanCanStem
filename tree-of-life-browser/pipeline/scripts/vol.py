@@ -1,5 +1,5 @@
 import struct,numpy as np,glob
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 def readpin(path):
     f=open(path,'rb'); b=f.read(4096)
     p=0

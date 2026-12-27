@@ -1,5 +1,5 @@
 import pickle,numpy as np
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 o=pickle.load(open(R+'work/chron.pkl','rb'))
 T=o['trees']
 def get(d,*ks):

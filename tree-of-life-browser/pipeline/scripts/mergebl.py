@@ -1,5 +1,5 @@
 """final branch lengths: nuclear tree (311 species) + six species placed with chloroplast/mitochondrial lengths rescaled to the nuclear scale"""
-import sys,re,json,pickle,os,numpy as np; R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree
+import sys,re,json,pickle,os,numpy as np; R='@WORK@/'; sys.path.insert(0,R+'src'); import stree
 sys.setrecursionlimit(9000); N=stree.load(); n=len(N); SPI=[x['id'] for x in N if x['sp']]; PA=[x['p'] for x in N]
 W=R+'work/ml2/'
 def parse(f):
@@ -52,7 +52,7 @@ def merge(nucf,orgs,ages):
             T=[t for t in LS[p] if t in A and t in a]; on=lambda k:o[k][0]/max(1,sum(1 for q in o if o[q][1]==o[k][1])); rho=np.mean([path(t,lambda k:L[k]) for t in T])/np.mean([path(t,on) for t in T]); L[i]=o[i][0]*rho; info.append((N[i]['n'],round(float(L[i]),3),'ratio',round(float(rho),2),'from',N[p]['n'],len(T)))
     return L,info
 if __name__=='__main__':
-    D,F=pickle.load(open(R+'work/dates.pkl','rb')); f=lambda x:W+x+'.raxml.bestTree'; out={}
+    D,F=stree.rd('dates'); f=lambda x:W+x+'.raxml.bestTree'; out={}
     for k in ('nuc','half0','half1'):
         if not os.path.exists(f(k)): print('waiting for',k); continue
         L,info=merge(f(k),[f('plastid'),f('mito')],F); out[k]=[float(x) for x in L[1:]]

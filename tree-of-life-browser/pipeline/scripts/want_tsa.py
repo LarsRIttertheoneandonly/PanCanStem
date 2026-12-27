@@ -1,7 +1,7 @@
 import json,struct,os,sys,numpy as np,subprocess
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+sys.path.insert(0,'@WORK@/src')
 from want_nr import rng
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 m=json.load(open(R+'work/manifest.json'))['tsa_nr']; vols=sorted({f.split('tsa_nr.')[1].split('.')[0] for f in m['files'] if f.endswith('.pin')}); print('volumes',vols)
 def nseq(v):
     b=rng(f'tsa_nr.{v}.pin',0,4096); p=0

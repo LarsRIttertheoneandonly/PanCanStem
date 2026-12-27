@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+import sys; sys.path.insert(0,'@WORK@/src')
 from chk import *
 import pickle,os
 # counts for every taxid having refseq protein

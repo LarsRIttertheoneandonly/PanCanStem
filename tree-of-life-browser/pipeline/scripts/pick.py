@@ -1,6 +1,6 @@
-import sys,pickle,json; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+import sys,pickle,json; sys.path.insert(0,'@WORK@/src')
 import tq,stree,struct,lmdb,numpy as np
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 RS=pickle.load(open(R+'work/rs_counts.pkl','rb')); NR={k:v[0] for k,v in pickle.load(open(R+'work/nr_counts.pkl','rb')).items()}
 env=lmdb.open(R+'dl/tsaidx/tsa_nr.ptf',subdir=False,readonly=True,lock=False,max_dbs=8,map_size=1<<34); h=env.open_db(b'taxid2offset',create=False)
 pto=np.fromfile(R+'dl/tsaidx/tsa_nr.pto',dtype='<i4'); TS={}

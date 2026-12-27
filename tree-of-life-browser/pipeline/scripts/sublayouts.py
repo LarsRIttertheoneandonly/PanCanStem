@@ -2,7 +2,7 @@
 The group's own fork sits in the centre; branch lengths are exact; only the angles are free. Each fork divides its wedge between its two children, so
 branches cannot cross. The divisions are then tuned so that straight distances on the map (tip to tip, and fork to tip) come close to the genetic ones."""
 import sys,json,math,numpy as np,time; from multiprocessing import Pool
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import layout as Y; from wedge import setup,N,CH0,LAST,n0
+R='@WORK@/'; sys.path.insert(0,R+'src'); import layout as Y; from wedge import setup,N,CH0,LAST,n0
 W=lambda v:(v+math.pi)%(2*math.pi)-math.pi
 _u=(np.arange(200)+.5)/200; _s=np.clip(_u/.45,0,1); _s=1-_s*_s*(3-2*_s)
 def chordang(x): return math.atan2(float(np.sin(x*_s).mean()),float(np.cos(x*_s).mean()))

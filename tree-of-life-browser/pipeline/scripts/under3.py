@@ -1,6 +1,6 @@
-import sys,pickle; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+import sys,pickle; sys.path.insert(0,'@WORK@/src')
 import tq
-C=pickle.load(open('/tmp/claude-0/s/406107989777/scratchpad/work/nr_counts.pkl','rb'))
+C=pickle.load(open('@WORK@/work/nr_counts.pkl','rb'))
 mn=int(sys.argv[1])
 for g in sys.argv[2:]:
     t=tq.tid(g)

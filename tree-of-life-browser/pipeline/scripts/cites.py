@@ -1,7 +1,7 @@
 """short citation + DOI for every dating source actually used -> work/cites.json"""
 import pickle,re,json,collections,sys
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import chron,dates
-D,F=pickle.load(open(R+'work/dates.pkl','rb')); T=chron.load(); use=collections.Counter(x[0] for d in D.values() if d for x in d['src'])
+R='@WORK@/'; sys.path.insert(0,R+'src'); import chron,dates,stree
+D,F=stree.rd('dates'); T=chron.load(); use=collections.Counter(x[0] for d in D.values() if d for x in d['src'])
 def fix(s):
     for e in ('latin1','cp1252'):
         try: return s.encode(e).decode('utf8')

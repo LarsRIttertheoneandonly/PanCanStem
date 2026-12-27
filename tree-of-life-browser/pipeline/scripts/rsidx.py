@@ -1,5 +1,5 @@
 import lmdb, struct, numpy as np, sys
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 env=lmdb.open(R+'dl/rsidx/refseq_protein.ptf',subdir=False,readonly=True,lock=False,max_dbs=8,map_size=1<<34)
 def dbs():
     with env.begin() as t: return [bytes(k) for k,_ in t.cursor()][:8]

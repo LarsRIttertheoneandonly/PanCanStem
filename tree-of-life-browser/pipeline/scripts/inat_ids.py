@@ -1,6 +1,6 @@
 import gzip,sys,collections,json
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src'); from stree import load
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+sys.path.insert(0,'@WORK@/src'); from stree import load
+R='@WORK@/'
 sp=[t['n'] for t in load() if t['sp']]
 syn={'Ustilago maydis':'Mycosarcoma maydis','Chelonoidis abingdonii':'Chelonoidis niger','Strigops habroptila':'Strigops habroptilus'}
 rel={'Nymphaea colorata':['Nymphaea'],'Penicillium rubens':['Penicillium'],'Paramacrobiotus metropolitanus':['Paramacrobiotus','Macrobiotidae','Tardigrada'],'Acanthamoeba castellanii':['Acanthamoeba'],'Rhizophagus irregularis':['Glomeromycota','Glomeromycetes'],'Trypanosoma brucei':['Trypanosoma'],'Symbiodinium microadriaticum':['Symbiodiniaceae','Symbiodinium'],'Klebsormidium nitens':['Klebsormidium'],'Closterium sp. NIES-68':['Closterium'],'Streptomyces coelicolor':['Streptomyces'],'Thermus aquaticus':['Thermus'],'Borreliella burgdorferi':['Borreliella','Borrelia'],'Naegleria gruberi':['Naegleria'],'Ostreococcus tauri':['Ostreococcus','Mamiellophyceae'],'Prochlorococcus marinus':['Prochlorococcus'],'Gemmata obscuriglobus':['Planctomycetota','Planctomycetes'],'Thermococcus kodakarensis':['Thermococcus'],'Nitrosopumilus maritimus':['Nitrosopumilus'],'Bacteroides thetaiotaomicron':['Bacteroides'],'Myxococcus xanthus':['Myxococcus','Myxococcota'],'Halobacterium salinarum':['Halobacteria']}

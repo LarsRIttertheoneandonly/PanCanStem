@@ -1,5 +1,5 @@
 import struct, sqlite3, numpy as np, pickle, os
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 def names():
     p=R+'work/names.pkl'
     if os.path.exists(p): return pickle.load(open(p,'rb'))

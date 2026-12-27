@@ -1,5 +1,5 @@
 import lmdb,struct,numpy as np,pickle,sys
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 env=lmdb.open(R+'dl/nridx/nr.ptf',subdir=False,readonly=True,lock=False,max_dbs=8,map_size=1<<34)
 h=env.open_db(b'taxid2offset',create=False)
 ks=[];vs=[]

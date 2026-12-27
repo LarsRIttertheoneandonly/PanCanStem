@@ -1,7 +1,7 @@
-import sys,re,json,pickle,numpy as np,random; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+import sys,re,json,pickle,numpy as np,random; sys.path.insert(0,'@WORK@/src')
 import tq,stree,chron
 from ct import C
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 random.seed(1)
 N=stree.load(); P=json.load(open(R+'work/picked.json'))
 SP=[x['id'] for x in N if x['sp']]; bit={s:1<<i for i,s in enumerate(SP)}
@@ -82,6 +82,6 @@ if __name__=='__main__':
                 sa=set(ups[a]); m=next(z for z in ups[b] if z in sa); v.append(c.age[m])
             med=float(np.median(v)); agree=float(np.mean(np.abs(np.array(v)-med)<0.02*med+0.3))
             EST[x['id']].append(dict(t=i,age=med,agree=agree,na=len(A),nb=len(B)))
-    pickle.dump(EST,open(R+'work/est.pkl','wb'))
+    stree.wr('est',EST)
     print('dropped out-of-scope genus matches:',list(DROP.items())[:14],len(DROP))
     miss=[N[i]['n'] for i,e in EST.items() if not e]; print('forks with >=1 published estimate:',sum(1 for e in EST.values() if e),'of',len(EST)); print('missing:',miss)

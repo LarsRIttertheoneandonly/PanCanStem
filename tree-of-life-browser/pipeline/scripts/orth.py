@@ -1,7 +1,7 @@
 """choose one protein per species x gene from the diamond hits, then write per-gene fasta"""
 import json,collections,re,os,sys,glob
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src'); import stree
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+sys.path.insert(0,'@WORK@/src'); import stree
+R='@WORK@/'
 P=json.load(open(R+'work/picked.json')); N=stree.load(); sp=[x['n'] for x in N if x['sp']]
 tx={}
 for s in sp: tx[str(P[s]['taxid'])]=s

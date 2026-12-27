@@ -1,5 +1,5 @@
 """RAxML best tree -> branch length per node id (by leaf set); rooted on the branch between Bacteria and the rest"""
-import sys,re,json,pickle; R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree
+import sys,re,json,pickle; R='@WORK@/'; sys.path.insert(0,R+'src'); import stree
 sys.setrecursionlimit(9000)
 def read(f):
     N=stree.load(); SP=[x['id'] for x in N if x['sp']]; t=open(f).read().strip(); tok=re.findall(r"[(),;]|:[^(),;]+|[^(),:;]+",t); pos=0

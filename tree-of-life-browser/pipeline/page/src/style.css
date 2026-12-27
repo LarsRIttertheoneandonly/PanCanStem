@@ -130,7 +130,7 @@ h3{font:700 18px/1.25 var(--sans);margin:22px 0 8px}
 .legend button{display:flex;gap:9px;align-items:center;min-height:40px;width:100%;text-align:left;line-height:1.15}
 .legend i{width:13px;height:13px;border-radius:50%;background:var(--g);flex:none}
 .legend small{color:var(--mist);font-size:15px}
-.legend+.ask{margin-top:20px}
+.legend+.ask{margin-top:28px}
 #body{container-type:inline-size}
 @container (max-width:285px){.legend small{display:none}}
 .cmp{padding:12px 14px;border-radius:14px;background:var(--ink2)}

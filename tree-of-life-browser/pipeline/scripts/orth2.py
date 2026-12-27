@@ -1,9 +1,9 @@
 """consistent orthologue choice: for every gene x species keep all distinct candidate copies, then pick the copy
 that agrees best with the copies chosen in the nearest relatives (alignment-free k-mer similarity)"""
 import json,collections,os,sys,glob,pickle,numpy as np,scipy.sparse as ss,multiprocessing as mp
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree
+R='@WORK@/'; sys.path.insert(0,R+'src'); import stree
 P=json.load(open(R+'work/picked.json')); N=stree.load(); SP=[x['id'] for x in N if x['sp']]; sp=[N[i]['n'] for i in SP]; ix={s:j for j,s in enumerate(sp)}
-D,F=pickle.load(open(R+'work/dates.pkl','rb')); n=len(sp)
+D,F=stree.rd('dates'); n=len(sp)
 def age(i):
     while i not in F: i=N[i]['p']
     return F[i]

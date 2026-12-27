@@ -1,6 +1,6 @@
 """clean data sets: (1) nuclear genes, 311 species; (2) chloroplast proteins, land plants and algae; (3) mitochondrial proteins, vertebrates"""
 import json,os,sys,re,glob,pickle,subprocess,collections,numpy as np
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import orth2 as o,qc
+R='@WORK@/'; sys.path.insert(0,R+'src'); import orth2 as o,qc
 N=o.N; B=R+'mm/envs/phy/bin/'; W=R+'work/ml2/'; os.makedirs(W,exist_ok=True)
 ORG=['Sphenodon punctatus','Ginkgo biloba','Cycas revoluta','Welwitschia mirabilis','Equisetum arvense','Anthoceros agrestis']; OI={o.ix[s] for s in ORG}
 clean=lambda q:re.sub('[^ACDEFGHIKLMNPQRSTVWY-]','-',q)

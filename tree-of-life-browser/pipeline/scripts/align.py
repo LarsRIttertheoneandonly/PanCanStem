@@ -1,7 +1,7 @@
 """collect sequences per gene, align (MAFFT), trim (trimAl)"""
 import json,os,re,subprocess,sys,collections,statistics,concurrent.futures as cf
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src'); import stree
-R='/tmp/claude-0/s/406107989777/scratchpad/'; A=R+'work/aln/'; os.makedirs(A,exist_ok=True)
+sys.path.insert(0,'@WORK@/src'); import stree
+R='@WORK@/'; A=R+'work/aln/'; os.makedirs(A,exist_ok=True)
 N=stree.load(); sp=[x['n'] for x in N if x['sp']]; ix={s:i for i,s in enumerate(sp)}; P=json.load(open(R+'work/picked.json'))
 def seqs(need,files):
     """need: set of (taxid,acc)"""

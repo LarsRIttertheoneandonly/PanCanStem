@@ -1,5 +1,5 @@
 """quick look at several per-fork layouts from above"""
-import json,sys,math; from PIL import Image,ImageDraw; R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import sublayouts as S; import numpy as np
+import json,sys,math; from PIL import Image,ImageDraw; R='@WORK@/'; sys.path.insert(0,R+'src'); import sublayouts as S; import numpy as np
 from wedge import setup; import layout as Y
 F=[int(a) for a in sys.argv[2:]]; D=json.load(open(R+'work/out/data.json'))['nodes']; col=['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263','#a9b0a8']; W=420; im=Image.new('RGB',(W*4,W*((len(F)+3)//4)),'#10171a'); d=ImageDraw.Draw(im)
 for q,c in enumerate(F):

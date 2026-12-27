@@ -1,7 +1,7 @@
 """smallest NCBI taxon that holds all sampled species of a fork, next to the name used in the tree"""
 import sys,json,pickle
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree,tq
-N=stree.load(); P=json.load(open(R+'work/picked.json')); D,F=pickle.load(open(R+'work/dates.pkl','rb'))
+R='@WORK@/'; sys.path.insert(0,R+'src'); import stree,tq
+N=stree.load(); P=json.load(open(R+'work/picked.json')); D,F=stree.rd('dates')
 def sp(i): return [i] if N[i]['sp'] else [s for k in N[i]['k'] for s in sp(k)]
 L={i:tq.lin(P[N[i]['n']]['taxid']) for i in range(len(N)) if N[i]['sp']}
 def lca(i):

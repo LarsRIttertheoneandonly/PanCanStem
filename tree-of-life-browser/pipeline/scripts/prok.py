@@ -1,5 +1,5 @@
 import re,collections,subprocess,os,statistics,sys,concurrent.futures as cf,json
-R='/tmp/claude-0/s/406107989777/scratchpad/'; W=R+'work/pk/'; os.makedirs(W,exist_ok=True)
+R='@WORK@/'; W=R+'work/pk/'; os.makedirs(W,exist_ok=True)
 rp=lambda k:rf'(30S|50S) ribosomal protein (u?)({k})(e|P)?$'
 U={'rpsa':rp('S2'),'rps3':rp('S3'),'rps9':rp('S4'),'rps2':rp('S5'),'rps5':rp('S7'),'rps15a':rp('S8'),'rps16':rp('S9'),'rps20':rp('S10'),'rps14':rp('S11'),'rps23':rp('S12'),'rps18':rp('S13'),'rps13':rp('S15'),'rps11':rp('S17'),'rps15':rp('S19'),
 'rpl10a':rp('L1'),'rpl8':rp('L2'),'rpl3':rp('L3'),'rpl4':rp('L4'),'rpl11':rp('L5'),'rpl9':rp('L6'),'rplp0':rp('L10')+r'|acidic ribosomal protein P0$','rpl12':rp('L11'),'rpl13a':rp('L13'),'RPL23':rp('L14'),'rpl27a':rp('L15'),'rpl10':rp('L16|L10e'),'rpl5':rp('L18'),'rpl17':rp('L22'),'rpl26':rp('L24'),'rpl35':rp('L29'),'rpl7':rp('L30'),

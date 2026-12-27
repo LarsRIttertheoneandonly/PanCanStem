@@ -1,5 +1,5 @@
 """chronogram helpers: node ages, newick-ish printing"""
-import sys,numpy as np; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+import sys,numpy as np; sys.path.insert(0,'@WORK@/src')
 import chron
 L=chron.load()
 class C:

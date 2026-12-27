@@ -1,5 +1,5 @@
 import glob,os,re,collections
-R='/tmp/claude-0/s/406107989777/scratchpad/'; G=R+'dl/supp/PMC7994803/x5/genes/'
+R='@WORK@/'; G=R+'dl/supp/PMC7994803/x5/genes/'
 def fa(p):
     h=None;s=[]
     for l in open(p,errors='replace'):

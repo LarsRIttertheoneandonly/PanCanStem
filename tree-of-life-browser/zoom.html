@@ -66,6 +66,7 @@ ul.apo li:before{content:"✓";position:absolute;left:2px;color:var(--accent);fo
   </div>
   <div class="seg"><button data-mode="tree" class="on">Decision tree</button><button data-mode="frac">Fractal tree</button></div>
   <button id="home" title="Back to the root of life">⌂</button>
+  <a href="tree-3d.html" style="color:var(--accent);font-weight:600">3D time tree</a>
   <label class="opt"><input id="hide" type="checkbox" checked> hide extinct</label>
 </header>
 <div id="zoomctl"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">−</button></div>
@@ -305,7 +306,7 @@ const walkK = (nd, f) => { f(nd); nd.kids.forEach(c => walkK(c, f)); }; // displ
 /* ================= Divergence ages (genomic distance) =================
    Age = millions of years since the group's living members last shared an ancestor (crown age).
    Under a molecular clock this is proportional to the genomic distance between its members.
-   Major groups: approximate published estimates (TimeTree-style medians; deep ones are uncertain).
+   Major groups: rough values typed in without a source. tree-3d.html has ages from published studies.
    Groups loaded live from Open Tree: rough estimate from taxonomic rank (Open Tree has no dates). */
 const AGES = {Life:4200,'Bacteria':3500,'Archaea + Eukaryota':3700,Archaea:3500,Eukaryota:1800,Amorphea:1500,Amoebozoa:1100,Opisthokonta:1300,
  Fungi:1000,Choanozoa:950,Choanoflagellata:800,Metazoa:750,Ctenophora:350,Myriazoa:730,Porifera:650,ParaHoxozoa:700,Placozoa:200,Cnidaria:600,
@@ -812,7 +813,7 @@ function showPanel(nd, fresh) {
   const k = nd.kids, vis = nd.vis || [];
   let h = `<div class="crumbs">${crumbs || 'Root'}</div><h2>${isExt(nd.flags) ? '† ' : ''}${esc(nd.name)}</h2>
     <div class="muted">${nd.common ? esc(nd.common) + ' · ' : ''}<span class="chip">${esc(nd.virtual ? 'decision step' : nd.rank || (nd.cur ? 'clade' : 'no rank'))}</span>${isExt(nd.flags) ? ' <span class="chip x">extinct</span>' : ''}</div>`;
-  if (!nd.virtual) h += `<p class="small muted">⏱ Members diverged about <b>${fmtAge(ageOf(nd))} years ago</b> ${nd.ageSrc === 'dated' ? '(approximate published estimate)' : '(rough estimate from taxonomic rank; Open Tree has no dates here)'}</p>`;
+  if (!nd.virtual) h += `<p class="small muted">⏱ Members diverged about <b>${fmtAge(ageOf(nd))} years ago</b> ${nd.ageSrc === 'dated' ? '(rough value without a source; the <a href="tree-3d.html">3D time tree</a> has ages from published studies)' : '(rough estimate from taxonomic rank; Open Tree has no dates here)'}</p>`;
   if (nd.apo.length) h += `<h3>Defining traits (apomorphies)</h3><ul class="apo">${nd.apo.map(a => `<li>${esc(a)}</li>`).join('')}</ul>`;
   else if (!nd.cur && !nd.virtual) h += `<p class="muted small">No trait data here: traits are curated for the major branches. Deeper groups come live from Open Tree of Life.</p>`;
   if (nd.note) h += `<p class="note">ℹ️ ${esc(nd.note)}</p>`;

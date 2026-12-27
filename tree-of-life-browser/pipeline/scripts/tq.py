@@ -4,7 +4,7 @@ for m in ('ncbi_refseq_accession_db','ncbi_refseq_accession_lengths','ncbi_refse
     x=types.ModuleType(m); x.db='/dev/null'; sys.modules.setdefault(m,x)
 import taxoniq
 from functools import lru_cache
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+sys.path.insert(0,'@WORK@/src')
 import tax
 PAR=tax.parents()
 T=taxoniq.Taxon

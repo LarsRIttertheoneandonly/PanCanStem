@@ -1,5 +1,5 @@
 import json,os,sys,pickle,numpy as np,collections
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import orth2 as o,qc
+R='@WORK@/'; sys.path.insert(0,R+'src'); import orth2 as o,qc
 G,ref,r,z,cor,Ls=pickle.load(open(R+'work/qc2.pkl','rb')); K=set(json.load(open(R+'work/prok_sel.json'))); bad=z>1.9
 rare={'Welwitschia mirabilis','Equisetum arvense','Euperipatoides rowelli','Anthoceros agrestis','Cycas revoluta','Ginkgo biloba'}
 sc=[]

@@ -1,6 +1,6 @@
 """final square tiles (tighter crops where needed), drawings, five 2048 px atlases and the large pictures"""
 from PIL import Image,ImageOps; import json,os,sys
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree
+R='@WORK@/'; sys.path.insert(0,R+'src'); import stree
 N=stree.load(); SP=[x['n'] for x in N if x['sp']]; pf=json.load(open(R+'work/photo_final.json')); os.makedirs(R+'work/out/photos',exist_ok=True)
 CROP={'Sarcophilus harrisii':(183/320,103/213,.42),'Canis lupus':(186/320,116/233,.42),'Ischnura elegans':(158/320,130/298,.66),'Tupaia belangeri':(186/320,123/240,.53)}
 fn=lambda s:s.replace(' ','_').replace('.','')

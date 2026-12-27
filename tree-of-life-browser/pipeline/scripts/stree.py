@@ -1,5 +1,6 @@
 """parse tree.txt -> nodes with ids; checks bifurcation"""
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+import re
+R='@WORK@/'
 def load(p=R+'src/tree.txt'):
     nodes=[];st=[]
     for ln in open(p):
@@ -12,6 +13,10 @@ def load(p=R+'src/tree.txt'):
             assert st[-1]['d']==d-1,ln; nd['p']=st[-1]['id']; st[-1]['k'].append(nd['id'])
         nodes.append(nd); st.append(nd)
     return nodes
+def rd(name): # tables of ages: work/<name>.json, fork numbers are the keys
+    import json; j=json.load(open(R+'work/'+name+'.json')); f=lambda d:{int(k):v for k,v in d.items()}; return tuple(map(f,j)) if isinstance(j,list) else f(j)
+def wr(name,x):
+    import json; t=json.dumps(x,default=float,ensure_ascii=False,separators=(',',':')); open(R+'work/'+name+'.json','w').write(re.sub(r'("\d+":[\[{])',r'\n\1',t)+'\n')
 if __name__=='__main__':
     N=load(); sp=[x for x in N if x['sp']]; print('species',len(sp),'forks',len(N)-len(sp))
     for x in N:

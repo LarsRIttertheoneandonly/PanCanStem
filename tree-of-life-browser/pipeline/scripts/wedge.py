@@ -1,5 +1,5 @@
 """compare nested-wedge layouts: share of a fork's wedge given to each child ~ size**p"""
-import sys,json,math,numpy as np; R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import layout as Y
+import sys,json,math,numpy as np; R='@WORK@/'; sys.path.insert(0,R+'src'); import layout as Y
 N=Y.N; n0=Y.n; CH0=Y.CH; PA0=Y.PA; LAST=[0]*n0
 for i in range(n0-1,-1,-1): LAST[i]=LAST[CH0[i][-1]] if CH0[i] else i
 L0=np.maximum(np.array([0.]+json.load(open(R+'work/bl_final.json'))['nuc']),2e-5); W=lambda v:(v+math.pi)%(2*math.pi)-math.pi

@@ -1,8 +1,8 @@
 """final step of the dating: a fork must be older than the next one by at least 85% of the gap that studies dating both forks find
 between the two (needs two such studies; median of their log ratios). Without it, forks whose ages come from different studies get
-squeezed together, e.g. gibbons and great apes. `python3 gaps.py` writes work/dates.pkl; `python3 gaps.py cv` cross-validates."""
+squeezed together, e.g. gibbons and great apes. `python3 gaps.py` writes work/dates.json; `python3 gaps.py cv` cross-validates."""
 import sys,pickle,numpy as np
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); PHI,NEED=.85,2
+R='@WORK@/'; sys.path.insert(0,R+'src'); import stree; PHI,NEED=.85,2
 def fit(N,D,K,phi=PHI,need=NEED,floor=np.log(1.012),it=6000):
     """D: fork -> dict(age,w) or None; K: fork -> published estimates [(study,age,lo,hi,weight)]. Least weighted movement in log age (Dykstra)"""
     ids=[i for i in D if D[i]]; ix={i:j for j,i in enumerate(ids)}; y=np.array([np.log(D[i]['age']) for i in ids]); w=np.array([min(D[i]['w'],12) for i in ids]); C=[]
@@ -35,4 +35,4 @@ if __name__=='__main__':
     if sys.argv[1:]==['cv']: cv(F,K,0,1); cv(F,K,PHI,NEED); sys.exit()
     F1=fit(N,D0,K); sq=lambda G:sum(N[i]['p'] in G and G[N[i]['p']]/G[i]<1.02 for i in G); out=lambda G:[f"{nm(i)} {G[i]:.0f} ({D0[i]['lo']:.0f}-{D0[i]['hi']:.0f})" for i in G if D0[i] and not D0[i]['lo']*.99<=G[i]<=D0[i]['hi']*1.01]
     print('forks within 2% of their parent:',sq(F0),'->',sq(F1),'| outside their published range:',len(out(F0)),'->',len(out(F1)),out(F1))
-    pickle.dump((D0,F1),open(R+'work/dates.pkl','wb'))
+    stree.wr('dates',(D0,F1))

@@ -58,6 +58,7 @@ aside{display:flex;flex-direction:column;gap:14px}
   </div>
   <button id="back" title="Go up one level">⬆ Up</button>
   <button id="star" title="Save to favourites">☆ Save</button>
+  <a id="timelink" href="tree-3d.html" style="text-decoration:none"><button>⏳ 3D time tree</button></a>
   <a id="zoomlink" href="zoom.html" style="text-decoration:none"><button>🔍 Zoom tree</button></a>
 </header>
 <main>
@@ -124,6 +125,7 @@ async function show(id) {
   renderKids();
   renderLinks(t);
   $('zoomlink').href = 'zoom.html#ott=' + t.ott_id;
+  $('timelink').href = 'tree-3d.html#' + encodeURIComponent(t.name.toLowerCase().replace(/ /g, '-')); // opens the group if the 3D tree has it
   renderStar();
   loadWiki(t.name);
 }

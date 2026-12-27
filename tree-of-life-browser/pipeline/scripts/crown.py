@@ -1,8 +1,8 @@
 """does a named fork stand for the whole living group? compare, inside each published time tree, the age of the fork between my species
 with the age of the last common ancestor of ALL members of that NCBI taxon in the same tree"""
 import sys,pickle,re,json,numpy as np
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import ages as G,tq,dates; from ct import C
-N=G.N; E=pickle.load(open(R+'work/est.pkl','rb')); D,F=pickle.load(open(R+'work/dates.pkl','rb'))
+R='@WORK@/'; sys.path.insert(0,R+'src'); import ages as G,tq,dates,stree; from ct import C
+N=G.N; E=stree.rd('est'); D,F=stree.rd('dates')
 part,parts=int(sys.argv[1]),int(sys.argv[2]); want={}
 for x in N:
     if x['sp'] or not E.get(x['id']): continue

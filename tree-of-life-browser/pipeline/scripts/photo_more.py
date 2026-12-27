@@ -1,5 +1,5 @@
 import json,sys,os,random,collections,concurrent.futures as cf
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import io,contextlib
+R='@WORK@/'; sys.path.insert(0,R+'src'); import io,contextlib
 sys.argv=['x']
 with contextlib.redirect_stdout(io.StringIO()): import photo_cand as pc
 import photo_rank as pr

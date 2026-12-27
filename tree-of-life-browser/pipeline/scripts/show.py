@@ -1,4 +1,4 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src'); from dates import *
+import sys; sys.path.insert(0,'@WORK@/src'); from dates import *
 top=sys.argv[1]; stop=set(sys.argv[2].split(',')) if len(sys.argv)>2 else set()
 def go(i,d):
     x=N[i]

@@ -1,5 +1,5 @@
-import sys,json,struct,os,numpy as np,pickle; sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+import sys,json,struct,os,numpy as np,pickle; sys.path.insert(0,'@WORK@/src')
+R='@WORK@/'
 import tq,rsidx
 P=json.load(open(R+'work/picked.json'))
 RS=pickle.load(open(R+'work/rs_counts.pkl','rb'))

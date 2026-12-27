@@ -1,5 +1,5 @@
 import sys,json,struct,os,numpy as np,pickle,subprocess,concurrent.futures as cf
-R='/tmp/claude-0/s/406107989777/scratchpad/'; B='https://ncbi-blast-databases.s3.amazonaws.com/'+open(R+'work/blastdir').read().strip()+'/'
+R='@WORK@/'; B='https://ncbi-blast-databases.s3.amazonaws.com/'+open(R+'work/blastdir').read().strip()+'/'
 def rng(k,a,b): return subprocess.run(['curl','-s','--retry','5','-r',f'{a}-{b-1}',B+k],capture_output=True).stdout
 def nseq(v):
     b=rng(f'nr.{v:03d}.pin',0,4096); p=0

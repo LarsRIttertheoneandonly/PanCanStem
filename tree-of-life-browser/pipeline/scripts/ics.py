@@ -1,6 +1,6 @@
 """geological layers from the official ICS chart (dl/ics/chart.ttl, https://github.com/i-c-stratigraphy/chart) -> work/ics.json
 Every rank is checked: its layers must follow each other without a gap, and finer layers must fill their parent exactly."""
-import re,json; R='/tmp/claude-0/s/406107989777/scratchpad/'
+import re,json; R='@WORK@/'
 t=open(R+'dl/ics/chart.ttl').read(); V={}
 for b in re.split(r'\n(?=gtsd:[A-Za-z0-9]+\n)',t):
     m=re.match(r'gtsd:([A-Za-z0-9]+)\n',b); b=b.split('\n.\n')[0]  # a record ends with a lone full stop

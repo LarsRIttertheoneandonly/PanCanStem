@@ -1,7 +1,7 @@
 import sys,re,pickle,random,numpy as np,openpyxl
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src')
+sys.path.insert(0,'@WORK@/src')
 import ages,tq,stree; from ages import N,attach
-R='/tmp/claude-0/s/406107989777/scratchpad/'; G=R+'dl/gh/out/'
+R='@WORK@/'; G=R+'dl/gh/out/'
 sys.setrecursionlimit(100000)
 class NW:
     """newick -> par,age,tips; internal ids in preorder starting at ntip+1 (MCMCtree numbering)"""
@@ -71,7 +71,7 @@ if __name__=='__main__':
     print('order violations',sum(1 for c,p in U.par.items() if U.age[c]>U.age[p]))
     lab=[re.sub(r'_1$','',t).replace('_',' ') if t.endswith('_1') else None for t in U.tips]
     put(EST,1003,U,[' '.join(l.split()[:2]) if l else None for l in lab],lo,hi)
-    pickle.dump(EST,open(R+'work/est_extra.pkl','wb'))
+    stree.wr('est_extra',EST)
     for x in N:
         if x['sp']: continue
         e=[z for z in EST[x['id']] if z['t']==1003]

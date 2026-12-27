@@ -1,5 +1,5 @@
 import re,collections
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 L=[];h=None
 for l in open(R+'work/ref320.faa'):
     if l[0]=='>': h=l[1:].strip()

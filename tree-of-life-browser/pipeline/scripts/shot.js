@@ -1,6 +1,6 @@
 // node shot.js <w> <h> <dpr> <out> [js to run] ; opens the offline file and waits until it is still
 const {chromium}=require('playwright'); const [,,w,h,dpr,out,code]=process.argv;
 (async()=>{ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}); const c=await b.newContext({viewport:{width:+w,height:+h},deviceScaleFactor:+dpr,hasTouch:true}); const p=await c.newPage(); const log=[]; p.on('console',m=>['error','warning'].includes(m.type())&&log.push(m.text().slice(0,300))); p.on('pageerror',e=>log.push('PAGEERROR '+e.message+' '+(e.stack||'').split('\n')[1]));
-await p.goto('file:///tmp/claude-0/s/406107989777/scratchpad/work/out/tree-3d.html'); await p.waitForTimeout(500);
+await p.goto('file://@WORK@/work/out/tree-3d.html'); await p.waitForTimeout(500);
 const steps=(code||'').split(';;'); for(const s of steps){ if(s.trim()) await p.evaluate(s); for(let i=0;i<60;i++){ await p.waitForTimeout(150); if(!await p.evaluate('window.TOL?TOL.busy:false')) break; } }
 await p.waitForTimeout(250); await p.screenshot({path:out}); console.log(out.split('/').pop(), log.length?log.slice(0,5).join(' | '):'no errors', await p.evaluate('window.TOL?JSON.stringify({H:+TOL.cam.H.toFixed(1),k:+TOL.cam.k.toFixed(1),n:TOL.nInst(),labels:TOL.labels.size}):"no TOL"')); await b.close(); })()

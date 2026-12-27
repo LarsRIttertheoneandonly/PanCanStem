@@ -1,7 +1,7 @@
 """score candidates (sharp, centred subject, good exposure) and draw contact sheets"""
 import json,os,sys,numpy as np
 from PIL import Image,ImageDraw,ImageFont
-R='/tmp/claude-0/s/406107989777/scratchpad/'; D=R+'dl/inat/small/'
+R='@WORK@/'; D=R+'dl/inat/small/'
 cand=json.load(open(R+'work/photo_cand.json'))
 def crop(im,s):
     w,h=im.size; m=min(w,h); l=(w-m)//2; t=(h-m)//2; return im.crop((l,t,l+m,t+m)).resize((s,s),Image.LANCZOS)

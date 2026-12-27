@@ -1,6 +1,6 @@
 """22 schematic pictures for species without a usable open photo. Shapes follow textbook descriptions; sizes are not to scale."""
 import math,random,json,os
-R='/tmp/claude-0/s/406107989777/scratchpad/'; S={}
+R='@WORK@/'; S={}
 def P(pts,close=False): 
     d='M%.1f %.1f'%pts[0]; n=len(pts)
     for i in range(n if close else n-1):   # smooth curve through all points

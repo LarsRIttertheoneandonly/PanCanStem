@@ -16,7 +16,9 @@ os.makedirs(O+'/site',exist_ok=True); D=json.loads(data); one=lambda v:json.dump
 open(O+'/site/tree.json','w',encoding='utf-8').write('{\n'+',\n'.join(f'{one(k)}:'+('[\n'+',\n'.join(one(x) for x in v)+'\n]' if isinstance(v,list) else one(v)) for k,v in D.items())+'\n}\n'); assert json.loads(rd(O+'/site/tree.json'))==D
 js='try { const r = await fetch('+"'tree.json'"+'); if (!r.ok) throw r.status; window.TREE = await r.json(); } catch (e) { const p = document.createElement('+"'p'"+'); p.id = '+"'fail'"+'; p.textContent = '+"'The tree data did not load. Check the connection and reload the page.'"+'; document.body.append(p); throw e; }\n'+js; page=page.replace('<!--DATA-->\n<script>','<!--DATA-->\n<script type="module">')
 make(lambda p,w,s:f'data:font/woff2;base64,{b64(ff(p,w,s))}','<script>window.ATLAS = [0, 1, 2, 3, 4].map(i => `atlas${i}.webp`); window.PACK = 6;</script>',O+'/site/index.html')
-import shutil; shutil.rmtree(O+'/site/photos',ignore_errors=True); os.makedirs(O+'/site/photos'); F=[f'data:image/webp;base64,{b64(O+"/photos/"+s["f"]+".webp")}' for s in D['sp']]
-for i in range(0,len(F),6): open(f'{O}/site/photos/{i//6}.json','w').write('[\n'+',\n'.join(map(json.dumps,F[i:i+6]))+'\n]\n')
+import shutil
 for i in range(5): shutil.copy(f'{O}/atlas{i}.webp',O+'/site/')
+if not all(os.path.exists(f'{O}/photos/{s["f"]}.webp') for s in D['sp']): sys.exit('photo packs skipped: work/out/photos is incomplete (to update the claude.ai page, index.html and tree.json are enough)')
+shutil.rmtree(O+'/site/photos',ignore_errors=True); os.makedirs(O+'/site/photos'); F=[f'data:image/webp;base64,{b64(O+"/photos/"+s["f"]+".webp")}' for s in D['sp']]
+for i in range(0,len(F),6): open(f'{O}/site/photos/{i//6}.json','w').write('[\n'+',\n'.join(map(json.dumps,F[i:i+6]))+'\n]\n')
 print((len(F)+5)//6,'photo packs,',sum(os.path.getsize(f) for f in glob.glob(O+'/site/photos/*'))//10**6,'MB')

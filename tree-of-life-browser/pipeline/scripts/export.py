@@ -1,9 +1,9 @@
 """everything the page needs -> work/out/data.json"""
-import sys,json,pickle,re,base64,os,numpy as np; R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree,qc
+import sys,json,pickle,re,base64,os,numpy as np; R='@WORK@/'; sys.path.insert(0,R+'src'); import stree
 N=stree.load(); n=len(N); PA=[(-1 if x['p'] is None else x['p']) for x in N]; nm={x['n']:x['id'] for x in N}; SP=[x['id'] for x in N if x['sp']]; W=R+'work/ml2/'
 def anc(i):
     while i!=-1: yield i; i=PA[i]
-D,F=pickle.load(open(R+'work/dates.pkl','rb')); CI=json.load(open(R+'work/cites.json'))
+D,F=stree.rd('dates'); CI=json.load(open(R+'work/cites.json'))
 BL=json.load(open(R+'work/bl_final.json')) if os.path.exists(R+'work/bl_final.json') else {}
 if 'nuc' in BL: L=np.array([0.]+BL['nuc'])
 else:
@@ -116,8 +116,7 @@ for i in SP:
     if p and p['how'].startswith('rel:'): o['k']=p['how'][4:]
     o['x']=sites.get(s,0); sp.append(o)
 # % identical amino acids between species (nuclear genes, sites present in both)
-S=qc.readfa(R+'work/al2/'+json.load(open(R+'work/chosen.json'))[0]+'.trim') if 0 else None
-M=np.zeros((len(SP),),object); seq={}
+seq={}
 if os.path.exists(W+'nuc.fa'):
     k=None
     for l in open(W+'nuc.fa'):
@@ -130,6 +129,8 @@ for q,a in enumerate(ks):
         if c[j]>=250: idn[a,b]=idn[b,a]=round(10000*s_[j]/c[j])
 assert len({o['n'] for o in nodes})==n,'names must be unique'
 iu=np.triu_indices(len(SP),1); js=lambda x:json.load(open(R+x)); ics=[]
+if not seq: # without the alignment, keep the identities of the last export (same species only)
+    old=js('work/out/data.json'); assert [s['f'] for s in old['sp']]==[s['f'] for s in sp],'the species changed: identities need work/ml2/nuc.fa'; idn[iu]=np.frombuffer(base64.b64decode(old['idn']),'<u2'); idn.T[iu]=idn[iu]; print('identities kept from the last export')
 for rk,name,(a,b),col in js('work/ics.json'):
     if name.startswith('International'): continue
     ics.append([rk,name,a,b,col])

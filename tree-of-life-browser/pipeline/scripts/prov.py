@@ -1,6 +1,6 @@
 """provisional branch lengths: non-negative least squares of consensus pairwise distances on the fixed tree"""
 import sys,pickle,json,numpy as np,scipy.sparse as ss
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import orth2 as o
+R='@WORK@/'; sys.path.insert(0,R+'src'); import orth2 as o
 G,ref,r,z,cor,Ls,bad=pickle.load(open(R+'work/qc3.pkl','rb')); N=o.N; ref=ref*np.median(r)
 def path(i):
     s=set()

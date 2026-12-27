@@ -1,12 +1,12 @@
 import pickle,sys,numpy as np
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src'); import stree
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+sys.path.insert(0,'@WORK@/src'); import stree
+R='@WORK@/'
 HIGH=[278,265,179,74,267,263,235,103,118,306,264,20,269,274,249,247,262,257,66,165,79,36,114,160,96,148,291,158,254,210,149,258,82,270,271,251,250,28,40,10,255,222,280,177,217,107,135,298,18,139,166,174,104,27,106]
 MED=[277,303,85,142,136,42,169,187,100,47,121,300,205,208,141,70,80,102,162,90,279,199]
 LOW=[147,23,22,178,81,206,209,113,126,84]
 DUP={155:93,178:91}
 def wt(t): return 3 if t in HIGH else 1.5 if t in MED else 0.25 if t in LOW else 0.8
-N=stree.load(); E=pickle.load(open(R+'work/est.pkl','rb'))
+N=stree.load(); E=stree.rd('est')
 def wmed(v,w):
     o=np.argsort(v); v=np.array(v,float)[o]; w=np.array(w,float)[o]; c=np.cumsum(w)-w/2; return float(np.interp(w.sum()/2,c,v))
 def wq(v,w,q):

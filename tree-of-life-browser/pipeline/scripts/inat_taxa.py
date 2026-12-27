@@ -1,6 +1,6 @@
 import gzip,sys,collections
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src'); from stree import load
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+sys.path.insert(0,'@WORK@/src'); from stree import load
+R='@WORK@/'
 sp=[t['n'] for t in load() if t['sp']]; want=set(sp); got=collections.defaultdict(list)
 with gzip.open(R+'dl/inat/taxa.csv.gz','rt') as f:
     next(f)

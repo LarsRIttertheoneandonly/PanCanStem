@@ -1,6 +1,6 @@
 """mitochondrial partition for vertebrates + concatenation of all trimmed genes + fixed tree"""
 import json,os,sys,re,glob,pickle,subprocess,collections,numpy as np,multiprocessing as mp
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import orth2 as o,qc,stree
+R='@WORK@/'; sys.path.insert(0,R+'src'); import orth2 as o,qc,stree
 N=o.N; vert=next(x['id'] for x in N if x['n']=='Vertebrata'); V={str(o.P[o.sp[j]]['taxid']):j for j in range(o.n) if vert in o.anc[j]}
 MT={'ND1':r'NADH dehydrogenase subunit (1|I)$','ND2':r'NADH dehydrogenase subunit (2|II)$','ND4':r'NADH dehydrogenase subunit (4|IV)$','ND5':r'NADH dehydrogenase subunit (5|V)$','COX1':r'cytochrome c oxidase subunit (1|I)$','COX2':r'cytochrome c oxidase subunit (2|II)$','COX3':r'cytochrome c oxidase subunit (3|III)$','CYTB':r'cytochrome b$','ATP6':r'ATP synthase F0 subunit 6$'}
 def rd(f):

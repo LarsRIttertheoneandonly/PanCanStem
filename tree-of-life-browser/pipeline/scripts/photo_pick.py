@@ -1,6 +1,6 @@
 """my choices from the contact sheets: r<k> = k-th on the main sheet, m<k> = k-th on the extra sheet, D = schematic drawing"""
 import json
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 P='''0r3 1r4 2r6 3r0 4r1 5r3 6r1 7D 8r0 9r1 10r0 11r2 12r1 13r3 14r1 15D 16r5 17D 18D 19r6 20r0 21r2 22r4 23r5 24r1 25r4
 26D 27r2 28r2 29r1 30r4 31r0 32r1 33m0 34r2 35r4 36r2 37r0 38r1 39r0 40r2 41r1 42r4 43r1 44r4 45r3 46r4 47r4 48r3 49r3 50r3 51r5
 52r4 53r0 54r1 55r2 56r4 57m2 58r3 59r0 60r5 61r2 62r4 63r1 64m2 65m2 66r5 67r6 68r4 69r6 70r5 71r1 72r1 73r0 74r3 75r2 76r4 77r2

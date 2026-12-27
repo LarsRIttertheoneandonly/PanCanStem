@@ -1,5 +1,5 @@
 import json,os,sys,pickle,collections,numpy as np,multiprocessing as mp,subprocess
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import orth2 as o,qc,qc2
+R='@WORK@/'; sys.path.insert(0,R+'src'); import orth2 as o,qc,qc2
 A2=R+'work/al2/'
 def mat(f):
     S=qc.readfa(f); ids=sorted(S); return ids,qc.code[np.array([np.frombuffer(S[i].encode(),np.uint8) for i in ids])]

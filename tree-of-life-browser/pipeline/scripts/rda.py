@@ -1,5 +1,5 @@
 import rdata,pickle,warnings; warnings.filterwarnings('ignore')
-R='/tmp/claude-0/s/406107989777/scratchpad/'
+R='@WORK@/'
 p=rdata.parser.parse_file('/home/user/phylotastic/datelife/data/opentree_chronograms.rda')
 d=rdata.conversion.convert(p,default_encoding='utf8')
 o=d['opentree_chronograms']

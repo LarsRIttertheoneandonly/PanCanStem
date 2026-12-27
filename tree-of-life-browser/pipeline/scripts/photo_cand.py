@@ -1,6 +1,6 @@
 """choose photo candidates per species (open licence, no ND, first photo of an observation) and download small versions"""
 import json,collections,os,sys,random,concurrent.futures as cf,urllib.request
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree
+R='@WORK@/'; sys.path.insert(0,R+'src'); import stree
 OK={'CC0':0,'CC-BY':1,'CC-BY-SA':2,'CC-BY-NC':3,'CC-BY-NC-SA':4}
 ids={k:tuple(v) for k,v in json.load(open(R+'work/inat_ids.json')).items()}
 for k,v in json.load(open(R+'work/inat_ids2.json')).items(): ids.setdefault(k,tuple(v))

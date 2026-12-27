@@ -1,8 +1,8 @@
 import pickle,sys,json,re,numpy as np
-sys.path.insert(0,'/tmp/claude-0/s/406107989777/scratchpad/src'); import stree,dates
+sys.path.insert(0,'@WORK@/src'); import stree,dates
 from dates import N,E,wmed
-R='/tmp/claude-0/s/406107989777/scratchpad/'
-X=pickle.load(open(R+'work/est_extra.pkl','rb')); nid={x['n']:x['id'] for x in N if not x['sp']}
+R='@WORK@/'
+X=stree.rd('est_extra'); nid={x['n']:x['id'] for x in N if not x['sp']}
 W={t:3. for t in dates.HIGH}|{t:1.5 for t in dates.MED}|{t:.12 for t in dates.LOW}
 W.update({1001:4.,1002:4.,265:5.,278:.4,303:.8,23:0,147:.1,264:4.,20:3.,306:2.,136:1.,81:0,84:0,209:0,206:.1,42:.8,205:.8,217:3.,300:1.5,107:1.5,135:3.,70:.5,121:.8,199:.8,279:.5,187:1.,100:.5,60:.5,126:0,225:0,299:0,270:1.5,271:1.,269:1.5,277:1.5,235:3.,162:1.,165:1.,90:.5,242:1.,122:1.,223:1.,246:1.,44:.8,72:1.,208:1.,68:.8,152:1.,141:1.,91:.8,47:1.})
 FULL=set(i for i in range(320))
@@ -181,7 +181,7 @@ def fit(D,gap=np.log(1.012)):
 D[nid['Mussels + oysters']]=None   # one weak single estimate only: interpolate instead
 F=fit(D)
 if __name__=='__main__':
-    pickle.dump((D,F),open(R+'work/dates.pkl','wb'))
+    stree.wr('dates',(D,F))
     miss=[N[i]['n'] for i in D if not D[i]]; print('undated',len(miss),miss)
     ch=sorted(((abs(np.log(F[i]/D[i]['age'])),N[i]['n'],D[i]['age'],F[i]) for i in F),reverse=True); print('moved >8%:',[(n[:26],round(a,1),round(b,1)) for d,n,a,b in ch if d>.08])
     out=[]

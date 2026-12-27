@@ -1,5 +1,5 @@
 """find organelle-encoded sequences among the chosen nuclear genes: diamond against all organelle-encoded RefSeq proteins of eukaryotes"""
-import sys,json,pickle,glob,subprocess,collections; R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import orth2 as o
+import sys,json,pickle,glob,subprocess,collections; R='@WORK@/'; sys.path.insert(0,R+'src'); import orth2 as o
 B=R+'mm/envs/phy/bin/'; W=R+'work/org/'; G=json.load(open(R+'work/chosen.json')); O=pickle.load(open(R+'work/orth2.pkl','rb')); euk={str(o.P[s]['taxid']) for s in O[G[0]]} | {str(o.P[s]['taxid']) for g in G for s in O.get(g,{})}
 n=0
 with open(W+'org.fa','w') as w:

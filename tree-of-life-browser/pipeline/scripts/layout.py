@@ -1,6 +1,6 @@
 """plane layout: unrooted tree with exact branch lengths, equal-daylight spreading, then smooth curves of exact arc length"""
 import sys,json,math,pickle,numpy as np
-R='/tmp/claude-0/s/406107989777/scratchpad/'; sys.path.insert(0,R+'src'); import stree
+R='@WORK@/'; sys.path.insert(0,R+'src'); import stree
 N=stree.load(); n=len(N); CH=[x['k'] for x in N]; PA=[(-1 if x['p'] is None else x['p']) for x in N]; TIP=[x['id'] for x in N if x['sp']]
 sub=[None]*n
 def _s(i):
