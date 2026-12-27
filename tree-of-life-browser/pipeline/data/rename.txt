@@ -1,0 +1,43 @@
+# forks whose species span only part of the group they were first named after: old name | exact name (NCBI Taxonomy or the literature) | plain name (empty = keep) | note shown in the panel
+Bacillota|Bacilli|Bacillus and lactic acid bacteria|These two stand for one class, the Bacilli. Clostridia and other relatives are not in this tree.
+Actinomycetota|Actinomycetes||These two stand for one class of the larger group Actinomycetota.
+Spirochaetota|Spirochaetia||Leptospira and its relatives, the other main line of spirochaetes, split off earlier.
+Cyanobacteriota|||Gloeobacter and its relatives split off earlier. The studies date cyanobacteria as a whole, so this fork may be somewhat younger than shown.
+Demospongiae|Heteroscleromorpha|most demosponges|Bath sponges and a few other demosponges split off earlier.
+Choanoflagellata|Craspedida||The acanthoecids, the other main line of choanoflagellates, split off earlier.
+Chelicerata|Euchelicerata||Sea spiders split off earlier.
+Pleocyemata|Reptantia||
+Insecta|Dicondylia||All insects except the jumping bristletails, which split off slightly earlier.
+Blattodea|Blattoidea||The German cockroach and its relatives split off earlier.
+Hymenoptera|Apocrita||Sawflies, the oldest lines of Hymenoptera, split off earlier.
+Coleoptera|Polyphaga||About nine in ten beetle species belong here. Ground beetles and diving beetles split off earlier.
+Lepidoptera|Obtectomera||Many families of small moths split off earlier, so the whole group (Lepidoptera) is much older than this fork.
+Cephalopoda|Coleoidea||The nautiluses, the other living cephalopods, split off earlier.
+Bivalvia|Pteriomorphia|scallops, mussels and oysters|Most clams belong to other lines of bivalves, which split off earlier.
+Annelida|Sedentaria||Ragworms and many other marine worms split off earlier.
+Galeomorphii|Galeoidea|whale sharks and white sharks|Bullhead sharks split off just before this fork.
+Anura|Pipanura||Tailed frogs, fire-bellied toads and a few other old lines split off earlier.
+Neobatrachia||most frogs and toads|
+Australidelphia|Eomarsupialia||
+Hystricomorpha|Hystricognathi||
+Platyrrhini|Cebidae|marmosets and capuchins|Other New World monkeys, such as spider monkeys and sakis, split off earlier.
+Cercopithecinae|Papionini||Guenons split off earlier.
+Pecora|Cervidae + Bovidae||Giraffes and pronghorns split off slightly earlier.
+Serpentes|Afrophidia||Blind snakes and a few other small groups split off earlier.
+Cryptodira|Durocryptodira||Softshell turtles split off earlier.
+Anatidae|||Whistling ducks split off earlier.
+Neoaves||flamingos to songbirds|
+Columbaves to songbirds||pigeons to songbirds|
+Passeriformes|Corvides + Passerides||New Zealand wrens, tyrant flycatchers and lyrebirds split off earlier, so songbirds and their kin (Passeriformes) are older than this fork.
+Apicomplexa|||Gregarines and Cryptosporidium split off earlier.
+Streptophyta|||Two small algae, Mesostigma and Chlorokybus, split off earlier.
+Leptosporangiate ferns|Core leptosporangiates||Royal ferns and filmy ferns split off earlier.
+Liliopsida|Asparagales + Commelinids||Arums, yams and lilies split off earlier, so monocots as a whole (Liliopsida) are older than this fork.
+Poaceae|BOP + PACMAD grasses||A few small, old lines of forest grasses split off earlier, so the family Poaceae is older than this fork.
+Core eudicots|Pentapetalae||
+Superrosids|Rosids||
+Rosids|Eurosids||
+eudicotyledons|Eudicotyledons||
+Gracilicutes||proteobacteria, spirochaetes and kin|
+Deinococcota||Deinococcus and Thermus|
+Archaeplastida + Cryptista|||

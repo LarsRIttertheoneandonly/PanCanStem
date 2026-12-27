@@ -124,7 +124,7 @@ Cephalopoda|tanner17|276|252|299|2
 Homininae|yoo25|10.75|10.6|10.9|9
 Hominini|yoo25|5.9|5.5|6.3|9
 Hominidae|yoo25|18.9|18.2|19.6|9
-Pan|prufer12|1.5|1.0|2.0|6
+Pan|prufer12|1.5|1.0|2.0|9
 Crocodylia|darlim22|94.9|86.8|103.1|4
 Crocodylia|leeyates18|100|90|110|3
 Crocodylia|oaks11|85.5|81.1|90|3'''
@@ -135,6 +135,10 @@ PRO=set()
 def under(i,acc):
     acc.add(i); [under(k,acc) for k in N[i]['k']]; return acc
 euk=under(nid['Eukaryota'],set()); PRO=set(nid.values())-euk
+# specialised trees: only the forks they set out to date; their outgroups are undated passengers
+SCOPE={270:{'Lophophorata','Nemertea + Lophophorata','Annelida to brachiopods'},100:{'Psittaciformes','Psittacopasserae','Australaves'},165:{'Polypodiopsida','Leptosporangiate ferns','Euphyllophyta','Tracheophyta','Lycopodiopsida'}}
+SKIP={(306,'Nephrozoa'),(235,'Eukaryota'),(235,'Neoptera'),(79,'Osteichthyes'),(262,'Monocots + Eudicots'),(269,'Polyneoptera'),(269,'Dictyoptera + Phasmatodea')}
+ONE={20:'dosreis15',1003:'moody24'}   # tree files of studies that were also read by hand: one key per study
 def collect(i):
     out=[]
     for e in E[i]+[z for z in X[i] if z['t'] in (1001,1002) or (z['t']==1003 and i in PRO and z['agree']>=.95 and i not in man)]:
@@ -143,16 +147,22 @@ def collect(i):
         if N[i]['n']=='Crocodylia': continue
         if t==1003: w=2.
         if t in dates.DUP and any(x['t']==dates.DUP[t] for x in E[i]): continue
-        if e['agree']<.6 or e['age']<=0 or w==0: continue
+        if e['agree']<.6 or e['age']<=0 or w==0 or t in SCOPE and N[i]['n'] not in SCOPE[t] or (t,N[i]['n']) in SKIP: continue
+        if t==20 and any(m[0]=='dosreis15' for m in man.get(i,[])): continue   # same study, read by hand with its interval
         w*=(.5+.5*e['agree'])*min(1,(e['na']*e['nb'])**.25/1.5+.4)
-        out.append((t,e['age'],e.get('lo'),e.get('hi'),w))
+        out.append((ONE.get(t,t),e['age'],e.get('lo'),e.get('hi'),w))
     return out+[(s,a,lo,hi,w) for s,a,lo,hi,w in man.get(i,[])]
+def keep(L):
+    """leave out single far-off values (more than 1.9 times away) only when most studies agree; tiny weights only when three better ones remain"""
+    if len(L)<3: return L
+    m=wmed([x[1] for x in L],[x[4] for x in L]); k=[x for x in L if m/1.9<x[1]<m*1.9]
+    if len(k)<max(2,.6*len(L)) or sum(x[4] for x in k)<.75*sum(x[4] for x in L): k=L
+    s=[x for x in k if x[4]>=.2*max(y[4] for y in k)]; return s if len(s)>=3 else k
 D={}
 for i in nid.values():
-    L=collect(i)
+    L=collect(i); L=[x for x in L if x[4]>=.3] or L   # secondary supertrees only when nothing better exists
     if not L: D[i]=None; continue
-    m=wmed([x[1] for x in L],[x[4] for x in L]); k=[x for x in L if m/1.9<x[1]<m*1.9 and x[4]>=.2*max(y[4] for y in L)] or L
-    m=wmed([x[1] for x in k],[x[4] for x in k]); D[i]=dict(age=m,lo=min(x[2] or x[1] for x in k),hi=max(x[3] or x[1] for x in k),src=sorted(k,key=lambda x:-x[4]),w=sum(x[4] for x in k))
+    k=keep(L); m=wmed([x[1] for x in k],[x[4] for x in k]); D[i]=dict(age=m,lo=min(x[2] or x[1] for x in k),hi=max(x[3] or x[1] for x in k),src=sorted(k,key=lambda x:-x[4]),w=sum(x[4] for x in k),out=[x for x in L if x not in k and x[4]>=.3 and not m/1.9<x[1]<m*1.9])
 # order constraint: weighted least squares in log time with parent >= 1.012*child (Dykstra)
 def fit(D,gap=np.log(1.012)):
     ids=[i for i in D if D[i]]; ix={i:j for j,i in enumerate(ids)}; y=np.array([np.log(D[i]['age']) for i in ids]); w=np.array([min(D[i]['w'],12) for i in ids]); C=[]

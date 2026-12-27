@@ -30,7 +30,7 @@ const GROUPS = [['Vertebrates', '#338ced', 'Vertebrata'], ['Arthropods', '#e7662
 const par = new Int32Array(N), kA = new Int32Array(N).fill(-1), kB = new Int32Array(N).fill(-1), last = new Int32Array(N), tips = new Int32Array(N), sib = new Int32Array(N);
 const age = new Float64Array(N), len = new Float64Array(N), dist = new Float64Array(N), depth = new Int32Array(N), tipNode = new Int32Array(SPN), byName = new Map();
 for (let i = 0; i < N; i++) {
-  const o = ND[i]; par[i] = o.p; age[i] = o.a || 0; len[i] = o.L; byName.set(o.n, i);
+  const o = ND[i]; par[i] = o.p; age[i] = o.a || 0; len[i] = o.L; byName.set(o.n, i); if (o.al && !ND.some(q => q.n === o.al)) byName.set(o.al, i); // a fork inside a wider, better-known group answers to that name too
   if (o.p >= 0) { if (kA[o.p] < 0) kA[o.p] = i; else kB[o.p] = i; dist[i] = dist[o.p] + o.L; depth[i] = depth[o.p] + 1; }
   if (o.s != null) tipNode[o.s] = i;
 }
@@ -41,16 +41,16 @@ const mrca = (a, b) => { while (!inside(b, a)) a = par[a]; return a; };
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const titleOf = i => cap(ND[i].c || ND[i].n);
 const LAB = {
-  'Deinococcota': 'Heat-loving bacteria', Saccharomyceta: 'Yeasts, moulds, morels', Aparaglossata: 'Beetles, moths, flies', 'Rhinopithecus roxellana': 'Snub-nosed monkey', 'Ostreococcus tauri': 'Smallest green alga',
-  LUCA: 'All life', Euarchonta: 'Primates, colugos, tree shrews', Hydrobacteria: 'Proteobacteria and kin', 'PVC + FCB': 'Chlamydiae and gut bacteria', 'Myxococcota + Pseudomonadota': 'Proteobacteria (broad sense)', 'Aquificota + Campylobacterota': 'Vent and stomach bacteria', 'Archaea + Eukaryota': 'Archaea and eukaryotes', Proteoarchaeota: 'TACK, Asgard, eukaryotes',
+  Saccharomyceta: 'Yeasts, moulds, morels', Aparaglossata: 'Beetles, moths, flies', 'Rhinopithecus roxellana': 'Snub-nosed monkey', 'Ostreococcus tauri': 'Smallest green alga',
+  LUCA: 'All life', Euarchonta: 'Primates, colugos, tree shrews', Hydrobacteria: 'Proteobacteria and kin', 'PVC + FCB': 'Chlamydiae and gut bacteria', 'Myxococcota + Pseudomonadota': 'Proteobacteria (broad sense)', 'Aquificota + Campylobacterota': 'Vent and stomach bacteria', 'Archaea + Eukaryota': 'Archaea and eukaryotes', Proteoarchaeota: 'Eukaryotes and nearest archaea',
   'Methanogens and relatives': 'Methanogens and haloarchaea', Holozoa: 'Animals and unicellular kin', Choanozoa: 'Choanoflagellates, animals', Myriazoa: 'Animals except comb jellies', 'Calcarea + Homoscleromorpha': 'Chalk sponges and kin', ParaHoxozoa: 'Jellyfish, worms, vertebrates', Planulozoa: 'Cnidarians and bilaterians',
-  Nephrozoa: 'Insects, snails, vertebrates', Protostomia: 'Insects, molluscs, worms', Deuterostomia: 'Vertebrates, sea stars and kin', Catarrhini: 'Baboons, macaques, apes', Cryptovermes: 'Roundworms and arthropods', Chelicerata: 'Spiders and horseshoe crabs', Polyneoptera: 'Locusts, cockroaches', Eumetabola: 'Bugs, beetles, flies and kin', Holometabola: 'Insects with a pupa', Panorpida: 'Butterflies, flies and kin', Lophotrochozoa: 'Flatworms, molluscs, worms',
+  Nephrozoa: 'Insects, snails, vertebrates', Protostomia: 'Insects, molluscs, worms', Deuterostomia: 'Vertebrates, sea stars and kin', Catarrhini: 'Baboons, macaques, apes', Cryptovermes: 'Roundworms and arthropods', Euchelicerata: 'Spiders and horseshoe crabs', Polyneoptera: 'Locusts, cockroaches', Eumetabola: 'Bugs, beetles, flies and kin', Holometabola: 'Insects with a pupa', Panorpida: 'Butterflies, flies and kin', Lophotrochozoa: 'Flatworms, molluscs, worms',
   Trochozoa: 'Molluscs and segmented worms', Spiralia: 'Molluscs, worms and kin', Ambulacraria: 'Sea stars, acorn worms', Eleutherozoa: 'Sea stars and sea urchins', Otophysi: 'Carps, piranhas and kin', Euteleostei: 'Salmon, cod, tuna and kin', 'Carangaria to Eupercaria': 'Flatfish, clownfish, puffers',
   Atlantogenata: 'Elephants, sloths and kin', Xenarthra: 'Armadillos, sloths, anteaters', Afrotheria: 'Elephants, aardvark and kin', Afroinsectiphilia: 'Aardvark, tenrecs and kin', Boreoeutheria: 'Mice, humans, cats, whales', Laurasiatheria: 'Whales, cats, bats, shrews', Scrotifera: 'Bats, whales and carnivores', Artiodactyla: 'Cattle, pigs, camels, whales',
   'Perissodactyla + Ferae': 'Horses, cats, dogs, pangolins', Ferae: 'Pangolins and carnivores', Carnivora: 'Carnivores', Episquamata: 'Snakes, iguanas, wall lizards', 'Anguimorpha + Iguania': 'Chameleons, monitors', 'Columbaves to songbirds': 'Pigeons to songbirds', 'Elementaves + Telluraves': 'Water birds and land birds',
   Elementaves: 'Hummingbirds, cranes, penguins', Telluraves: 'Eagles, parrots, songbirds', Picocoraciae: 'Hornbills, woodpeckers', Diphoda: 'Plants, algae, protists', Discoba: 'Euglena, trypanosomes', Diaphoretickes: 'Plants, algae, diatoms', 'TSAR + Haptista': 'Diatoms, ciliates, haptophytes', SAR: 'Diatoms, ciliates, forams',
   Halvaria: 'Diatoms, kelps, ciliates', Stramenopiles: 'Diatoms, kelps, water moulds', Alveolata: 'Ciliates, malaria parasites', Myzozoa: 'Dinoflagellates, malaria parasites', 'Archaeplastida + Cryptista': 'Plants, red algae and kin', Streptophyta: 'Land plants and algal kin', Phragmoplastophyta: 'Stoneworts and land plants',
-  Bryophytes: 'Mosses and liverworts', Mesangiospermae: 'Core flowering plants', eudicotyledons: 'Poppies, roses, sunflowers', Rosids: 'Beans, roses, oaks, cabbages', Thermoproteota: 'Heat-loving and sea archaea' };
+  Bryophytes: 'Mosses and liverworts', Mesangiospermae: 'Core flowering plants', Eudicotyledons: 'Poppies, roses, sunflowers', Eurosids: 'Beans, roses, oaks, cabbages', Gracilicutes: 'Proteobacteria, spirochaetes', Bacilli: 'Bacillus, lactic acid bacteria', Dicondylia: 'Insects', Thermoproteota: 'Heat-loving and sea archaea' };
 const labelOf = i => { const o = ND[i]; if (LAB[o.n]) return LAB[o.n]; const c = o.c.replace(/ \(.*\)/, ''); return c && c.length <= 32 ? cap(c) : o.n; };
 const splitAge = i => isTip(i) ? age[par[i]] : age[i];
 
@@ -65,11 +65,11 @@ const uOf = new Float64Array(V), eOf = new Float64Array(BEND * SUB); for (let j 
 for (let i = 1; i < N; i++) for (let j = 0; j < V; j++) gz[i * V + j] = -lerp(age[par[i]], age[i], uOf[j]); // height is linear along a branch
 const hd = new Float64Array(N), bd = new Float64Array(N), ht = new Float64Array(N), bt = new Float64Array(N), vis = new Float64Array(N), vt = new Float64Array(N);
 const wx0 = new Float64Array(N), wx1 = new Float64Array(N), wy0 = new Float64Array(N), wy1 = new Float64Array(N);
-let focus = 0, geoBusy = false, geoVer = 0;
+let focus = 0, geoBusy = false, geoVer = 0, layTurn = 0;
 function setFocus(c, snap) {
   const old = focus, s = snap ? -1 : inside(c, old) ? c : inside(old, c) ? old : -1, at = layAt[c]; let turn = 0;
   if (s >= 0) { let a = 0, b = 0, n = 0; for (let i = s; i <= last[s]; i++) if (isTip(i)) { a += hd[i]; b += LH[at + i] / 5000; n++; } turn = (a - b) / n; } // keep the shared part facing the same way
-  for (let i = c + 1; i <= last[c]; i++) { ht[i] = turn + LH[at + i] / 5000; bt[i] = LB[at + i] / 255; if (snap || vis[i] < .02) { hd[i] = ht[i]; bd[i] = bt[i]; } }
+  layTurn = turn; for (let i = c + 1; i <= last[c]; i++) { ht[i] = turn + LH[at + i] / 5000; bt[i] = LB[at + i] / 255; if (snap || vis[i] < .02) { hd[i] = ht[i]; bd[i] = bt[i]; } }
   for (let i = 1; i < N; i++) { vt[i] = i > c && i <= last[c] || inside(c, i) ? 1 : 0; if (snap) vis[i] = vt[i]; }
   focus = c; geoBusy = true; if (snap) { geoBusy = false; integrate(); }
 }
@@ -87,6 +87,12 @@ function integrate() {
   }
   geoVer++;
 }
+const reach = new Map(); // how far the arrangement of a fork reaches in 72 directions, for fitting it to the screen
+function support(c) {
+  let s = reach.get(c); if (s) return s; s = new Float64Array(72); reach.set(c, s); const n = last[c] - c + 1, X = new Float64Array(n), Y = new Float64Array(n), H = new Float64Array(n), at = layAt[c], du = TURN / (BEND * SUB);
+  for (let i = c + 1; i <= last[c]; i++) { const p = par[i] - c, h = LH[at + i] / 5000, d = p ? wrapA(h - H[p]) * LB[at + i] / 255 : 0, L = len[i]; let x = X[p], y = Y[p]; for (const e of eOf) { x += Math.cos(h - d * e) * L * du; y += Math.sin(h - d * e) * L * du; } X[i - c] = x + Math.cos(h) * L * (1 - TURN); Y[i - c] = y + Math.sin(h) * L * (1 - TURN); H[i - c] = h; }
+  for (let a = 0; a < 72; a++) { const u = Math.cos(a * TAU / 72), w = Math.sin(a * TAU / 72); let m = 0; for (let j = 0; j < n; j++) m = Math.max(m, X[j] * u + Y[j] * w); s[a] = m; } return s;
+}
 function relax(dt) { // every direction moves by the same fraction, so neighbours keep their order while a fan opens
   if (!geoBusy) return false; const q = calm.matches ? 1 : 1 - Math.exp(-dt * 6), w = calm.matches ? 1 : 1 - Math.exp(-dt * 10); let far = 0;
   for (let i = 1; i < N; i++) { const v = vt[i] - vis[i]; if (v) vis[i] = Math.abs(v) < .01 ? vt[i] : vis[i] + v * w; if (vis[i] <= 0) continue; const a = ht[i] - hd[i], b = bt[i] - bd[i]; hd[i] += a * q; bd[i] += b * q; far = Math.max(far, Math.abs(a), Math.abs(b), Math.abs(v)); }
@@ -96,7 +102,7 @@ const extent = i => Math.max(wx1[i] - wx0[i], wy1[i] - wy0[i]);
 
 // ---------- geological time ----------
 const NOW = 0, OLD = 4567;
-const ICS = D.ics.map(r => ({ rank: r[0], n: r[1].replace(/(Lower|Middle|Upper)([A-Z])/, '$1 $2'), a: +r[2], b: +r[3], c: hex(r[4]), h: r[4] })).filter(r => r.a > r.b).sort((p, q) => p.b - q.b);
+const ICS = D.ics.map(r => ({ rank: r[0], n: r[1].replace(/^(Lower|Middle|Upper)([A-Z])/, (m, a, b) => ({ Lower: 'Early', Upper: 'Late' }[a] ?? a) + ' ' + b).replace('Series 2', 'Epoch 2'), a: +r[2], b: +r[3], c: hex(r[4]), h: r[4] })).filter(r => r.a > r.b).sort((p, q) => p.b - q.b);
 function layer(ranks) { // finest listed rank wins at every moment
   const cuts = [...new Set(ICS.flatMap(r => [r.a, r.b]))].sort((p, q) => p - q), out = [];
   for (let i = 0; i + 1 < cuts.length; i++) {
@@ -109,7 +115,7 @@ function layer(ranks) { // finest listed rank wins at every moment
 const PERIODS = layer(['Period', 'Era', 'Eon']), EPOCHS = layer(['Epoch', 'Period', 'Era', 'Eon']);
 const bandAt = (L, t) => { let a = 0, b = L.length - 1; while (a < b) { const m = (a + b) >> 1; if (L[m].a <= t) a = m + 1; else b = m; } return L[a].r; };
 const fmtAge = t => t >= 1000 ? (t / 1000).toFixed(t >= 1995 ? 1 : 2).replace(/0$/, '').replace(/\.$/, '') + ' billion years' : (t >= 20 ? Math.round(t) : t >= 1 ? t.toFixed(1).replace(/\.0$/, '') : t.toFixed(2)) + ' million years';
-const fmtMa = t => (t >= 100 ? Math.round(t).toLocaleString('en') : t >= 10 ? t.toFixed(t % 1 > .05 ? 1 : 0) : t.toFixed(1)) + ' Ma';
+const fmtMa = t => (t >= 20 ? Math.round(t).toLocaleString('en') : t >= 1 ? t.toFixed(1) : t.toFixed(2)) + ' Ma';
 
 // ---------- colours ----------
 function toHsl([r, g, b]) { r /= 255; g /= 255; b /= 255; const M = Math.max(r, g, b), m = Math.min(r, g, b), l = (M + m) / 2, d = M - m; let h = 0, s = 0; if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [h, s, l]; }

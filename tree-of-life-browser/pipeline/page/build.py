@@ -3,7 +3,7 @@ import base64,json,os,re,sys,glob
 H=os.path.dirname(os.path.abspath(__file__)); O=os.path.join(H,'..','work','out'); rd=lambda f:open(f,encoding='utf-8').read(); b64=lambda f:base64.b64encode(open(f,'rb').read()).decode()
 FF=[('alegreya-sans','400','normal','Alegreya Sans'),('alegreya-sans','500','normal','Alegreya Sans'),('alegreya-sans','700','normal','Alegreya Sans'),('alegreya-sans','800','normal','Alegreya Sans'),('alegreya','500','italic','Alegreya')]
 FF=FF[1:]
-def fonts(url): return '\n'.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{s};font-display:swap;src:url({url(p,w,s)}) format('woff2')}}" for p,w,s,n in FF)
+def fonts(url): return '\n'.join(f"@font-face{{font-family:'{n}';font-weight:{w};font-style:{s};font-display:swap;font-feature-settings:'lnum';src:url({url(p,w,s)}) format('woff2')}}" for p,w,s,n in FF)
 ff=lambda p,w,s: glob.glob(f'{H}/fonts/x_fontsource-{p}-[0-9]*/package/files/{p}-latin-{w}-{s}.woff2')[0]
 css=rd(H+'/src/style.css'); js='{\n'+'\n'.join(rd(f) for f in sorted(glob.glob(H+'/src/?_*.js')))+'\n}'
 js=js.replace("'use strict';\n",'',1).replace('{\n',"{\n'use strict';\n",1); page=rd(H+'/src/page.html'); data=rd(O+'/data.json')

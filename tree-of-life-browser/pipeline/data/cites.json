@@ -7,6 +7,10 @@
 "c": "Mahendrarajah et al. 2023",
 "d": "10.1038/s41467-023-42924-w"
 },
+"betts18": {
+"c": "Betts et al. 2018",
+"d": "10.1038/s41559-018-0644-x"
+},
 "264": {
 "c": "Wang et al. 2025",
 "d": "10.1093/sysbio/syae071",
@@ -16,10 +20,6 @@
 "c": "Fournier et al. 2021",
 "d": "10.1098/rspb.2021.0675"
 },
-"1003": {
-"c": "Moody et al. 2024",
-"d": "10.1038/s41559-024-02461-1"
-},
 "strassert21": {
 "c": "Strassert et al. 2021",
 "d": "10.1038/s41467-021-22044-z"
@@ -28,10 +28,6 @@
 "c": "Szánthó et al. 2025",
 "d": "10.1038/s41559-025-02851-z",
 "full": "Szánthó, L. L., Merényi, Z., Donoghue, P., Gabaldón, T., Nagy, L. G., Szöllősi, G. J., & Ocaña-Pallarès, E. (2025). A timetree of Fungi dated with fossils and horizontal gene transfers. Nature Ecology &amp; Evolution, 9(11), 1989–2001. https://doi.org/10.1038/s41559-025-02851-z\n"
-},
-"betts18": {
-"c": "Betts et al. 2018",
-"d": "10.1038/s41559-018-0644-x"
 },
 "136": {
 "c": "Parfrey et al. 2011",
@@ -55,11 +51,6 @@
 "c": "dos Reis et al. 2015",
 "d": "10.1016/j.cub.2015.09.066"
 },
-"20": {
-"c": "dos Reis et al. 2015",
-"d": "",
-"full": "dos Reis, Mario, Yuttapong Thawornwattana, Konstantinos Angelis, Maximilian J. Telford, Philip C.J. Donoghue, Ziheng Yang. 2015. Uncertainty in the timing of origin of animals and the limits of precision in molecular timescales. Current Biology"
-},
 "250": {
 "c": "Lavrov et al. 2023",
 "d": "10.1371/journal.pone.0287281",
@@ -68,11 +59,6 @@
 "mcfadden21": {
 "c": "McFadden et al. 2021",
 "d": "10.1093/sysbio/syaa103"
-},
-"270": {
-"c": "Orr et al. 2022",
-"d": "10.1126/sciadv.abm7452",
-"full": "Orr, R. J. S., Di Martino, E., Ramsfjell, M. H., Gordon, D. P., Berning, B., Chowdhury, I., Craig, S., Cumming, R. L., Figuerola, B., Florence, W., Harmelin, J.-G., Hirose, M., Huang, D., Jain, S. S., Jenkins, H. L., Kotenko, O. N., Kuklinski, P., Lee, H. E., Madurell, T., … Liow, L. H. (2022). Paleozoic origins of cheilostome bryozoans and their parental care inferred by a new genome-skimmed phylogeny. Science Advances, 8(13). https://doi.org/10.1126/sciadv.abm7452\n"
 },
 "271": {
 "c": "Qing et al. 2024",
@@ -177,6 +163,11 @@
 "c": "Tanner et al. 2017",
 "d": "10.1098/rspb.2016.2818"
 },
+"270": {
+"c": "Orr et al. 2022",
+"d": "10.1126/sciadv.abm7452",
+"full": "Orr, R. J. S., Di Martino, E., Ramsfjell, M. H., Gordon, D. P., Berning, B., Chowdhury, I., Craig, S., Cumming, R. L., Figuerola, B., Florence, W., Harmelin, J.-G., Hirose, M., Huang, D., Jain, S. S., Jenkins, H. L., Kotenko, O. N., Kuklinski, P., Lee, H. E., Madurell, T., … Liow, L. H. (2022). Paleozoic origins of cheilostome bryozoans and their parental care inferred by a new genome-skimmed phylogeny. Science Advances, 8(13). https://doi.org/10.1126/sciadv.abm7452\n"
+},
 "251": {
 "c": "Mongiardino Koch et al. 2022",
 "d": "10.7554/elife.72460",
@@ -231,6 +222,11 @@
 "d": "",
 "full": "Near, T. J., A. Dornburg, R. I. Eytan, B. P. Keck, W. L. Smith, K. L. Kuhn, J. A. Moore, S. A. Price, F. T. Burbrink, M. Friedman, P. C. Wainwright, 2013, 'Phylogeny and tempo of diversification in the superradiation of spiny-rayed fishes', Proceedings of the National Academy of Sciences, vol. 110, no. 31, pp. 12738-12743"
 },
+"70": {
+"c": "Francesco Santini et al. 2009",
+"d": "",
+"full": "Francesco Santini, Luke J Harmon, Giorgio Carnevale, Michael E Alfaro, 2009, 'Did genome duplication drive the origin of teleosts? A comparative study of diversification in ray-finned fishes', BMC Evolutionary Biology, vol. 9, no. 1, p. 194"
+},
 "148": {
 "c": "Michael E et al. 2018",
 "d": "",
@@ -250,11 +246,6 @@
 "c": "Friedman et al. 2013",
 "d": "",
 "full": "Friedman, M., B. P. Keck, A. Dornburg, R. I. Eytan, C. H. Martin, C. D. Hulsey, P. C. Wainwright, T. J. Near. 2013. Molecular and fossil evidence place the origin of cichlid fishes long after Gondwanan rifting. Proceedings of the Royal Society B: Biological Sciences 280 (1770): 20131733"
-},
-"70": {
-"c": "Francesco Santini et al. 2009",
-"d": "",
-"full": "Francesco Santini, Luke J Harmon, Giorgio Carnevale, Michael E Alfaro, 2009, 'Did genome duplication drive the origin of teleosts? A comparative study of diversification in ray-finned fishes', BMC Evolutionary Biology, vol. 9, no. 1, p. 194"
 },
 "82": {
 "c": "Irisarri et al. 2012",
@@ -284,6 +275,10 @@
 "c": "Álvarez-Carretero et al. 2022",
 "d": "10.1038/s41586-021-04341-1"
 },
+"foley23": {
+"c": "Foley et al. 2023",
+"d": "10.1126/science.abl8189"
+},
 "44": {
 "c": "Wells et al. 2021",
 "d": "10.1111/1365-2656.13565",
@@ -298,10 +293,6 @@
 "c": "Gibb et al. 2015",
 "d": "",
 "full": "Gibb, Gillian C., Fabien L. Condamine, Melanie Kuch, Jacob Enk, Nadia Moraes-Barros, Mariella Superina, Hendrik N. Poinar, Frédéric Delsuc. 2015. Shotgun mitogenomics provides a reference phylogenetic framework and timescale for living Xenarthrans. Molecular Biology and Evolution 33 (3): 621-642"
-},
-"foley23": {
-"c": "Foley et al. 2023",
-"d": "10.1126/science.abl8189"
 },
 "298": {
 "c": "Heritage et al. 2022",
@@ -384,6 +375,16 @@
 "1002": {
 "c": "Title et al. 2024",
 "d": "10.1126/science.adh2449"
+},
+"132": {
+"c": "Frank Portillo et al. 2018",
+"d": "",
+"full": "Frank Portillo, William R. Branch, Werner Conradie, Mark-Oliver Rödel, Johannes Penner, Michael F. Barej, Chifundera Kusamba, Wandege M. Muninga, Mwenebatu M. Aristote, Aaron M. Bauer, Jean-François Trape, Zoltán T. Nagy, Piero Carlino, Olivier S.G. Pauwels, Michele Menegon, Marius Burger, Tomáš Mazuch, Kate Jackson, Daniel F. Hughes, Mathias Behangana, Ange-Ghislain Zassi-Boulou, Eli Greenbaum, 2018, 'Phylogeny and biogeography of the African burrowing snake subfamily Aparallactinae (Squamata: Lamprophiidae)', Molecular Phylogenetics and Evolution, vol. 127, pp. 288-303"
+},
+"73": {
+"c": "Alencar et al. 2016",
+"d": "",
+"full": "Alencar, Laura R.V., Tiago B. Quental, Felipe G. Grazziotin, Michael L. Alfaro, Marcio Martins, Mericien Venzon, Hussam Zaher. 2016. Diversification in vipers: Phylogenetic relationships, time of divergence and shifts in speciation rates. Molecular Phylogenetics and Evolution 105: 50-62"
 },
 "258": {
 "c": "Thomson et al. 2021",
@@ -481,11 +482,6 @@
 "c": "Harris et al. 2022",
 "d": "10.1038/s41559-022-01885-x"
 },
-"165": {
-"c": "Testo et al. 2016",
-"d": "",
-"full": "Testo, Weston, Michael Sundue. 2016. A 4000-species dataset provides new insight into the evolution of ferns. Molecular Phylogenetics and Evolution 105: 200-211"
-},
 "66": {
 "c": "Nitta et al. 2022",
 "d": "10.3389/fpls.2022.909768",
@@ -500,6 +496,11 @@
 "c": "James B et al. 2018",
 "d": "",
 "full": "James B. Pease, Joseph W. Brown, Joseph F. Walker, Cody E. Hinchliff, Stephen A. Smith, 2018, 'Quartet Sampling distinguishes lack of support from conflicting support in the green plant tree of life', American Journal of Botany"
+},
+"165": {
+"c": "Testo et al. 2016",
+"d": "",
+"full": "Testo, Weston, Michael Sundue. 2016. A 4000-species dataset provides new insight into the evolution of ferns. Molecular Phylogenetics and Evolution 105: 200-211"
 },
 "57": {
 "c": "Weston Testo et al. 2018",

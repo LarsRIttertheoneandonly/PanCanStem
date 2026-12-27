@@ -31,7 +31,7 @@ FK=[i for i in range(n) if N[i]['k']]; hh=[]; bb=[]
 for i in FK:
     o=SL[str(i)]; assert len(o['h'])==LASTi[i]-i and not o['bad']; hh+=o['h']; bb+=o['b']
 hh=np.round(np.array(hh)*5000); assert np.abs(hh).max()<32767; lay={'h':base64.b64encode(hh.astype('<i2').tobytes()).decode(),'b':base64.b64encode(np.round(np.array(bb)*255).astype(np.uint8).tobytes()).decode(),'rho':[float(f"{SL[str(i)]['rho']:.4g}") for i in FK]}
-rs=[SL[str(i)]['r'] for i in FK if SL[str(i)]['r'] is not None]; r=SL['0']['r']; fit={'r':round(r,3),'med':round(float(np.median(rs)),3),'n':len(rs),'straight':round(float(np.mean([SL[str(i)]['straight'] for i in FK])),3)}; print('fit',fit,'layout KB',(len(lay['h'])+len(lay['b']))//1000)
+rs=[SL[str(i)]['r'] for i in FK if SL[str(i)]['r'] is not None]; r=SL['0']['r']; fit={'r':round(r,3),'med':round(float(np.median(rs)),3),'n':len(rs),'straight':round(float(np.mean([SL[str(i)]['straight'] for i in FK])),3)}; _b=json.load(open(R+'work/bl_final.json')); _n,_h,_k=[np.array(_b[q]) for q in ('nuc','half0','half1')]; _m=_n>1e-4; fit['half']=[round(float(np.corrcoef(np.log(_h[_m]+1e-5),np.log(_k[_m]+1e-5))[0,1]),2),round(float(np.median(np.abs(_h[_m]-_k[_m])/(_h[_m]+_k[_m])*2))*100)]; print('fit',fit,'layout KB',(len(lay['h'])+len(lay['b']))//1000)
 # groups
 g=[8]*n
 under=lambda i,c: nm[c] in set(anc(i))
@@ -64,13 +64,24 @@ setrep(0,None)
 # traits, sources
 TR={}
 for l in open(R+'src/traits.txt'): a=l.rstrip('\n').split(' ',3); TR[int(a[0])]=[int(a[1]),a[2],a[3] if len(a)>3 else '']
-FIX={'40':'Sharma et al. 2018','274':'Peters et al. 2017','122':'Toussaint et al. 2016','108':'Sorenson et al. 2014','160':'Rabosky et al. 2018','80':'Malmstrøm et al. 2016','148':'Alfaro et al. 2018','70':'Santini et al. 2009','57':'Testo et al. 2018','91':'Pease et al. 2018','114':'Mao et al. 2012','149':'Zheng & Wiens 2016','68':'Lack & Van den Bussche 2010','10':'Righetti et al. 2025','107':'Toljagić et al. 2017','93':'Pyron & Burbrink 2013','72':'Upham & Patterson 2015','152':'Steppan & Schenk 2017','42':'Nyakatura & Bininda-Emonds 2012','187':'Claramunt & Cracraft 2015','162':'Harris & Davies 2016','64':'Blanchard & Moreau 2016','264':'Wang & Luo 2025','165':'Testo & Sundue 2016','298':'Heritage & Seiffert 2022'}
+FIX={'132':'Portillo et al. 2018','73':'Alencar et al. 2016','40':'Sharma et al. 2018','274':'Peters et al. 2017','122':'Toussaint et al. 2016','108':'Sorenson et al. 2014','160':'Rabosky et al. 2018','80':'Malmstrøm et al. 2016','148':'Alfaro et al. 2018','70':'Santini et al. 2009','57':'Testo et al. 2018','91':'Pease et al. 2018','114':'Mao et al. 2012','149':'Zheng & Wiens 2016','68':'Lack & Van den Bussche 2010','10':'Righetti et al. 2025','107':'Toljagić et al. 2017','93':'Pyron & Burbrink 2013','72':'Upham & Patterson 2015','152':'Steppan & Schenk 2017','42':'Nyakatura & Bininda-Emonds 2012','187':'Claramunt & Cracraft 2015','162':'Harris & Davies 2016','64':'Blanchard & Moreau 2016','264':'Wang & Luo 2025','165':'Testo & Sundue 2016','298':'Heritage & Seiffert 2022'}
 MID={'tanner17','leeyates18','oaks11','prufer12'}; src=[]; six={}
+LK=dict(l.rstrip('\n').split('=') for l in open(R+'src/links.txt') if l[0]!='#')
+PLUS={'Mckenna et al. 2015':'McKenna et al. 2015, Systematic Entomology','Toussaint et al. 2016':'Toussaint et al. 2016, Systematic Entomology','Lack & Van den Bussche 2010':'Lack & Van den Bussche 2010, Journal of Mammalogy','Wang et al. 2016':'Wang et al. 2016, Journal of Biogeography','Upham & Patterson 2015':'Upham & Patterson 2015, in Biology of Caviomorph Rodents'}
 def sid(k):
     k=str(k)
     if k not in six:
-        c=CI[k]; six[k]=len(src); src.append({'c':FIX.get(k,c.get('c','')),'d':c.get('d',''),'f':c.get('full','')})
+        c=CI[k]; t=FIX.get(k,c.get('c','')); d=c.get('d',''); o={'c':PLUS.get(t,t)}; v=LK.get(t,''); full=re.sub(r'\s+',' ',c.get('full','')).strip().lstrip('0123456789 ')
+        if d or '/' in v: o['d']=d or v
+        elif v: o['p']=v
+        q=[j for j,s in enumerate(src) if s['c']==o['c'] and s.get('d')==o.get('d') and s.get('p')==o.get('p')]
+        if full: o['f']=full.replace('&#263;','ć')
+        if not q: src.append(o)
+        six[k]=q[0] if q else len(src)-1
     return six[k]
+REN={}
+for l in open(R+'src/rename.txt'):
+    if l[0]!='#' and l.strip(): a=[q.strip() for q in l.rstrip('\n').split('|')]; assert a[0] in nm and not N[nm[a[0]]]['sp'],a[0]; REN[nm[a[0]]]=a[1:]
 rnd=lambda x,s=4: None if x is None else float(f'{x:.{s}g}'); nodes=[]
 for i,x in enumerate(N):
     o={'p':PA[i],'n':x['n'],'c':x['c'],'g':g[i],'r':SP.index(rep[i]),'L':rnd(L[i],5)}
@@ -82,6 +93,12 @@ for i,x in enumerate(N):
             d=D[i]; o['lo'],o['hi']=rnd(min(d['lo'],age[i])),rnd(max(d['hi'],age[i])); o['S']=[[sid(s[0]),rnd(s[1]),rnd(s[2]),rnd(s[3])]+([1] if str(s[0]) in MID else []) for s in d['src']]
             if not d['lo']-1e-6<=age[i]<=d['hi']+1e-6: o['m']='a'
         else: o['m']='i'; o['lo'],o['hi']=rnd(max(age[k] for k in x['k'])),rnd(age[PA[i]])
+    if i in REN:
+        a,b,w=REN[i]
+        if a: o['al'],o['n']=o['n'] if a.lower()!=o['n'].lower() else None,a
+        if o.get('al',1) is None: del o['al']
+        if b: o['c']=b
+        if w: o['w']=w
     if len(BL)==3: o['e']=[rnd(BL['half0'][i-1],3),rnd(BL['half1'][i-1],3)] if i else [0,0]
     nodes.append(o)
 sites=json.load(open(W+'nuc_sites.json')) if os.path.exists(W+'nuc_sites.json') else {}; sp=[]
@@ -105,6 +122,7 @@ for q,a in enumerate(ks):
     both=V[q]&V[q+1:]; same=(A[q]==A[q+1:])&both; c=both.sum(1); s_=same.sum(1)
     for j,b in enumerate(ks[q+1:]):
         if c[j]>=250: idn[a,b]=idn[b,a]=round(10000*s_[j]/c[j])
+assert len({o['n'] for o in nodes})==n,'names must be unique'
 iu=np.triu_indices(len(SP),1); js=lambda x:json.load(open(R+x)); ics=[]
 for rk,name,(a,b),col in js('work/ics.json'):
     if name.startswith('International'): continue
