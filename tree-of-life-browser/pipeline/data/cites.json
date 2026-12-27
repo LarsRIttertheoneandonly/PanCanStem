@@ -1,0 +1,544 @@
+{
+"moody24": {
+"c": "Moody et al. 2024",
+"d": "10.1038/s41559-024-02461-1"
+},
+"mahen23": {
+"c": "Mahendrarajah et al. 2023",
+"d": "10.1038/s41467-023-42924-w"
+},
+"264": {
+"c": "Wang et al. 2025",
+"d": "10.1093/sysbio/syae071",
+"full": "Wang, S., & Luo, H. (2025). Dating the Bacterial Tree of Life Based on Ancient Symbiosis. Systematic Biology, 74(4), 639–655. https://doi.org/10.1093/sysbio/syae071\n"
+},
+"fournier21": {
+"c": "Fournier et al. 2021",
+"d": "10.1098/rspb.2021.0675"
+},
+"1003": {
+"c": "Moody et al. 2024",
+"d": "10.1038/s41559-024-02461-1"
+},
+"strassert21": {
+"c": "Strassert et al. 2021",
+"d": "10.1038/s41467-021-22044-z"
+},
+"306": {
+"c": "Szánthó et al. 2025",
+"d": "10.1038/s41559-025-02851-z",
+"full": "Szánthó, L. L., Merényi, Z., Donoghue, P., Gabaldón, T., Nagy, L. G., Szöllősi, G. J., & Ocaña-Pallarès, E. (2025). A timetree of Fungi dated with fossils and horizontal gene transfers. Nature Ecology &amp; Evolution, 9(11), 1989–2001. https://doi.org/10.1038/s41559-025-02851-z\n"
+},
+"betts18": {
+"c": "Betts et al. 2018",
+"d": "10.1038/s41559-018-0644-x"
+},
+"136": {
+"c": "Parfrey et al. 2011",
+"d": "",
+"full": "Parfrey, L. W., D. J. G. Lahr, A. H. Knoll, L. A. Katz. 2011. Estimating the timing of early eukaryotic diversification with multigene molecular clocks. Proceedings of the National Academy of Sciences 108 (33): 13624-13629."
+},
+"dw17": {
+"c": "Dohrmann & Wörheide 2017",
+"d": "10.1038/s41598-017-03791-w"
+},
+"255": {
+"c": "Shen et al. 2020",
+"d": "10.1126/sciadv.abd0079",
+"full": "Shen, X.-X., Steenwyk, J. L., LaBella, A. L., Opulente, D. A., Zhou, X., Kominek, J., Li, Y., Groenewald, M., Hittinger, C. T., & Rokas, A. (2020). Genome-scale phylogeny and contrasting modes of genome evolution in the fungal phylum Ascomycota. Science Advances, 6(45). https://doi.org/10.1126/sciadv.abd0079\n"
+},
+"carlisle24": {
+"c": "Carlisle et al. 2024",
+"d": "10.1126/sciadv.adp7161"
+},
+"dosreis15": {
+"c": "dos Reis et al. 2015",
+"d": "10.1016/j.cub.2015.09.066"
+},
+"20": {
+"c": "dos Reis et al. 2015",
+"d": "",
+"full": "dos Reis, Mario, Yuttapong Thawornwattana, Konstantinos Angelis, Maximilian J. Telford, Philip C.J. Donoghue, Ziheng Yang. 2015. Uncertainty in the timing of origin of animals and the limits of precision in molecular timescales. Current Biology"
+},
+"250": {
+"c": "Lavrov et al. 2023",
+"d": "10.1371/journal.pone.0287281",
+"full": "Lavrov, D. V., Diaz, M. C., Maldonado, M., Morrow, C. C., Perez, T., Pomponi, S. A., & Thacker, R. W. (2023). Phylomitogenomics bolsters the high-level classification of Demospongiae (phylum Porifera). PLOS ONE, 18(12), e0287281. https://doi.org/10.1371/journal.pone.0287281\n"
+},
+"mcfadden21": {
+"c": "McFadden et al. 2021",
+"d": "10.1093/sysbio/syaa103"
+},
+"270": {
+"c": "Orr et al. 2022",
+"d": "10.1126/sciadv.abm7452",
+"full": "Orr, R. J. S., Di Martino, E., Ramsfjell, M. H., Gordon, D. P., Berning, B., Chowdhury, I., Craig, S., Cumming, R. L., Figuerola, B., Florence, W., Harmelin, J.-G., Hirose, M., Huang, D., Jain, S. S., Jenkins, H. L., Kotenko, O. N., Kuklinski, P., Lee, H. E., Madurell, T., … Liow, L. H. (2022). Paleozoic origins of cheilostome bryozoans and their parental care inferred by a new genome-skimmed phylogeny. Science Advances, 8(13). https://doi.org/10.1126/sciadv.abm7452\n"
+},
+"271": {
+"c": "Qing et al. 2024",
+"d": "10.1093/sysbio/syae073",
+"full": "Qing, X., Zhang, Y. M., Sun, S., Ahmed, M., Lo, W.-S., Bert, W., Holovachov, O., & Li, H. (2024). Phylogenomic Insights into the Evolution and Origin of Nematoda. Systematic Biology, 74(3), 349–358. https://doi.org/10.1093/sysbio/syae073\n"
+},
+"28": {
+"c": "Lee et al. 2013",
+"d": "",
+"full": "Lee, M. S., Soubrier, J., & Edgecombe, G. D. (2013). Rates of phenotypic and genomic evolution during the Cambrian explosion. Current Biology 23 (19): 1889-1895."
+},
+"40": {
+"c": "Prashant P et al. 2018",
+"d": "",
+"full": "Prashant P. Sharma, Caitlin M. Baker, Julia G. Cosgrove, Joanne E. Johnson, Jill T. Oberski, Robert J. Raven, Mark S. Harvey, Sarah L. Boyer, Gonzalo Giribet, 2018, 'A revised dated phylogeny of scorpions: Phylogenomic support for ancient divergence of the temperate Gondwanan family Bothriuridae', Molecular Phylogenetics and Evolution, vol. 122, pp. 37-45"
+},
+"wolfe19": {
+"c": "Wolfe et al. 2019",
+"d": "10.1098/rspb.2019.0079"
+},
+"10": {
+"c": "RIGHETTI et al. 2025",
+"d": "10.11646/palaeoentomology.8.3.8",
+"full": "RIGHETTI, N., NICOLINI, F., FORNI, G., & LUCHETTI, A. (2025). Towards a time-tree solution for Branchiopoda diversification: a jackknife assessment of fossil age priors. Palaeoentomology, 8(3), 316–328. https://doi.org/10.11646/palaeoentomology.8.3.8\n"
+},
+"262": {
+"c": "García-Girón et al. 2024",
+"d": "10.1016/j.earscirev.2024.104767",
+"full": "García-Girón, J., Múrria, C., Arnedo, M. A., Bonada, N., Cañedo-Argüelles, M., Derka, T., Fernández-Calero, J. M., Li, Z., Tierno de Figueroa, J. M., Xie, Z., & Heino, J. (2024). A time-calibrated ‘Tree of Life’ of aquatic insects for knitting historical patterns of evolution and measuring extant phylogenetic biodiversity across the world. Earth-Science Reviews, 252, 104767. https://doi.org/10.1016/j.earscirev.2024.104767\n"
+},
+"277": {
+"c": "Rainford et al. 2014",
+"d": "10.1371/journal.pone.0109085",
+"full": "Rainford, J. L., Hofreiter, M., Nicholson, D. B., & Mayhew, P. J. (2014). Phylogenetic Distribution of Extant Richness Suggests Metamorphosis Is a Key Innovation Driving Diversification in Insects. PLoS ONE, 9(10), e109085. https://doi.org/10.1371/journal.pone.0109085\n"
+},
+"269": {
+"c": "Johnson et al. 2018",
+"d": "10.1073/pnas.1815820115",
+"full": "Johnson, K. P., Dietrich, C. H., Friedrich, F., Beutel, R. G., Wipfler, B., Peters, R. S., Allen, J. M., Petersen, M., Donath, A., Walden, K. K. O., Kozlov, A. M., Podsiadlowski, L., Mayer, C., Meusemann, K., Vasilikopoulos, A., Waterhouse, R. M., Cameron, S. L., Weirauch, C., Swanson, D. R., … Yoshizawa, K. (2018). Phylogenomics and the evolution of hemipteroid insects. Proceedings of the National Academy of Sciences, 115(50), 12775–12780. https://doi.org/10.1073/pnas.1815820115\n"
+},
+"242": {
+"c": "Ronquist et al. 2012",
+"d": "",
+"full": "Ronquist, Fredrik, Seraina Klopfstein, Lars Vilhelmsen, Susanne Schulmeister, Debra L. Murray, Alexandr P. Rasnitsyn. 2012. A Total-evidence approach to dating with fossils, applied to the early radiation of the Hymenoptera. Systematic Biology, 61(6): 973-999."
+},
+"222": {
+"c": "Deng et al. 2023",
+"d": "10.1111/syen.12560",
+"full": "Deng, W., Luo, X., Ho, S. Y. W., Liao, S., Wang, Z., & Che, Y. (2023). Inclusion of rare taxa from Blattidae and Anaplectidae improves phylogenetic resolution in the cockroach superfamily Blattoidea. Systematic Entomology, 48(1), 23–39. Portico. https://doi.org/10.1111/syen.12560\n"
+},
+"247": {
+"c": "Zhang et al. 2018",
+"d": "10.1038/s41467-017-02644-4",
+"full": "Zhang, S.-Q., Che, L.-H., Li, Y., Dan Liang, Pang, H., Ślipiński, A., & Zhang, P. (2018). Evolutionary history of Coleoptera revealed by extensive sampling of genes and species. Nature Communications, 9(1). https://doi.org/10.1038/s41467-017-02644-4\n"
+},
+"249": {
+"c": "Mckenna et al. 2015",
+"d": "",
+"full": "Mckenna, Duane D., Alexander L. Wild, Kojun Kanda, Charles L. Bellamy, Rolf G. Beutel, Michael S. Caterino, Charles W. Farnum, David C. Hawks, Michael A. Ivie, Mary Liz Jameson, Richard A. B. Leschen, Adriana E. Marvaldi, Joseph V. Mchugh, Alfred F. Newton, James A. Robertson, Margaret K. Thayer, Michael F. Whiting, John F. Lawrence, Adam Ślipiński, David R. Maddison, Brian D. Farrell. 2015. The beetle tree of life reveals that Coleoptera survived end-Permian mass extinction to diversify during the Cretaceous terrestrial revolution. Systematic Entomology 40 (4): 835-880"
+},
+"274": {
+"c": "Ralph S et al. 2017",
+"d": "",
+"full": "Ralph S. Peters, Lars Krogmann, Christoph Mayer, Alexander Donath, Simon Gunkel, Karen Meusemann, Alexey Kozlov, Lars Podsiadlowski, Malte Petersen, Robert Lanfear, Patricia A. Diez, John Heraty, Karl M. Kjer, Seraina Klopfstein, Rudolf Meier, Carlo Polidori, Thomas Schmitt, Shanlin Liu, Xin Zhou, Torsten Wappler, Jes Rust, Bernhard Misof, Oliver Niehuis, 2017, 'Evolutionary History of the Hymenoptera', Current Biology"
+},
+"122": {
+"c": "EMMANUEL F et al. 2016",
+"d": "",
+"full": "EMMANUEL F. A. TOUSSAINT, MATTHIAS SEIDEL, EMMANUEL ARRIAGA-VARELA, JIŘÍ HÁJEK, DAVID KRÁL, LUKAŠ SEKERKA, ANDREW E. Z. SHORT, MARTIN FIKÁČEK, 2016, 'The peril of dating beetles', Systematic Entomology"
+},
+"223": {
+"c": "Nelsen et al. 2018",
+"d": "10.1073/pnas.1719794115",
+"full": "Nelsen, M. P., Ree, R. H., & Moreau, C. S. (2018). Ant–plant interactions evolved through increasing interdependence. Proceedings of the National Academy of Sciences, 115(48), 12253–12258. https://doi.org/10.1073/pnas.1719794115\n"
+},
+"64": {
+"c": "Blanchard et al. 2016",
+"d": "",
+"full": "Blanchard, Benjamin D., Corrie S. Moreau. 2016. Defensive traits exhibit an evolutionary trade-off and drive diversification in ants. Evolution"
+},
+"275": {
+"c": "Sann et al. 2018",
+"d": "10.1186/s12862-018-1155-8",
+"full": "Sann, M., Niehuis, O., Peters, R. S., Mayer, C., Kozlov, A., Podsiadlowski, L., Bank, S., Meusemann, K., Misof, B., Bleidorn, C., & Ohl, M. (2018). Phylogenomic analysis of Apoidea sheds new light on the sister group of bees. BMC Evolutionary Biology, 18(1). https://doi.org/10.1186/s12862-018-1155-8\n"
+},
+"177": {
+"c": "Kawahara et al. 2023",
+"d": "10.1038/s41559-023-02041-9",
+"full": "Kawahara, A. Y., Storer, C., Carvalho, A. P. S., Plotkin, D. M., Condamine, F. L., Braga, M. P., Ellis, E. A., St Laurent, R. A., Li, X., Barve, V., Cai, L., Earl, C., Frandsen, P. B., Owens, H. L., Valencia-Montoya, W. A., Aduse-Poku, K., Toussaint, E. F. A., Dexter, K. M., Doleck, T., … Lohman, D. J. (2023). A global phylogeny of butterflies reveals their evolutionary history, ancestral hosts and biogeographic origins. Nature Ecology & Evolution. https://doi.org/10.1038/s41559-023-02041-9\n"
+},
+"280": {
+"c": "Barber et al. 2022",
+"d": "10.1073/pnas.2117485119",
+"full": "Barber, J. R., Plotkin, D., Rubin, J. J., Homziak, N. T., Leavell, B. C., Houlihan, P. R., Miner, K. A., Breinholt, J. W., Quirk-Royal, B., Padrón, P. S., Nunez, M., & Kawahara, A. Y. (2022). Anti-bat ultrasound production in moths is globally and phylogenetically widespread. Proceedings of the National Academy of Sciences, 119(25). https://doi.org/10.1073/pnas.2117485119\n"
+},
+"145": {
+"c": "Suvorov et al. 2022",
+"d": "10.1016/j.cub.2021.10.052",
+"full": "Suvorov, A., Kim, B. Y., Wang, J., Armstrong, E. E., Peede, D., D’Agostino, E. R. R., Price, D. K., Waddell, P. J., Lang, M., Courtier-Orgogozo, V., David, J. R., Petrov, D., Matute, D. R., Schrider, D. R., & Comeault, A. A. (2022). Widespread introgression across a phylogeny of 155 Drosophila genomes. Current Biology, 32(1), 111-123.e5. https://doi.org/10.1016/j.cub.2021.10.052\n"
+},
+"tanner17": {
+"c": "Tanner et al. 2017",
+"d": "10.1098/rspb.2016.2818"
+},
+"251": {
+"c": "Mongiardino Koch et al. 2022",
+"d": "10.7554/elife.72460",
+"full": "Mongiardino Koch, N., Thompson, J. R., Hiley, A. S., McCowin, M. F., Armstrong, A. F., Coppard, S. E., Aguilera, F., Bronstein, O., Kroh, A., Mooi, R., & Rouse, G. W. (2022). Phylogenomic analyses of echinoid diversification prompt a re-evaluation of their fossil record. ELife, 11. CLOCKSS. https://doi.org/10.7554/elife.72460"
+},
+"210": {
+"c": "Inoue et al. 2010",
+"d": "10.1093/molbev/msq147",
+"full": "Inoue, J. G., Miya, M., Lam, K., Tay, B.-H., Danks, J. A., Bell, J., Walker, T. I., & Venkatesh, B. (2010). Evolutionary Origin and Phylogeny of the Modern Holocephalans (Chondrichthyes: Chimaeriformes): A Mitogenomic Perspective. Molecular Biology and Evolution, 27(11), 2576–2586. https://doi.org/10.1093/molbev/msq147\n"
+},
+"irisarri17": {
+"c": "Irisarri et al. 2017",
+"d": "10.1038/s41559-017-0240-5"
+},
+"254": {
+"c": "Stein et al. 2018",
+"d": "10.1038/s41559-017-0448-4",
+"full": "Stein, R. W., Mull, C. G., Kuhn, T. S., Aschliman, N. C., Davidson, L. N. K., Joy, J. B., Smith, G. J., Dulvy, N. K., & Mooers, A. O. (2018). Global priorities for conserving the evolutionary history of sharks, rays and chimaeras. Nature Ecology &amp; Evolution, 2(2), 288–298. https://doi.org/10.1038/s41559-017-0448-4\n"
+},
+"108": {
+"c": "L et al. 2014",
+"d": "",
+"full": "L. Sorenson, F. Santini, M. E. Alfaro, 2014, 'The effect of habitat on modern shark diversification', Journal of Evolutionary Biology, vol. 27, no. 8, pp. 1536-1548"
+},
+"96": {
+"c": "Dornburg et al. 2014",
+"d": "",
+"full": "Dornburg, Alex, Jeffrey P Townsend, Matt Friedman, Thomas J Near. 2014. Phylogenetic informativeness reconciles ray-finned fish molecular divergence times. BMC Evolutionary Biology 14(1): 169."
+},
+"160": {
+"c": "Daniel L et al. 2018",
+"d": "",
+"full": "Daniel L. Rabosky, Jonathan Chang, Pascal O. Title, Peter F. Cowman, Lauren Sallan, Matt Friedman, Kristin Kaschner, Cristina Garilao, Thomas J. Near, Marta Coll, Michael E. Alfaro, 2018, 'An inverse latitudinal gradient in speciation rate for marine fishes', Nature, vol. 559, no. 7714, pp. 392-395"
+},
+"142": {
+"c": "Chen et al. 2013",
+"d": "",
+"full": "Chen, Wei-Jen, Sébastien Lavoué, and Richard L. Mayden. 2013. Evolutionary origin and early biogeography of otophysan fishes (Ostariophysi: Teleostei). Evolution 67 (8): 2218–2239."
+},
+"102": {
+"c": "Lin et al. 2016",
+"d": "",
+"full": "Lin, Qiang, Shaohua Fan, Yanhong Zhang, Meng Xu, Huixian Zhang, Yulan Yang, Alison P. Lee, Joost M. Woltering, Vydianathan Ravi, Helen M. Gunter, Wei Luo, Zexia Gao, Zhi Wei Lim, Geng Qin, Ralf F. Schneider, Xin Wang, Peiwen Xiong, Gang Li, Kai Wang, Jiumeng Min, Chi Zhang, Ying Qiu, Jie Bai, Weiming He, Chao Bian, Xinhui Zhang, Dai Shan, Hongyue Qu, Ying Sun, Qiang Gao, Liangmin Huang, Qiong Shi, Axel Meyer, Byrappa Venkatesh. 2016. The seahorse genome and the evolution of its specialized morphology. Nature 540 (7633): 395-399"
+},
+"80": {
+"c": "Martin Malmstrøm et al. 2016",
+"d": "",
+"full": "Martin Malmstrøm, Michael Matschiner, Ole K Tørresen, Bastiaan Star, Lars G Snipen, Thomas F Hansen, Helle T Baalsrud, Alexander J Nederbragt, Reinhold Hanel, Walter Salzburger, Nils C Stenseth, Kjetill S Jakobsen, Sissel Jentoft, 2016, 'Evolution of the immune system influences speciation rates in teleost fishes', Nature Genetics"
+},
+"85": {
+"c": "Near et al. 2013",
+"d": "",
+"full": "Near, T. J., A. Dornburg, R. I. Eytan, B. P. Keck, W. L. Smith, K. L. Kuhn, J. A. Moore, S. A. Price, F. T. Burbrink, M. Friedman, P. C. Wainwright, 2013, 'Phylogeny and tempo of diversification in the superradiation of spiny-rayed fishes', Proceedings of the National Academy of Sciences, vol. 110, no. 31, pp. 12738-12743"
+},
+"148": {
+"c": "Michael E et al. 2018",
+"d": "",
+"full": "Michael E. Alfaro, Brant C. Faircloth, Richard C. Harrington, Laurie Sorenson, Matt Friedman, Christine E. Thacker, Carl H. Oliveros, David Černý, Thomas J. Near, 2018, 'Explosive diversification of marine fishes at the Cretaceous–Palaeogene boundary', Nature Ecology & Evolution, vol. 2, no. 4, pp. 688-696"
+},
+"158": {
+"c": "Harrington et al. 2016",
+"d": "",
+"full": "Harrington, Richard C., Brant C. Faircloth, Ron I. Eytan, W. Leo Smith, Thomas J. Near, Michael E. Alfaro, Matt Friedman. 2016. Phylogenomic analysis of carangimorph fishes reveals flatfish asymmetry arose in a blink of the evolutionary eye. BMC Evolutionary Biology 16: 224"
+},
+"291": {
+"c": "Ghezelayagh et al. 2022",
+"d": "10.1038/s41559-022-01801-3",
+"full": "Ghezelayagh, A., Harrington, R. C., Burress, E. D., Campbell, M. A., Buckner, J. C., Chakrabarty, P., Glass, J. R., McCraney, W. T., Unmack, P. J., Thacker, C. E., Alfaro, M. E., Friedman, S. T., Ludt, W. B., Cowman, P. F., Friedman, M., Price, S. A., Dornburg, A., Faircloth, B. C., Wainwright, P. C., & Near, T. J. (2022). Prolonged morphological expansion of spiny-rayed fishes following the end-Cretaceous. Nature Ecology &amp; Evolution, 6(8), 1211–1220. https://doi.org/10.1038/s41559-022-01801-3\n"
+},
+"131": {
+"c": "Friedman et al. 2013",
+"d": "",
+"full": "Friedman, M., B. P. Keck, A. Dornburg, R. I. Eytan, C. H. Martin, C. D. Hulsey, P. C. Wainwright, T. J. Near. 2013. Molecular and fossil evidence place the origin of cichlid fishes long after Gondwanan rifting. Proceedings of the Royal Society B: Biological Sciences 280 (1770): 20131733"
+},
+"70": {
+"c": "Francesco Santini et al. 2009",
+"d": "",
+"full": "Francesco Santini, Luke J Harmon, Giorgio Carnevale, Michael E Alfaro, 2009, 'Did genome duplication drive the origin of teleosts? A comparative study of diversification in ray-finned fishes', BMC Evolutionary Biology, vol. 9, no. 1, p. 194"
+},
+"82": {
+"c": "Irisarri et al. 2012",
+"d": "10.1186/1471-2164-13-626",
+"full": "Irisarri, I., Mauro, D. S., Abascal, F., Ohler, A., Vences, M., & Zardoya, R. (2012). The origin of modern frogs (Neobatrachia) was accompanied by acceleration in mitochondrial and nuclear substitution rates. BMC Genomics, 13(1). doi:10.1186/1471-2164-13-626\n"
+},
+"hime21": {
+"c": "Hime et al. 2021",
+"d": "10.1093/sysbio/syaa034"
+},
+"303": {
+"c": "Laurin et al. 2022",
+"d": "10.24072/pcjournal.89",
+"full": "Laurin, M., Lapauze, O., & Marjanović, D. (2022). What do ossification sequences tell us about the origin of extant amphibians? Peer Community Journal, 2. https://doi.org/10.24072/pcjournal.89\n"
+},
+"147": {
+"c": "Uyeda et al. 2017",
+"d": "10.1086/692326",
+"full": "Uyeda, J. C., Pennell, M. W., Miller, E. T., Maia, R., & McClain, C. R. (2017). The Evolution of Energetic Scaling across the Vertebrate Tree of Life. The American Naturalist, 190(2), 185–199. doi:10.1086/692326\n"
+},
+"278": {
+"c": "Upham et al. 2019",
+"d": "10.1371/journal.pbio.3000494",
+"full": "Upham, N. S., Esselstyn, J. A., & Jetz, W. (2019). Inferring the mammal tree: Species-level sets of phylogenies for questions in ecology, evolution, and conservation. PLOS Biology, 17(12), e3000494. doi:10.1371/journal.pbio.3000494\n"
+},
+"1001": {
+"c": "Álvarez-Carretero et al. 2022",
+"d": "10.1038/s41586-021-04341-1"
+},
+"44": {
+"c": "Wells et al. 2021",
+"d": "10.1111/1365-2656.13565",
+"full": "Wells, H. B. M., Crego, R. D., Opedal, Ø. H., Khasoha, L. M., Alston, J. M., Reed, C. G., Weiner, S., Kurukura, S., Hassan, A. A., Namoni, M., Ekadeli, J., Kimuyu, D. M., Young, T. P., Kartzinel, T. R., Palmer, T. M., Pringle, R. M., & Goheen, J. R. (2021). Experimental evidence that effects of megaherbivores on mesoherbivore space use are influenced by species’ traits. Journal of Animal Ecology, 90(11), 2510–2522. Portico. https://doi.org/10.1111/1365-2656.13565\n"
+},
+"18": {
+"c": "Delsuc et al. 2016",
+"d": "",
+"full": "Delsuc, Frédéric, Gillian C. Gibb, Melanie Kuch, Guillaume Billet, Lionel Hautier, John Southon, Jean-Marie Rouillard, Juan Carlos Fernicola, Sergio F. Vizcaíno, Ross D.E. MacPhee, Hendrik N. Poinar. 2016. The phylogenetic affinities of the extinct glyptodonts. Current Biology 26 (4): R155-R156"
+},
+"139": {
+"c": "Gibb et al. 2015",
+"d": "",
+"full": "Gibb, Gillian C., Fabien L. Condamine, Melanie Kuch, Jacob Enk, Nadia Moraes-Barros, Mariella Superina, Hendrik N. Poinar, Frédéric Delsuc. 2015. Shotgun mitogenomics provides a reference phylogenetic framework and timescale for living Xenarthrans. Molecular Biology and Evolution 33 (3): 621-642"
+},
+"foley23": {
+"c": "Foley et al. 2023",
+"d": "10.1126/science.abl8189"
+},
+"298": {
+"c": "Heritage et al. 2022",
+"d": "10.7717/peerj.13886",
+"full": "Heritage, S., & Seiffert, E. R. (2022). Total evidence time-scaled phylogenetic and biogeographic models for the evolution of sea cows (Sirenia, Afrotheria). PeerJ, 10, e13886. Portico. https://doi.org/10.7717/peerj.13886\n"
+},
+"42": {
+"c": "Nyakatura et al. 2012",
+"d": "",
+"full": "Nyakatura, Katrin, Olaf RP Bininda-Emonds. 2012. Updating the evolutionary history of Carnivora (Mammalia): a new species-level supertree complete with divergence time estimates. BMC Biology 10 (1): 12"
+},
+"205": {
+"c": "Bhak et al. 2017",
+"d": "10.1371/journal.pone.0180418",
+"full": "Bhak, Y., Jeon, Y., Jeon, S., Chung, O., Jho, S., Jun, J., Kim, H.-M., Cho, Y., Yoon, C., Lee, S., Kang, J.-H., Lim, J.-D., An, J., Cho, Y. S., Ryu, D.-Y., & Bhak, J. (2017). Myotis rufoniger genome sequence and analyses: M. rufoniger’s genomic feature and the decreasing effective population size of Myotis bats. PLOS ONE, 12(7), e0180418. https://doi.org/10.1371/journal.pone.0180418\n"
+},
+"141": {
+"c": "Schenk et al. 2013",
+"d": "",
+"full": "Schenk, John J., Kevin C. Rowe, and Scott J. Steppan. 2013. Ecological opportunity and incumbency in the diversification of repeated continental colonizations by muroid rodents. Systematic Biology 62 (6): 837-864."
+},
+"72": {
+"c": "Upham 2015",
+"d": "",
+"full": "Upham, N.S. & B.D. Patterson. 2015. Evolution of the caviomorph rodents: a complete phylogeny and timetree of living genera. Pp. 63–120 In: Biology of caviomorph rodents: diversity and evolution (A. I. Vassallo & D. Antenucci, eds.). SAREM Series A, Buenos Aires. "
+},
+"152": {
+"c": "Steppan et al. 2017",
+"d": "",
+"full": "Steppan, Scott J. , John J. Schenk. 2017. Muroid rodent phylogenetics: 900-species tree reveals increasing diversification rates. PLOS ONE 12 (8): e0183070"
+},
+"217": {
+"c": "Springer et al. 2012",
+"d": "",
+"full": "Springer, Mark S., Robert W. Meredith, John Gatesy, Christopher A. Emerling, Jong Park, Daniel L. Rabosky, Tanja Stadler, Cynthia Steiner, Oliver A. Ryder, Jan E. Janečka, Colleen A. Fisher, William J. Murphy. 2012. Macroevolutionary dynamics and historical biogeography of primate diversification inferred from a species supermatrix. PLoS ONE 7 (11): e49521."
+},
+"300": {
+"c": "Janiak et al. 2022",
+"d": "10.1111/mec.16554",
+"full": "Janiak, M. C., Silva, F. E., Beck, R. M. D., de Vries, D., Kuderna, L. F. K., Torosin, N. S., Melin, A. D., Marquès‐Bonet, T., Goodhead, I. B., Messias, M., da Silva, M. N. F., Sampaio, I., Farias, I. P., Rossi, R., de Melo, F. R., Valsecchi, J., Hrbek, T., & Boubli, J. P. (2022). Two hundred and five newly assembled mitogenomes provide mixed evidence for rivers as drivers of speciation for Amazonian primates. Molecular Ecology, 31(14), 3888–3902. Portico. https://doi.org/10.1111/mec.16554\n"
+},
+"yoo25": {
+"c": "Yoo et al. 2025",
+"d": "10.1038/s41586-025-08816-3"
+},
+"prufer12": {
+"c": "Prüfer et al. 2012",
+"d": "10.1038/nature11128"
+},
+"107": {
+"c": "Toljagi et al. 2017",
+"d": "",
+"full": "Toljagi&#263; O., Voje K.L., Matschiner M., Liow L., & Hansen T.F. 2017. Millions of Years Behind: Slow Adaptation of Ruminants to Grasslands. Systematic Biology, ."
+},
+"208": {
+"c": "Yu et al. 2014",
+"d": "10.1111/jeb.12477",
+"full": "Yu, W., Wu, Y., & Yang, G. (2014). Early diversification trend and <scp>A</scp>sian origin for extent bat lineages. Journal of Evolutionary Biology, 27(10), 2204–2218. Portico. https://doi.org/10.1111/jeb.12477\n"
+},
+"68": {
+"c": "Lack J 2010",
+"d": "",
+"full": "Lack J.B., & Van den bussche R.A. 2010. Identifying the Confounding Factors in Resolving Phylogenetic Relationships in Vespertilionidae. Journal of Mammalogy, ."
+},
+"135": {
+"c": "Steeman et al. 2009",
+"d": "",
+"full": "Steeman, M., Hebsgaard M., Fordyce R., Ho S., Rabosky D., Nielsen R., Rahbek C., Glenner H., Sørensen M., & Willerslev E. 2009. Radiation of Extant Cetaceans Driven by Restructuring of the Oceans. Systematic Biology 58 (6): 573-585."
+},
+"149": {
+"c": "Yuchi Zheng et al. 2016",
+"d": "",
+"full": "Yuchi Zheng, John J. Wiens, 2016, 'Combining phylogenomic and supermatrix approaches, and a time-calibrated phylogeny for squamate reptiles (lizards and snakes) based on 52 genes and 4162 species', Molecular Phylogenetics and Evolution, vol. 94, pp. 537-547"
+},
+"93": {
+"c": "Pyron et al. 2013",
+"d": "",
+"full": "Pyron, R. Alexander, Frank T. Burbrink. 2013. Early origin of viviparity and multiple reversions to oviparity in squamate reptiles. Ecology Letters 17 (1): 13-21"
+},
+"1002": {
+"c": "Title et al. 2024",
+"d": "10.1126/science.adh2449"
+},
+"258": {
+"c": "Thomson et al. 2021",
+"d": "10.1073/pnas.2012215118",
+"full": "Thomson, R. C., Spinks, P. Q., & Shaffer, H. B. (2021). A global phylogeny of turtles reveals a burst of climate-associated diversification on continental margins. Proceedings of the National Academy of Sciences, 118(7). https://doi.org/10.1073/pnas.2012215118\n"
+},
+"27": {
+"c": "Mitchell et al. 2014",
+"d": "",
+"full": "Mitchell, K. J., B. Llamas, J. Soubrier, N. J. Rawlence, T. H. Worthy, J. Wood, M. S. Y. Lee, A. Cooper. 2014. Ancient DNA reveals elephant birds and kiwi are sister taxa and clarifies ratite bird evolution. Science 344 (6186): 898-900."
+},
+"263": {
+"c": "Zhao et al. 2025",
+"d": "10.1093/sysbio/syaf080",
+"full": "Zhao, M., Thom, G., Faircloth, B. C., Andersen, M. J., Barker, F. K., Benz, B. W., Braun, M. J., Bravo, G. A., Brumfield, R. T., Chesser, R. T., Derryberry, E. P., Glenn, T. C., Harvey, M. G., Hosner, P. A., Imfeld, T. S., Joseph, L., Manthey, J. D., McCormack, J. E., McCullough, J. M., … Smith, B. T. (2025). Efficient Inference of Macrophylogenies: Insights from the Avian Tree of Life. Systematic Biology. https://doi.org/10.1093/sysbio/syaf080\n"
+},
+"darlim22": {
+"c": "Darlim et al. 2022",
+"d": "10.1098/rsbl.2021.0603"
+},
+"leeyates18": {
+"c": "Lee & Yates 2018",
+"d": "via 10.1098/rsbl.2021.0603"
+},
+"oaks11": {
+"c": "Oaks 2011",
+"d": "via 10.1098/rsbl.2021.0603"
+},
+"265": {
+"c": "Stiller et al. 2024",
+"d": "10.1038/s41586-024-07323-1",
+"full": "Stiller, J., Feng, S., Chowdhury, AA. et al. Complexity of avian evolution revealed by family-level genomes. Nature (2024). https://doi.org/10.1038/s41586-024-07323-1"
+},
+"74": {
+"c": "Jarvis et al. 2014",
+"d": "",
+"full": "Jarvis, E. D., S. Mirarab, A. J. Aberer, B. Li, P. Houde, C. Li, S. Y. W. Ho, B. C. Faircloth, B. Nabholz, J. T. Howard, A. Suh, C. C. Weber, R. R. da Fonseca, J. Li, F. Zhang, H. Li, L. Zhou, N. Narula, L. Liu, G. Ganapathy, B. Boussau, M. S. Bayzid, V. Zavidovych, S. Subramanian, T. Gabaldon, S. Capella-Gutierrez, J. Huerta-Cepas, B. Rekepalli, K. Munch, M. Schierup, B. Lindow, W. C. Warren, D. Ray, R. E. Green, M. W. Bruford, X. Zhan, A. Dixon, S. Li, N. Li, Y. Huang, E. P. Derryberry, M. F. Bertelsen, F. H. Sheldon, R. T. Brumfield, C. V. Mello, P. V. Lovell, M. Wirthlin, M. P. C. Schneider, F. Prosdocimi, J. A. Samaniego, A. M. V. Velazquez, A. Alfaro-Nunez, P. F. Campos, B. Petersen, T. Sicheritz-Ponten, A. Pas, T. Bailey, P. Scofield, M. Bunce, D. M. Lambert, Q. Zhou, P. Perelman, A. C. Driskell, B. Shapiro, Z. Xiong, Y. Zeng, S. Liu, Z. Li, B. Liu, K. Wu, J. Xiao, X. Yinqi, Q. Zheng, Y. Zhang, H. Yang, J. Wang, L. Smeds, F. E. Rheindt, M. Braun, J. Fjeldsa, L. Orlando, F. K. Barker, K. A. Jonsson, W. Johnson, K.-P. Koepfli, S. O'Brien, D. Haussler, O. A. Ryder, C. Rahbek, E. Willerslev, G. R. Graves, T. C. Glenn, J. McCormack, D. Burt, H. Ellegren, P. Alstrom, S. V. Edwards, A. Stamatakis, D. P. Mindell, J. Cracraft, E. L. Braun, T. Warnow, W. Jun, M. T. P. Gilbert, G. Zhang. 2014. Whole-genome analyses resolve early branches in the tree of life of modern birds. Science 346 (6215): 1320-1331."
+},
+"106": {
+"c": "Grealy et al. 2017",
+"d": "",
+"full": "Grealy, Alicia, Matthew Phillips, Gifford Miller, M. Thomas P. Gilbert, Jean-Marie Rouillard, David Lambert, Michael Bunce, James Haile. 2017. Eggshell palaeogenomics: Palaeognath evolutionary history revealed through ancient nuclear and mitochondrial DNA from Madagascan elephant bird (Aepyornis sp.) eggshell. Molecular Phylogenetics and Evolution 109: 151-163"
+},
+"179": {
+"c": "Prum et al. 2015",
+"d": "",
+"full": "Prum, Richard O., Jacob S. Berv, Alex Dornburg, Daniel J. Field, Jeffrey P. Townsend, Emily Moriarty Lemmon, Alan R. Lemmon. 2015. A comprehensive phylogeny of birds (Aves) using targeted next-generation DNA sequencing. Nature 526, (7574): 569-573"
+},
+"267": {
+"c": "Claramunt et al. 2025",
+"d": "10.1016/j.cub.2025.07.004",
+"full": "Claramunt, S., Sheard, C., Brown, J. W., Cortés-Ramírez, G., Cracraft, J., Su, M. M., Weeks, B. C., & Tobias, J. A. (2025). A new time tree of birds reveals the interplay between dispersal, geographic range size, and diversification. Current Biology, 35(16), 3883-3895.e4. https://doi.org/10.1016/j.cub.2025.07.004\n"
+},
+"169": {
+"c": "Kimball et al. 2019",
+"d": "10.3390/d11070109",
+"full": "Kimball, R. T., Oliveros, C. H., Wang, N., White, N. D., Barker, F. K., Field, D. J., … Braun, E. L. (2019). A Phylogenomic Supertree of Birds. Diversity, 11(7), 109. doi:10.3390/d11070109\n"
+},
+"47": {
+"c": "Wang et al. 2016",
+"d": "",
+"full": "Wang, Ning, Rebecca T. Kimball, Edward L. Braun, Bin Liang, Zhengwang Zhang. 2016. Ancestral range reconstruction of Galliformes: the effects of topology and taxon sampling. Journal of Biogeography"
+},
+"187": {
+"c": "Claramunt et al. 2015",
+"d": "",
+"full": "Claramunt, Santiago, Joel Cracraft. 2015. A new time tree reveals Earth historys imprint on the evolution of modern birds. Science Advances 1 (11): e1501005-e1501005"
+},
+"121": {
+"c": "Hosner et al. 2016",
+"d": "10.1016/j.ympev.2016.06.006",
+"full": "Hosner, P. A., Braun, E. L., & Kimball, R. T. (2016). Rapid and recent diversification of curassows, guans, and chachalacas (Galliformes: Cracidae) out of Mesoamerica: Phylogeny inferred from mitochondrial, intron, and ultraconserved element sequences. Molecular Phylogenetics and Evolution, 102, 320–330. https://doi.org/10.1016/j.ympev.2016.06.006\n"
+},
+"199": {
+"c": "Hedges et al. 2015",
+"d": "",
+"full": "Hedges, S. Blair, Julie Marin, Michael Suleski, Madeline Paymer, Sudhir Kumar. 2015. Tree of life reveals clock-like speciation and diversification. Molecular Biology and Evolution 32 (4): 835-845"
+},
+"166": {
+"c": "Oliveros et al. 2019",
+"d": "10.1073/pnas.1813206116",
+"full": "Oliveros, C. H., Field, D. J., Ksepka, D. T., Barker, F. K., Aleixo, A., Andersen, M. J., … Faircloth, B. C. (2019). Earth history and the passerine superradiation. Proceedings of the National Academy of Sciences, 116(16), 7916–7925. doi:10.1073/pnas.1813206116\n"
+},
+"174": {
+"c": "Smith et al. 2022",
+"d": "10.1093/sysbio/syac055",
+"full": "Smith, B. T., Merwin, J., Provost, K. L., Thom, G., Brumfield, R. T., Ferreira, M., Mauck, W. M., Moyle, R. G., Wright, T. F., & Joseph, L. (2022). Phylogenomic Analysis of the Parrots of the World Distinguishes Artifactual from Biological Sources of Gene Tree Discordance. Systematic Biology. https://doi.org/10.1093/sysbio/syac055 "
+},
+"79": {
+"c": "Beaulieu et al. 2015",
+"d": "",
+"full": "Beaulieu, Jeremy M., Brian C. O'Meara, Peter Crane, Michael J. Donoghue. 2015. Heterogeneous rates of molecular evolution and diversification could explain the Triassic age estimate for Angiosperms. Systematic Biology 64 (5): 869-878"
+},
+"harris22": {
+"c": "Harris et al. 2022",
+"d": "10.1038/s41559-022-01885-x"
+},
+"165": {
+"c": "Testo et al. 2016",
+"d": "",
+"full": "Testo, Weston, Michael Sundue. 2016. A 4000-species dataset provides new insight into the evolution of ferns. Molecular Phylogenetics and Evolution 105: 200-211"
+},
+"66": {
+"c": "Nitta et al. 2022",
+"d": "10.3389/fpls.2022.909768",
+"full": "Nitta, J. H., Schuettpelz, E., Ramírez-Barahona, S., & Iwasaki, W. (2022). An open and continuously updated fern tree of life. Frontiers in Plant Science, 13. https://doi.org/10.3389/fpls.2022.909768\n"
+},
+"257": {
+"c": "Bechteler et al. 2023",
+"d": "10.1002/ajb2.16249",
+"full": "Bechteler, J., Peñaloza‐Bojacá, G., Bell, D., Gordon Burleigh, J., McDaniel, S. F., Christine Davis, E., Sessa, E. B., Bippus, A., Christine Cargill, D., Chantanoarrapint, S., Draper, I., Endara, L., Forrest, L. L., Garilleti, R., Graham, S. W., Huttunen, S., Lazo, J. J., Lara, F., Larraín, J., … Villarreal A., J. C. (2023). Comprehensive phylogenomic time tree of bryophytes reveals deep relationships and uncovers gene incongruences in the last 500 million years of diversification. American Journal of Botany, 110(11). Portico. https://doi.org/10.1002/ajb2.16249\n"
+},
+"91": {
+"c": "James B et al. 2018",
+"d": "",
+"full": "James B. Pease, Joseph W. Brown, Joseph F. Walker, Cody E. Hinchliff, Stephen A. Smith, 2018, 'Quartet Sampling distinguishes lack of support from conflicting support in the green plant tree of life', American Journal of Botany"
+},
+"57": {
+"c": "Weston Testo et al. 2018",
+"d": "",
+"full": "Weston Testo, Benjamin Øllgaard, Ashley Field, Thaís Almeida, Michael Kessler, David Barrington, 2018, 'Phylogenetic systematics, morphological evolution, and natural groups in neotropical  Phlegmariurus  (Lycopodiaceae)', Molecular Phylogenetics and Evolution, vol. 125, pp. 1-13"
+},
+"103": {
+"c": "Magallón et al. 2015",
+"d": "",
+"full": "Magallón, Susana, Sandra Gómez-Acevedo, Luna L. Sánchez-Reyes, Tania Hernández-Hernández. 2015. A metacalibrated time-tree documents the early rise of flowering plant phylogenetic diversity. New Phytologist 207 (2): 437-453"
+},
+"114": {
+"c": "K et al. 2012",
+"d": "",
+"full": "K. Mao, R. I. Milne, L. Zhang, Y. Peng, J. Liu, P. Thomas, R. R. Mill, S. S. Renner. 2012. Distribution of living Cupressaceae reflects the breakup of Pangea. Proceedings of the National Academy of Sciences 109(20):7793-7798."
+},
+"118": {
+"c": "Foster et al. 2016",
+"d": "",
+"full": "Foster, Charles S. P., Hervé Sauquet, Marlien van der Merwe, Hannah McPherson, Maurizio Rossetto, Simon Y. W. Ho. 2016. Evaluating the impact of genomic data and priors on Bayesian estimates of the angiosperm evolutionary timescale. Systematic Biology, p. syw086"
+},
+"162": {
+"c": "Harris et al. 2016",
+"d": "",
+"full": "Harris, Liam W., T. Jonathan Davies. 2016. A Complete Fossil-Calibrated Phylogeny of Seed Plant Families as a Tool for Comparative Analyses: Testing the ‘Time for Speciation’ Hypothesis. PLoS ONE 11 (10): e0162907"
+},
+"36": {
+"c": "Leslie et al. 2012",
+"d": "",
+"full": "Leslie, A. B., J. M. Beaulieu, H. S. Rai, P. R. Crane, M. J. Donoghue, S. Mathews. 2012. Hemisphere-scale differences in conifer evolutionary dynamics. Proceedings of the National Academy of Sciences. 109 (40): 16217-16221."
+},
+"235": {
+"c": "Zuntini et al. 2024",
+"d": "10.1038/s41586-024-07324-0",
+"full": "Zuntini, A.R., Carruthers, T., Maurin, O. et al. Phylogenomics and the rise of the angiosperms. Nature (2024). https://doi.org/10.1038/s41586-024-07324-0"
+},
+"156": {
+"c": "Cardinal-McTeague et al. 2016",
+"d": "10.1016/j.ympev.2016.02.021",
+"full": "Cardinal-McTeague, W. M., Sytsma, K. J., & Hall, J. C. (2016). Biogeography and diversification of Brassicales: A 103 million year tale. Molecular Phylogenetics and Evolution, 99, 204–224. doi:10.1016/j.ympev.2016.02.021\n"
+}
+}

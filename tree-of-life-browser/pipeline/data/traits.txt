@@ -1,0 +1,316 @@
+0 0 A a peptidoglycan (murein) cell wall, lost in only a few lineages
+1 0 d a life at extreme heat or under extreme radiation
+2 1 A a loose outer sheath, the "toga", around the cell
+3 0 A cells in groups of four that survive extreme radiation
+7 1 d a thin cell wall between two membranes
+8 1 d a thick, Gram-positive cell wall
+9 0 A photosynthesis that releases oxygen, using two linked photosystems
+10 0 A chains of cells with special nitrogen-fixing cells (heterocysts)
+14 1 d DNA unusually rich in the letters G and C
+15 0 d heat-proof resting spores
+18 1 A a waxy coat of mycolic acids
+21 0 A a corkscrew body with flagella hidden inside the cell envelope
+22 0 A a linear main chromosome and a life cycle in ticks
+25 0 g
+26 1 d a life without oxygen in the gut, digesting plant fibre
+27 1 A a life only inside other cells, switching between two body forms
+31 0 g
+32 0 A growth close to boiling point, burning hydrogen with oxygen
+35 0 A cells that hunt in swarms and build spore towers
+37 0 A a life only inside the cells of its host
+40 0 g
+41 1 d the enzymes that make methane (lost again in some)
+43 0 d a life near 85 °C at sea vents, fed by hydrogen and carbon dioxide
+45 1 A a life in saturated brine, with light-driven proton pumps
+48 1 A a rich set of actin-like and membrane-shaping (ESCRT) proteins
+49 0 A energy from turning ammonia into nitrite
+52 1 A a nucleus and mitochondria
+54 0 d a fusion of three genes that make pyrimidines (CAD); the root here is debated
+55 1 A a single rear flagellum on swimming cells, such as sperm
+56 0 A single cells that gather into a slug and a spore stalk
+59 0 A a chitin cell wall and feeding by absorption
+60 1 A a life cycle without any swimming cells
+62 1 A cells with paired nuclei and regular cross-walls
+63 0 A tree-shaped exchange organs inside plant roots
+66 1 A spores formed inside a sac (ascus)
+67 0 A up to five kinds of spore, often on two host plants
+69 1 A barrel-shaped pores with caps between its cells
+71 1 A a mushroom with gills
+73 1 A a veil that leaves warts on the cap and a cup at the base
+76 0 A rod-shaped cells that split across the middle
+78 1 A threads (hyphae) whose pores can be plugged by Woronin bodies
+80 0 A spore sacs that open with a lid
+82 0 A chains of blue-green spores on brush-like stalks
+85 1 A cells with a collar of tiny tentacles around a flagellum
+87 1 A many cell types, embryos and a body held together by collagen
+88 0 A rosette colonies whose growth is triggered by bacteria
+91 0 A eight rows of beating combs
+93 0 A a body built around water canals and feeding chambers
+94 1 A a skeleton of spongin fibres, usually with silica needles
+95 0 A needles of calcium carbonate
+98 0 d a net-like skeleton of needles glued with spongin
+101 1 d a mouth, a gut, nerve cells and muscles
+103 0 A stinging cells
+104 1 A a jellyfish stage and linear mitochondrial DNA (Hydra lost the jellyfish)
+105 0 A polyps with eight feathery tentacles
+107 1 A a stony skeleton of aragonite
+110 1 A young jellyfish sliced off the polyp like a stack of plates
+113 1 A excretory organs, and a gut with a mouth and an anus
+115 1 d an embryo whose first opening becomes the anus
+116 0 A a cuticle that is shed by moulting
+117 0 A a barrel body with a spiny, retractable snout
+119 1 A paired legs
+120 0 A a larva that lives inside muscle cells
+123 0 A four pairs of stubby legs and a body that survives drying out
+125 1 A a hard outer skeleton with jointed legs
+127 0 A pincer- or fang-like mouthparts and no antennae
+128 0 A book gills and a horseshoe-shaped shell
+130 1 A book lungs
+132 1 A silk spinnerets
+135 0 A a long trunk with many similar pairs of legs
+136 0 A venom claws made from the first pair of legs
+139 0 g
+140 0 A a shell cemented head-down to a surface
+142 1 A eggs carried under the tail until they hatch
+144 1 A a short tail folded under the body
+147 1 A six walking legs on a three-part body
+149 0 A a springing fork under the belly
+151 1 A wings
+153 1 A wings that fold flat over the back
+154 0 A a winged stage that moults once more
+157 0 A a large, fan-shaped rear part of the hind wing
+158 0 A hind legs built for jumping
+160 0 A a body shaped like a twig
+162 1 A colonies with a king, a queen and soldiers
+165 1 A a pupa between larva and adult
+166 0 A a wingless life on the skin of birds or mammals
+168 1 A a jointed beak for piercing and sucking
+170 1 A fore wings that are half leathery, half clear
+173 0 A front and hind wings hooked together, and males from unfertilised eggs
+174 1 A an egg-laying tube turned into a sting
+176 0 A wings folded lengthwise at rest
+178 0 A branched body hairs that catch pollen
+181 0 g
+182 1 A fore wings hardened into wing cases
+184 0 A light organs in the abdomen
+186 0 A a domed body with warning colours
+189 0 A hairs or scales covering the wings
+190 1 A wings covered in overlapping scales
+192 1 A clubbed antennae and flight by day
+195 1 A hind wings reduced to balancing knobs
+197 1 A a pupa inside a barrel made of the last larval skin
+199 1 A a flap at the wing base that covers the balancing knobs
+202 0 A a wheel-like crown of beating hairs and jaws in the throat
+203 0 A only females; no males have ever been found
+206 0 A a flat body with no blood vessels and no body cavity
+208 0 A a shell-making mantle and a rasping tongue
+209 0 A a shell of eight overlapping plates
+211 0 A arms around the mouth and jet propulsion
+212 0 A eight arms and no long tentacles
+215 0 A a hinged two-part shell and no head
+216 0 A a row of eyes along the edge of the mantle
+218 0 d threads that anchor the adult to rock
+221 0 A a cap-shaped shell and a tongue with iron-hard teeth
+223 0 A both a gill and a lung
+226 0 A a body of repeated rings with bristles
+227 1 A a sucker at each end
+230 0 A a proboscis that shoots out of its own sheath
+232 0 A a top and a bottom shell on a fleshy stalk
+235 1 A a notochord and a hollow nerve cord along the back
+236 1 A five-part symmetry and water-powered tube feet
+238 1 A a mouth that faces the ground
+240 0 A a star shape with separate arms
+241 1 A thin, whip-like arms set off from a round disc
+244 0 A a rigid shell with movable spines and five teeth
+247 1 A thickened skin patches that build sense organs in the embryo
+249 1 A a skull and a backbone
+251 1 A jaws
+252 0 A glands that release clouds of slime
+255 1 A true bone inside the skeleton, and a lung or swim bladder
+256 0 A one gill cover and crushing tooth plates
+258 0 A front fins joined to the head as wings
+260 0 A filter pads for straining plankton
+263 1 A fleshy fins or limbs with one bone at the base
+264 0 A a row of separate finlets along the back
+266 0 A a cartilage skeleton with five rows of bony plates
+268 1 A a movable upper jaw and a symmetrical tail fin
+270 0 g
+271 0 A a leaf-shaped, see-through larva
+274 0 A a swim bladder linked to the inner ear
+275 1 A a chain of tiny bones that carries sound to the ear
+277 0 A no teeth in the jaws, only in the throat
+279 1 A muscles turned into electric organs
+282 1 A true spines in the fins (lost again in cods)
+284 1 A pelvic fins with one spine and at most five soft rays
+286 0 g
+287 1 A a tube-shaped snout, and fathers that carry the eggs
+290 0 A a beak of four fused teeth and a body that inflates
+292 0 A both eyes on one side of the head
+295 0 A a three-part tail and a hinge across the skull
+297 1 A limbs with fingers and toes
+299 1 A an embryo wrapped in its own water-filled membrane (amnion)
+300 0 A a ringed body without legs
+302 1 A long jumping legs and no tail in the adult
+304 0 A no tongue, and claws on the hind toes
+306 1 d skin poisons as the main defence
+308 0 A large poison glands behind the eyes, and no teeth
+311 0 A hair, milk and three middle-ear bones
+312 1 A nipples and live birth
+313 0 A a soft bill that senses electricity, and webbed feet
+316 1 A a long pregnancy fed by a complex placenta
+317 1 A an ankle with a single, continuous lower joint surface
+319 1 A two forward-pointing lower front teeth
+321 1 A long hind feet for hopping
+324 1 d testicles that descend into a scrotum (lost again in some)
+325 0 A extra joints between the bones of the lower back
+326 0 A a shell of bony plates
+328 1 A no teeth and a long sticky tongue
+331 0 A teats between the front legs
+332 0 A a trunk and tusks
+335 0 A teeth built from tiny tubes, without enamel
+337 1 A a long mobile snout and hopping hind legs
+340 0 A the same small deletions in two genes (SCA1 and PRNP)
+341 0 A a pair of ever-growing gnawing teeth
+342 0 A a second, tiny pair of upper front teeth behind the first
+343 0 A long ears and long hind legs
+346 0 g
+347 1 A a jaw muscle that passes through a large hole below the eye
+349 1 A colonies with one breeding queen, and almost no hair
+352 0 A a flat, scaly tail
+354 0 A a notch in the upper front teeth
+357 1 A the same rare insertions and deletions in several genes
+359 0 A a gliding skin from the neck to the tip of the tail
+361 0 A a wet nose, and a comb made of lower front teeth
+362 1 A a clamping grip with a tiny index finger
+365 0 A eyes that are each about as big as the brain
+367 1 A nostrils close together and only two premolars per side
+368 0 A claws on most fingers, and twins at most births
+371 1 A no tail
+372 1 A cheek pouches for storing food
+374 1 d a long, dog-like muzzle
+377 0 A very long arms for swinging hand over hand
+379 0 A long red hair and hook-like hands and feet
+381 0 A males about twice as heavy as females, with a silver back
+383 0 A upright walking on two legs and a very large brain
+385 1 d a dark face from birth, and groups led by females
+388 0 A a long mobile snout and no blind gut (caecum)
+389 0 A hands turned into shovels
+391 1 A a coat of spines
+394 0 A wings of skin stretched over long fingers
+395 0 g
+396 1 A echolocation calls sent out through a horseshoe-shaped nose
+399 0 A a diet of blood, found with heat sensors in the nose
+402 0 A an ankle bone with a pulley at both ends
+403 0 A a soft pad under two toes instead of full hooves
+405 0 A a round snout disc for digging
+407 0 A horns or antlers on the skull
+408 1 A hollow horns that are never shed
+410 1 d backward-curving horns and a beard
+413 1 A front flippers, tail flukes and no hind legs
+415 0 A baleen plates instead of teeth
+417 0 A a huge head filled with waxy oil
+420 0 A weight carried on one central toe
+421 0 A a single hoof on each foot
+424 0 A an armour of horn scales
+426 0 A an ear chamber divided by a bony wall
+427 1 A claws that can be drawn in
+429 0 A a voice box that can roar
+432 0 d long legs for chasing prey, and a life in packs
+434 0 A flat-footed walking and a very short tail
+435 0 A a wrist bone that works as a thumb for holding bamboo
+438 0 A limbs turned into flippers
+441 0 A a crosswise vent, and skin that is shed regularly
+442 1 A a loose jaw joint that lets the skull flex
+444 0 A a fixed clutch of one or two eggs
+446 1 d venom-type proteins made in mouth glands (still debated)
+448 0 A no legs, no eyelids and a very long spine
+449 0 d claw-like remains of hind legs
+451 0 A fangs that swing forward, and heat-sensing pits
+454 0 A a long, deeply forked tongue used for smelling
+456 1 A a tongue that shoots out, and eyes that turn separately
+459 0 A a shell made of ribs and backbone
+460 0 A a neck folded sideways under the shell
+462 0 A front legs turned into flippers
+465 1 A feathers
+466 1 d a lower tooth that still shows when the mouth is shut
+469 1 A a jointed palate that lets the upper beak move
+470 0 A only two toes on each foot
+472 1 A nostrils at the tip of a long beak
+475 0 A a long, blade-like spur at the back of the lower jaw
+476 0 A a broad, flat bill with a straining edge, and webbed feet
+477 1 A a very long neck
+480 0 A a fleshy comb on the head
+483 0 A a bent bill that filters food upside down
+485 0 g
+486 0 A a milk made in the crop and fed to the chicks
+489 0 g
+490 0 A hovering flight and a tongue for nectar
+492 0 g
+493 1 d webbed feet and long narrow wings
+496 0 A wings turned into flippers, and no flight
+499 0 g
+500 0 d strong hooked talons for killing prey
+501 1 A silent feathers, and a face disc that gathers sound
+504 0 A a large casque on top of the bill
+506 1 A a skull built for hammering, and a very long tongue
+509 0 A a notched "tooth" on the bill for killing prey
+511 0 A a strongly curved bill and two toes turned back
+512 0 A no flight, and a life at night
+515 0 d bristles covering the nostrils, and a large body
+517 1 d a short, thick bill for cracking seeds
+520 0 d a feeding groove along the cell (in many members)
+521 0 A a switch between crawling amoeba and swimming cell
+523 1 A a giant DNA network in its single mitochondrion
+526 0 g
+527 0 A chalk plates covering the cell
+529 0 A fine thread-like or net-like pseudopods (in most members)
+530 1 A a net of branching threads that catches food
+533 0 A a swimming cell with one hairy and one smooth flagellum
+534 1 A golden-brown chloroplasts
+536 0 A a two-part glass shell
+539 0 A a coat of beating cilia and two kinds of nucleus
+541 1 A a drilling tip for entering host cells
+543 0 A a life cycle that passes through mosquitoes
+546 1 A chloroplasts taken directly from a cyanobacterium
+548 0 A red pigments, and no flagella at any stage
+549 0 A a single tiny cell that lives in hot acid springs
+552 1 A chlorophyll b, and starch stored inside the chloroplast
+554 1 A swimming cells whose flagella attach at the side
+555 0 A one of the smallest nucleated cells known
+557 0 A a whole seaweed made of one giant cell
+559 1 A a hollow ball of cells, with separate body and breeding cells
+562 1 A new cell walls that are built from the centre outwards
+564 0 A whorls of branches on giant stem cells
+566 1 A an embryo fed by its mother plant
+568 1 A woody water pipes and branching stems
+569 0 A a horn-shaped spore capsule that grows from its base
+571 0 A oil bodies in the cells, and no stomata
+574 1 A true leaves with branching veins
+575 1 A two sizes of spore, male and female
+578 1 A seeds and pollen
+579 0 A jointed, ribbed stems hardened with silica
+581 0 A a floating life, with nitrogen-fixing partners in its leaves
+584 1 A flowers and fruits
+585 0 d sperm that still swim
+586 1 A fan-shaped leaves with forked veins
+589 0 A cones whose scales and bracts are fused
+591 1 A only two leaves, which never stop growing
+594 0 d wood without water vessels
+596 0 A floating leaves and a life in water
+598 0 d a cone-like flower centre with many spirally set parts
+600 0 A a single seed leaf, and flower parts in threes
+601 0 A a lip petal, and pollen in sticky packets
+603 0 A a crown of huge leaves on an unbranched trunk
+605 1 A grains, where the seed is fused to the fruit wall
+607 0 A a carbon pump (C4) that helps in hot sun
+609 1 A an ear of unstalked spikelets
+612 0 A a milky sap with opium alkaloids
+614 1 A flower parts in fives or fours
+616 0 g
+617 0 A water-storing stems, with spines instead of leaves
+619 1 A a flower head made of many small florets
+622 0 A climbing tendrils opposite the leaves
+624 0 g
+625 0 A four petals in a cross, and mustard oils
+628 0 A a seed pod, and nitrogen-fixing root nodules
+630 1 A nuts in a scaly cup, and wind-pollinated catkins

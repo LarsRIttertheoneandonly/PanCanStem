@@ -216,10 +216,10 @@ N LUCA|all living things
                       S Euprymna scolopes|Hawaiian bobtail squid|r
                      N Gastropoda + Bivalvia|snails and bivalves
                       N Bivalvia|clams, mussels and oysters
-                       S Mytilus edulis|blue mussel|r
-                       N Oysters + scallops|oysters and scallops
+                       S Pecten maximus|king scallop|r
+                       N Mussels + oysters|mussels and oysters
+                        S Mytilus edulis|blue mussel|r
                         S Magallana gigas|Pacific oyster|r
-                        S Pecten maximus|king scallop|r
                       N Gastropoda|snails and slugs
                        S Patella vulgata|common limpet|r
                        N Apogastropoda|apple snails and sea hares
