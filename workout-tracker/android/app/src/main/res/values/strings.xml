@@ -3,10 +3,11 @@
     <string name="app_name">Rep Counter</string>
     <string name="channel_alarm">Workout alarm</string>
     <string name="channel_missed">Missed workout alarm</string>
+    <string name="channel_walk">Signals during a walk</string>
     <string name="time_to_train">Time to train</string>
     <string name="time_to_train_name">Time to train: %1$s</string>
     <string name="twenty">20 minutes</string>
-    <string name="twenty_focus">20 minutes, %1$s</string>
+    <string name="minutes_focus">%1$s minutes, %2$s</string>
     <string name="start">Start workout</string>
     <string name="snooze">Snooze 10 min</string>
     <string name="not_now">Not now</string>
@@ -14,6 +15,11 @@
     <string name="start_short">Start</string>
     <string name="snooze_short">Snooze</string>
     <string name="missed">You missed your workout alarm</string>
-    <string name="missed_text">%1$s is still waiting. It takes 20 minutes.</string>
+    <string name="missed_text">%1$s is still waiting. It takes %2$s minutes.</string>
     <string name="missed_any">There is still time for 20 minutes.</string>
+    <!-- %1$s is a length of time like "45 min" or "1 h 30 min". -->
+    <string name="turn">Time to turn around</string>
+    <string name="turn_text">Half of your %1$s are over.</string>
+    <string name="arrived">You did your %1$s</string>
+    <string name="arrived_text">Open the app to save your walk.</string>
 </resources>

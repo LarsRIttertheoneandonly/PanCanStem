@@ -281,6 +281,10 @@ public final class MainActivity extends Activity {
             Alarms.savePlan(c, plan);
         }
 
+        @JavascriptInterface public void setWalk(String walk) {
+            Alarms.saveWalk(c, walk);
+        }
+
         @JavascriptInterface public void testAlarm() {
             Alarms.test(c);
         }

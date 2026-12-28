@@ -31,7 +31,7 @@ public final class AlarmActivity extends Activity {
         TextView name = findViewById(R.id.name);
         TextView focus = findViewById(R.id.focus);
         name.setText(w == null ? getString(R.string.time_to_train) : w[0]);
-        focus.setText(w == null ? getString(R.string.twenty) : getString(R.string.twenty_focus, w[1]));
+        focus.setText(w == null ? getString(R.string.twenty) : getString(R.string.minutes_focus, w[2], w[1]));
         findViewById(R.id.start).setOnClickListener(v -> startWorkout());
         findViewById(R.id.snooze).setOnClickListener(v -> {
             Alarms.snooze(this);

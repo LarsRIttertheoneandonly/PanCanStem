@@ -11,8 +11,8 @@ android {
         applicationId = 'app.repcounter.home'
         minSdk = 34
         targetSdk = 36
-        versionCode = 3 // must go up with every version you install
-        versionName = '2.1'
+        versionCode = 4 // must go up with every version you install
+        versionName = '2.2'
     }
 
     // Every version must be signed with the same key, or Android will not install it over the old one

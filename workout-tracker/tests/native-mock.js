@@ -28,6 +28,7 @@
     },
     setAlarms: json => { alarms = JSON.parse(json); calls.push(['setAlarms', alarms]); },
     setPlan: json => { calls.push(['setPlan', JSON.parse(json)]); },
+    setWalk: json => { calls.push(['setWalk', json && JSON.parse(json)]); },
     status: () => JSON.stringify({ ...flags, next: next() }),
     takeRoute: () => { const r = route; route = ''; return r; },
     setRoute: r => { route = r; },

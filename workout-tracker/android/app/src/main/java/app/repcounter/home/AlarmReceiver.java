@@ -15,7 +15,11 @@ public final class AlarmReceiver extends BroadcastReceiver {
             case Alarms.FIRE:
             case Alarms.SNOOZED:
                 Alarms.schedule(c);
-                if (!MainActivity.training && !Alarms.trainedToday(c)) AlarmService.start(c);
+                if (!MainActivity.training && !Alarms.walking(c) && !Alarms.trainedToday(c)) AlarmService.start(c);
+                break;
+            case Alarms.TURN:
+            case Alarms.ARRIVED:
+                AlarmService.signal(c, action.equals(Alarms.TURN));
                 break;
             case Alarms.SNOOZE:
                 AlarmService.stop(c);
@@ -25,8 +29,9 @@ public final class AlarmReceiver extends BroadcastReceiver {
                 AlarmService.stop(c);
                 break;
             default:
-                // Restart, app update, new time or time zone: Android may have dropped the alarm.
+                // Restart, app update, new time or time zone: Android may have dropped the alarms.
                 Alarms.schedule(c);
+                Alarms.scheduleWalk(c);
         }
     }
 }

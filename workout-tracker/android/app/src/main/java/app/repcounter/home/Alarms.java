@@ -2,6 +2,7 @@ package app.repcounter.home;
 
 import android.annotation.SuppressLint;
 import android.app.AlarmManager;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
@@ -22,6 +23,8 @@ final class Alarms {
     private static final String BASE = "app.repcounter.home.";
     /** Alarm times that Android delivers to AlarmReceiver. */
     static final String FIRE = BASE + "FIRE", SNOOZED = BASE + "SNOOZED", TEST = BASE + "TEST";
+    /** Signals during a walk: time to turn around, and time is up. */
+    static final String TURN = BASE + "TURN", ARRIVED = BASE + "ARRIVED";
     /** Buttons on the ringing notification. */
     static final String SNOOZE = BASE + "SNOOZE", DISMISS = BASE + "DISMISS";
     static final int SNOOZE_MINUTES = 10;
@@ -37,16 +40,16 @@ final class Alarms {
         prefs(c).edit().putString("config", config).apply();
     }
 
-    /** plan: {"2026-12-28":{"name":"The Big Four","focus":"Full-body strength"}, ...} */
+    /** plan: {"2026-12-28":{"name":"The Big Four","focus":"Full-body strength","mins":20}, ...} */
     static void savePlan(Context c, String plan) {
         prefs(c).edit().putString("plan", plan).apply();
     }
 
-    /** Name and focus of today's workout, or null. */
+    /** Name, focus and minutes of today's workout, or null. */
     static String[] todaysWorkout(Context c) {
         try {
             JSONObject day = new JSONObject(prefs(c).getString("plan", "{}")).getJSONObject(LocalDate.now().toString());
-            return new String[] {day.getString("name"), day.getString("focus")};
+            return new String[] {day.getString("name"), day.getString("focus"), String.valueOf(day.optInt("mins", 20))};
         } catch (JSONException e) {
             return null;
         }
@@ -99,6 +102,47 @@ final class Alarms {
     static void schedule(Context c) {
         long at = nextTime(c);
         if (at > 0) set(c, FIRE, at); else cancel(c, FIRE);
+    }
+
+    /** walk: {"day":"2026-12-28","half":ms,"end":ms,"length":"45 min"}, 0 for no signal, or an empty text when nobody is walking. */
+    static void saveWalk(Context c, String walk) {
+        prefs(c).edit().putString("walk", walk).apply();
+        if (walk.isEmpty()) c.getSystemService(NotificationManager.class).cancel(AlarmService.WALK);
+        scheduleWalk(c);
+    }
+
+    private static JSONObject walk(Context c) {
+        try {
+            return new JSONObject(prefs(c).getString("walk", ""));
+        } catch (JSONException e) {
+            return new JSONObject(); // nobody is walking
+        }
+    }
+
+    /** A walk keeps the alarm of its day quiet. One that was never finished does not count on the next day. */
+    static boolean walking(Context c) {
+        return LocalDate.now().toString().equals(walk(c).optString("day"));
+    }
+
+    /** "45 min", or null when nobody is walking. */
+    static String walkLength(Context c) {
+        return walk(c).optString("length", null);
+    }
+
+    static void scheduleWalk(Context c) {
+        JSONObject walk = walk(c);
+        signal(c, TURN, walk.optLong("half"));
+        signal(c, ARRIVED, walk.optLong("end"));
+    }
+
+    @SuppressLint("MissingPermission") // USE_EXACT_ALARM, see set()
+    private static void signal(Context c, String action, long at) {
+        if (at <= System.currentTimeMillis()) {
+            cancel(c, action);
+            return;
+        }
+        // Also on time with the phone locked, but not shown as the phone's next alarm.
+        c.getSystemService(AlarmManager.class).setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, broadcast(c, action));
     }
 
     static void snooze(Context c) {

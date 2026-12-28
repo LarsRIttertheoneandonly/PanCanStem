@@ -29,7 +29,8 @@ import java.io.IOException;
 /** Rings: sound on the alarm volume, vibration, and a notification that opens AlarmActivity on a locked phone. */
 public final class AlarmService extends Service {
     private static final int RINGING = 1, MISSED = 2;
-    private static final String CHANNEL = "alarm", CHANNEL_MISSED = "missed";
+    static final int WALK = 3;
+    private static final String CHANNEL = "alarm", CHANNEL_MISSED = "missed", CHANNEL_WALK = "walk";
     private static final long RING_MS = 3 * 60_000;
     private static final AudioAttributes ALARM = new AudioAttributes.Builder()
             .setUsage(AudioAttributes.USAGE_ALARM).setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build();
@@ -118,16 +119,36 @@ public final class AlarmService extends Service {
     /** Nobody answered: go quiet and leave a normal notification. */
     private void giveUp() {
         String[] w = Alarms.todaysWorkout(this);
-        PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
         getSystemService(NotificationManager.class).notify(MISSED, new Notification.Builder(this, CHANNEL_MISSED)
                 .setSmallIcon(R.drawable.ic_stat)
                 .setColor(getColor(R.color.work))
                 .setContentTitle(getString(R.string.missed))
-                .setContentText(w == null ? getString(R.string.missed_any) : getString(R.string.missed_text, w[0]))
-                .setContentIntent(open)
+                .setContentText(w == null ? getString(R.string.missed_any) : getString(R.string.missed_text, w[0], w[2]))
+                .setContentIntent(open(this))
                 .setAutoCancel(true)
                 .build());
         stopSelf();
+    }
+
+    /** Halfway through a walk and at its end. A normal notification with sound, nothing that has to be switched off. */
+    static void signal(Context c, boolean half) {
+        String length = Alarms.walkLength(c);
+        if (length == null) return;
+        channels(c);
+        c.getSystemService(NotificationManager.class).notify(WALK, new Notification.Builder(c, CHANNEL_WALK)
+                .setSmallIcon(R.drawable.ic_stat)
+                .setColor(c.getColor(R.color.work))
+                .setContentTitle(half ? c.getString(R.string.turn) : c.getString(R.string.arrived, length))
+                .setContentText(half ? c.getString(R.string.turn_text, length) : c.getString(R.string.arrived_text))
+                .setCategory(Notification.CATEGORY_REMINDER)
+                .setVisibility(Notification.VISIBILITY_PUBLIC)
+                .setContentIntent(open(c))
+                .setAutoCancel(true)
+                .build());
+    }
+
+    private static PendingIntent open(Context c) {
+        return PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
     }
 
     @Override public void onDestroy() {
@@ -154,6 +175,9 @@ public final class AlarmService extends Service {
         alarm.setSound(null, null); // the service plays the sound itself, on the alarm volume
         alarm.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
         nm.createNotificationChannel(alarm);
+        NotificationChannel walk = new NotificationChannel(CHANNEL_WALK, c.getString(R.string.channel_walk), NotificationManager.IMPORTANCE_HIGH);
+        walk.setVibrationPattern(new long[] {0, 600, 300, 600, 300, 600}); // long enough to notice in a pocket
+        nm.createNotificationChannel(walk);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL_MISSED, c.getString(R.string.channel_missed), NotificationManager.IMPORTANCE_LOW));
     }
 
@@ -174,7 +198,7 @@ public final class AlarmService extends Service {
                 .setSmallIcon(R.drawable.ic_stat)
                 .setColor(c.getColor(R.color.work))
                 .setContentTitle(w == null ? c.getString(R.string.time_to_train) : c.getString(R.string.time_to_train_name, w[0]))
-                .setContentText(w == null ? c.getString(R.string.twenty) : c.getString(R.string.twenty_focus, w[1]))
+                .setContentText(w == null ? c.getString(R.string.twenty) : c.getString(R.string.minutes_focus, w[2], w[1]))
                 .setCategory(Notification.CATEGORY_ALARM)
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(true)

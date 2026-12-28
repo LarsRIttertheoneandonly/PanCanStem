@@ -13,13 +13,16 @@ const todayKey = () => P.dayKey(new Date());
 const num = n => Number(n).toLocaleString('en-GB', { maximumFractionDigits: 2 });
 const compact = n => (n < 10000 ? num(n) : Number(n).toLocaleString('en-GB', { notation: 'compact', maximumFractionDigits: 1 }));
 const count = (n, one, many) => `${num(n)} ${n === 1 ? one : many || one + 's'}`;
-const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const two = n => String(Math.floor(n)).padStart(2, '0');
+const clock = s => (s < 3600 ? `${Math.floor(s / 60)}:${two(s % 60)}` : `${Math.floor(s / 3600)}:${two(s / 60 % 60)}:${two(s % 60)}`);
 const dateText = (d, o) => d.toLocaleDateString('en-GB', o);
 const dayName = d => dateText(d, { weekday: 'long' });
 const shortDay = d => dateText(d, { weekday: 'short' });
 const timeText = d => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: status.h24 === false });
 const sum = a => a.reduce((x, y) => x + y, 0);
-const mins = s => `${Math.max(1, Math.round(s.secs / 60))} min`;
+const hours = m => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`);
+const mins = s => hours(Math.max(1, Math.round(s.secs / 60)));
+const limit = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 const clean = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 
 const ICON = {
@@ -29,13 +32,18 @@ const ICON = {
   alarm: '<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.5 2M4.5 3.5 2.5 6M19.5 3.5l2 2.5"/>',
   bar: '<path d="M2 5h20M5 5v15M19 5v15M9.5 5v4M14.5 5v4"/>',
   dip: '<path d="M2 8h8M14 8h8M4 8v12M20 8v12M8 8v12M16 8v12"/>',
+  body: '<circle cx="12" cy="4.800" r="2.300"/><path d="M4 9.500h16M12 9.500V15M12 15l-3.500 6M12 15l3.500 6"/>',
+  barbell: '<path d="M1.500 12h21M6.500 6v12M17.500 6v12M3.800 8.500v7M20.200 8.500v7"/>',
+  door: '<path d="M3.500 21h17M6 21V3.500h12V21M14.500 12v1"/>',
+  pack: '<path d="M6 20.500V11a6 6 0 0 1 12 0v9.500zM9.500 5V4A1.500 1.500 0 0 1 11 2.500h2A1.500 1.500 0 0 1 14.500 4v1M9 20.500v-6h6v6M10 10h4"/>',
+  outside: '<path d="m2 19.500 7-12 4.500 7.500 2.500-4 6 8.500z"/><circle cx="17.500" cy="5.500" r="1.800"/>',
   play: '<path d="M8 5v14l11-7z" fill="currentColor"/>',
   pause: '<path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="4"/>',
   next: '<path d="M6 5.5v13l9-6.5z" fill="currentColor"/><path d="M18.5 5.5v13"/>',
   prev: '<path d="M18 5.5v13L9 12z" fill="currentColor"/><path d="M5.5 5.5v13"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   swap: '<path d="M4 8.5h14l-3.5-3.5M20 15.5H6L9.5 19"/>',
-  strength: '<path d="M8.6 10.4 7.3 5.6A2 2 0 0 1 9.2 3h5.6a2 2 0 0 1 1.9 2.6l-1.3 4.8"/><circle cx="12" cy="15" r="6"/>',
+  strength: '<path d="M3.500 17.500C5 9 6.500 5 8 3.500l4 .5v3.500l-2.500 1 .5 4c1-2 3-3 5-3 3 0 5.500 2 5.500 5s-3 6-8.500 6c-3.500 0-6.500-1-8.500-3zM10 12.500c.8 1 2 1.600 3.500 1.700"/>',
   endurance: '<path d="M2.5 12.5h4L9.5 5l5 14 3-6.5h4"/>',
   stretch: '<circle cx="12.5" cy="6.5" r="2.3"/><path d="M4 19h16.5v-3M4 19 9 10.5l9.5 4"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
@@ -47,7 +55,7 @@ const ICON = {
   off: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>',
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
-// Every type has its own icon and colour (class t-strength, t-endurance, t-stretch).
+// Every type has its own icon and colour (class t-strength, t-endurance, t-stretch). Equipment sets use the icons bell, body and barbell.
 const TYPES = Object.keys(P.TYPES);
 const typeIcon = t => `<span class="ti t-${t}">${icon(t)}</span>`;
 const typeOf = s => P.typeOf(s.w) || 'strength';
@@ -89,7 +97,11 @@ const level = () => db.kv.level ?? 1;
 const bell = () => db.kv.kg ?? 16;
 const sound = () => db.kv.sound || 'voice';
 const alarms = () => db.kv.alarms || { on: false, days: [0, 1, 2, 3, 4, 5, 6].map(d => ({ on: d < 5, t: ALARM_DEFAULT })) };
-const planOn = d => P.planFor(d, db.kv.swaps);
+// The equipment set that was chosen last, and the weights and times that go with it.
+const gear = () => (P.SETS[db.kv.gear] ? db.kv.gear : 'bell');
+const barKg = w => (db.kv.bar || {})[w.load] ?? P.LOADS[w.load].kg;
+const trip = w => ({ mins: w.mins, kg: w.kg, ...(db.kv.trips || {})[w.id] });
+const planOn = d => P.planFor(d, db.kv.swaps, gear());
 const sessionsOn = key => db.session.filter(s => s.day === key);
 const exercise = id => db.exercise.find(e => e.id === id);
 const entriesOf = id => db.entry.filter(e => e.ex === id);
@@ -101,6 +113,13 @@ function exerciseFor(x) {
   if (own && own.lib === x && !own.hidden) return { ex: own };
   const ex = own ? { ...own, lib: x, hidden: 0 } : { id: uid(), name: lib.name, unit: lib.unit, lib: x, at: Date.now() };
   return { ex, op: put('exercise', ex) };
+}
+// The weight to suggest when something is logged by hand: for barbell and backpack the one from last time.
+function kgFor(ex) {
+  const lib = P.EXERCISES[ex.lib] || {}, old = entriesOf(ex.id).filter(e => e.kg).sort((a, b) => b.ts - a.ts)[0];
+  if (lib.kb) return bell();
+  if (lib.pack) return old ? old.kg : trip(P.WALKS.find(w => w.walk === ex.lib)).kg;
+  return lib.bb ? (old ? old.kg : P.LOADS.press.kg) : 0;
 }
 function addEntry(ex, n, kg) {
   const e = { id: uid(), ex: ex.id, n, ts: Date.now(), day: todayKey() };
@@ -137,7 +156,7 @@ function sharePlan() {
   const out = {};
   for (let n = 0; n < 60; n++) {
     const d = P.addDays(new Date(), n), w = planOn(d);
-    out[P.dayKey(d)] = { name: w.name, focus: P.TYPES[w.type].long };
+    out[P.dayKey(d)] = { name: w.name, focus: P.TYPES[w.type].long, mins: w.walk ? trip(w).mins : 20 };
   }
   N.setPlan(JSON.stringify(out));
 }
@@ -181,17 +200,38 @@ function toast(msg, label, fn) {
 }
 
 /* ---------- pieces ---------- */
+const packText = w => { const { kg } = trip(w); return kg ? `${num(kg)} kg backpack` : 'No backpack'; };
 function chips(w) {
-  // Warm-up and cool-down count too, so everything can be ready before the start.
-  const xs = [...P.contents(w), ...[...P.TYPES[w.type].warm, ...w.cool].map(m => P.MOVES[m])];
-  const out = [];
+  const xs = w.walk ? [] : P.needs(w), out = w.walk ? [icon('pack') + packText(w)] : [], has = g => xs.some(x => x.gear === g);
   if (xs.some(x => x.kb)) out.push(`${bellIcon(bell())}${bell()} kg`);
-  if (xs.some(x => x.gear === 'bar')) out.push(`${icon('bar')}Pull-up bar`);
-  if (xs.some(x => x.gear === 'dip')) out.push(`${icon('dip')}Dip bars`);
+  if (has('bar')) out.push(`${icon('bar')}Pull-up bar`);
+  if (has('dip')) out.push(`${icon('dip')}Dip bars`);
+  if (w.load) out.push(`${icon('barbell')}${num(barKg(w))} kg barbell`);
+  else if (has('barbell')) out.push(`${icon('barbell')}Barbell`);
+  if (has('door')) out.push(`${icon('door')}Door frame or post`);
+  if (!out.length) out.push(`${icon('body')}No equipment`);
   return `<ul class="chips" aria-label="You need">${out.map(c => `<li>${c}</li>`).join('')}</ul>`;
 }
-function workoutBody(w) {
-  const lvl = level(), t = P.TYPES[w.type], stretching = w.type === 'stretch';
+// What to train with. On an endurance day a walk is the fourth choice.
+function gearSwitch(w) {
+  const b = (id, name, on) => `<button data-do="gear" data-g="${id}" aria-pressed="${on}">${icon(id)}<span>${name}</span></button>`;
+  return `<div class="seg gear" role="group" aria-label="Train with">${Object.keys(P.SETS).map(g => b(g, P.SETS[g].name, !(w && w.walk) && g === gear())).join('')}${w && w.type === 'endurance' ? b('outside', 'Walk or hike', !!w.walk) : ''}</div>`;
+}
+// A number with a minus and a plus button. All three end up in the action `then`.
+const stepper = (then, v, by, label, data) => `<div class="stepper"><button data-do="step" data-n="-${by}" aria-label="Less: ${label}">${icon('minus')}</button><input type="number" inputmode="decimal" min="0" step="any" data-chg="${then}" ${data} value="${v}" aria-label="${label}"><button data-do="step" data-n="${by}" aria-label="More: ${label}">${icon('plus')}</button></div>`;
+const setting = (name, unit, small, control) => `<div class="setting"><p>${name} <small>${unit}</small></p>${control}<small>${small}</small></div>`;
+const barSetting = (w, small) => setting('Barbell', 'in kg', small, stepper('bar', barKg(w), 2.5, 'Weight on the bar in kg', `data-load="${w.load}"`));
+
+function walkBody(w, day) {
+  const s = trip(w), set = k => `data-w="${w.id}" data-k="${k}"`;
+  return `${day ? `<div class="seg" role="group" aria-label="Kind of walk">${P.WALKS.map(o => `<button data-do="kind" data-w="${o.id}" data-day="${day}" aria-pressed="${o === w}">${o.short}</button>`).join('')}</div>` : ''}
+    ${setting('Time', 'in minutes', `Half time after ${hours(Math.round(s.mins / 2))}. You get a signal to turn around.`, stepper('trip', s.mins, 15, 'Time in minutes', set('mins')))}
+    ${setting('Backpack', 'in kg', s.kg ? 'With water and food in it.' : 'Without a backpack.', stepper('trip', s.kg, 1, 'Backpack in kg', set('kg')))}
+    <p class="note">${P.noteFor(w)}</p><ul class="tips">${w.tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+}
+function workoutBody(w, day) {
+  if (w.walk) return walkBody(w, day);
+  const lvl = level(), stretching = w.type === 'stretch';
   const at = it => ({ ...it, n: it.n[lvl] });
   const row = (kind, id, amount, name, small) => `<li><button data-do="how" data-${kind}="${id}"><b>${amount}</b><span>${name}${small ? `<small>${small}</small>` : ''}</span>${icon('go')}</button></li>`;
   // A stretch is only a key, an exercise is an item with numbers.
@@ -203,7 +243,7 @@ function workoutBody(w) {
       : `<ul class="moves">${P.partsOf(b).map(line).join('')}</ul>`;
     return `<div class="block"><h3>${text.title}</h3><p>${text.how}</p>${list}</div>`;
   });
-  return `<p class="note">${w.steady ? t.steady : t.note}</p>
+  return `<p class="note">${P.noteFor(w)}</p>${w.load ? barSetting(w, `Bar and plates together. Take ${P.LOADS[w.load].hint}. It stays on for the whole workout.`) : ''}
     ${stretching ? '' : `<div class="seg" role="group" aria-label="Level">${P.LEVELS.map((l, n) => `<button data-do="level" data-n="${n}" aria-pressed="${n === lvl}">${l}</button>`).join('')}</div>`}
     <p class="phase"><span>First: warm-up</span><span>3 min</span></p>
     ${blocks.join('')}
@@ -250,7 +290,8 @@ function viewToday() {
   const pip = d => { const s = sessionsOn(P.dayKey(d))[0]; return `<i class="${s ? `on t-${typeOf(s)}` : trains(d) ? '' : 'free'}"></i>`; };
   return `<header class="top"><div><h1>${dayName(now)}</h1><p class="sub">${dateText(now, { day: 'numeric', month: 'long' })}</p></div>
       <div><p class="sub">${got > goal ? got : `${got} of ${goal}`} this week</p><div class="pips" aria-hidden="true">${days.map(pip).join('')}</div></div></header>
-    <div class="cols"><div class="stack">${db.kv.active ? resumeCard() : ''}${done.length ? doneCard(done) : workoutCard(planOn(now), now)}</div>
+    ${db.kv.walk || done.length ? '' : gearSwitch(planOn(now))}
+    <div class="cols"><div class="stack">${db.kv.walk ? walkingCard() : (db.kv.active ? resumeCard() : '') + (done.length ? doneCard(done) : workoutCard(planOn(now), now))}</div>
     <div class="stack">${alarmCard()}${warnCard()}${weekCard(now)}</div></div>`;
 }
 function resumeCard() {
@@ -259,11 +300,13 @@ function resumeCard() {
     <p>${a.pos >= 1200 ? 'You reached the end but have not saved it yet.' : `${clock(1200 - Math.max(0, a.pos))} left.`}</p>
     <div class="row">${a.pos >= 1200 ? '' : '<button class="btn primary grow" data-do="resume">Continue</button>'}<button class="btn grow" data-do="wrap-up">Save what I did</button></div></section>`;
 }
+const howLong = w => hours(w.walk ? trip(w).mins : 20);
 function workoutCard(w, day) {
-  return `<section class="hero t-${w.type}"><p class="meta"><span>${icon(w.type)}${P.TYPES[w.type].long}</span><span>${trains(day) ? '' : 'Optional, '}20 min</span></p>
+  const key = P.dayKey(day);
+  return `<section class="hero t-${w.type}"><p class="meta"><span>${icon(w.type)}${P.TYPES[w.type].long}</span><span>${trains(day) ? '' : 'Optional, '}${howLong(w)}</span></p>
       <h2>${esc(w.name)}</h2>${chips(w)}
-      <div class="row"><button class="btn primary" data-do="start" data-w="${w.id}">${icon('play')}Start workout</button><button class="btn" data-do="library" data-day="${P.dayKey(day)}">${icon('swap')}Swap</button></div></section>
-    <section class="card">${workoutBody(w)}</section>`;
+      <div class="row"><button class="btn primary" data-do="start" data-w="${w.id}">${icon('play')}Start ${w.walk ? 'walking' : 'workout'}</button><button class="btn" data-do="library" data-day="${key}">${icon('swap')}Swap</button></div></section>
+    <section class="card">${workoutBody(w, key)}</section>`;
 }
 function doneCard(done) {
   const s = done[done.length - 1], next = P.addDays(new Date(), 1), w = planOn(next);
@@ -284,7 +327,7 @@ function weekCard(now) {
     const key = P.dayKey(d), s = sessionsOn(key)[0], w = planOn(d), type = s ? typeOf(s) : w.type, isNow = key === todayKey(), past = key < todayKey();
     const tag = s ? `<span class="tag ok">${icon('check')}Done</span>` : isNow ? '<span class="tag ok">Today</span>'
       : missed(d) ? '<span class="tag">Missed</span>' : past ? '' : trains(d) ? icon('go') : '<span class="tag">Optional</span>';
-    return `<li class="${isNow ? 'now' : ''}"><button data-do="peek" data-day="${key}"><span class="day">${shortDay(d)}</span>${typeIcon(type)}<span><strong>${esc(s ? s.name : w.name)}</strong><small>${P.TYPES[type].name}</small></span>${tag}</button></li>`;
+    return `<li class="${isNow ? 'now' : ''}"><button data-do="peek" data-day="${key}"><span class="day">${shortDay(d)}</span>${typeIcon(type)}<span><strong>${esc(s ? s.name : w.name)}</strong><small>${P.TYPES[type].name}${!s && w.walk ? `, ${howLong(w)}` : ''}</small></span>${tag}</button></li>`;
   }).join('')}</ul>${weekDays(now).every(trains) ? '' : '<p class="sub">Days without an alarm are optional. Switch them on in the Alarm tab to train the full week.</p>'}</section>`;
 }
 const entryText = e => { const ex = exercise(e.ex); return `<span class="nb">${num(e.n)}${ex && ex.unit !== 'reps' ? ' ' + ex.unit : ''}${e.kg ? ` · ${num(e.kg)} kg` : ''}</span>`; };
@@ -292,7 +335,13 @@ const entryText = e => { const ex = exercise(e.ex); return `<span class="nb">${n
 const target = it => { const x = P.EXERCISES[it.x]; return `${it.n}${x.unit === 'sec' ? ' s' : ''} ${x.name.toLowerCase()}${x.side ? ' each side' : ''}`; };
 const nameOf = e => (exercise(e.ex) || { name: 'Exercise' }).name;
 const sessionText = s => db.entry.filter(e => e.ses === s.id).map(e => { const ex = exercise(e.ex); return `${num(e.n)}${ex && ex.unit !== 'reps' ? ' ' + ex.unit : ''} ${nameOf(e).toLowerCase()}`; }).map(esc).join(', ');
-const sessionLine = s => { const what = sessionText(s); return `${mins(s)}${what ? `: ${what}` : ''}`; };
+function sessionLine(s) {
+  if (P.byId[s.w] && P.byId[s.w].walk) {
+    const es = db.entry.filter(e => e.ses === s.id), km = es.find(e => (exercise(e.ex) || {}).unit === 'km'), pack = es.find(e => e.kg);
+    return [mins(s), km && `${num(km.n)} km`, pack && `${num(pack.kg)} kg backpack`].filter(Boolean).join(', ');
+  }
+  const what = sessionText(s); return `${mins(s)}${what ? `: ${what}` : ''}`;
+}
 
 /* ---------- Log ---------- */
 function viewLog() {
@@ -346,12 +395,12 @@ function historyCard() {
 /* ---------- Alarm and settings ---------- */
 function viewAlarm() {
   const a = alarms(), names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-  const mix = weekDays(new Date()).filter(trains).map(d => P.WEEKS[0][P.weekday(d)].type);
+  const mix = weekDays(new Date()).filter(trains).map(d => P.typeAt(P.weekday(d)));
   const first = db.entry.concat(db.session).reduce((m, e) => (m && m < e.day ? m : e.day), '');
   return `<header class="top"><h1>Alarm and settings</h1></header><div class="cols"><div class="stack">
     <section class="card"><div class="split"><div><h2>Workout alarm</h2><p class="sub">${a.on ? (nextAlarm() ? `Next: ${nextAlarm()}` : 'No day is switched on') : 'Off'}</p></div>
         <input type="checkbox" class="switch" id="alarmOn" data-chg="alarm-on" ${a.on ? 'checked' : ''} aria-label="Workout alarm"></div>
-      <ul class="days">${a.days.map((d, n) => `<li class="${d.on && a.on ? '' : 'off'}"><span class="day">${names[n].slice(0, 3)}<small>${P.TYPES[P.WEEKS[0][n].type].name}</small></span><input type="time" id="t${n}" data-chg="alarm-time" data-n="${n}" value="${d.t}" aria-label="${names[n]} time" required><input type="checkbox" class="switch" id="d${n}" data-chg="alarm-day" data-n="${n}" ${d.on ? 'checked' : ''} aria-label="${names[n]}"></li>`).join('')}</ul>
+      <ul class="days">${a.days.map((d, n) => `<li class="${d.on && a.on ? '' : 'off'}"><span class="day">${names[n].slice(0, 3)}<small>${P.TYPES[P.typeAt(n)].name}</small></span><input type="time" id="t${n}" data-chg="alarm-time" data-n="${n}" value="${d.t}" aria-label="${names[n]} time" required><input type="checkbox" class="switch" id="d${n}" data-chg="alarm-day" data-n="${n}" ${d.on ? 'checked' : ''} aria-label="${names[n]}"></li>`).join('')}</ul>
       <p class="sub">Your training days: ${TYPES.map(t => `${mix.filter(m => m === t).length} ${P.TYPES[t].name.toLowerCase()}`).join(', ')}. Days that are switched off are optional.</p>
       <p class="sub">The alarm stays quiet on days when you have already trained.</p>
       <button class="btn" data-do="test">Test the alarm</button></section>
@@ -375,30 +424,30 @@ function saveAlarms(a) {
 /* ---------- sheets ---------- */
 const SHEETS = {
   how({ x, m }) {
-    const e = x ? P.EXERCISES[x] : P.MOVES[m], twice = m && e.side;
+    const e = x ? P.EXERCISES[x] : P.move(m, gear()), twice = m && e.side;
     return [e.name, `<p>${P.sided(e.cue)}${twice ? ' Then the other side.' : ''}</p>${e.easy ? `<p><strong>Too hard?</strong> ${P.sided(e.easy)}</p>` : ''}${ui.sheet.from ? '<button class="btn" data-do="how-back">Back</button>' : ''}`];
   },
   peek({ day, w: id }) {
     const d = day && P.fromKey(day), s = day && sessionsOn(day)[0], w = P.byId[id] || planOn(d);
     const title = day ? `${dayName(d)}: ${s ? s.name : w.name}` : w.name;
     if (s) return [title, `<p>${sessionLine(s)}</p>`];
-    return [title, `<p class="ahead">${typeIcon(w.type)}<span>${P.TYPES[w.type].long}, 20 min</span></p>${chips(w)}
-      <div class="row"><button class="btn primary grow" data-do="start" data-w="${w.id}">${icon('play')}Start now</button>${day && day >= todayKey() ? `<button class="btn grow" data-do="library" data-day="${day}">${icon('swap')}Swap</button>` : ''}</div>${workoutBody(w)}`];
+    return [title, `<p class="ahead">${typeIcon(w.type)}<span>${P.TYPES[w.type].long}, ${howLong(w)}</span></p>${chips(w)}
+      <div class="row"><button class="btn primary grow" data-do="start" data-w="${w.id}">${icon('play')}Start now</button>${day && day >= todayKey() ? `<button class="btn grow" data-do="library" data-day="${day}">${icon('swap')}Swap</button>` : ''}</div>${workoutBody(w, day >= todayKey() ? day : '')}`];
   },
   library({ day }) {
     const cur = day && planOn(P.fromKey(day)), where = {};
     if (day) {
       for (const d of weekDays(P.fromKey(day))) {
         const key = P.dayKey(d), s = sessionsOn(key)[0];
-        if (s) where[s.w] = `Done on ${dayName(d)}`;
-        else if (key >= todayKey()) where[planOn(d).id] = `Planned for ${dayName(d)}`;
-        else if (missed(d)) where[planOn(d).id] = `Missed on ${dayName(d)}`;
+        if (s) where[(P.byId[s.w] || {}).base] = `Done on ${dayName(d)}`;
+        else if (key >= todayKey()) where[planOn(d).base] = `Planned for ${dayName(d)}`;
+        else if (missed(d)) where[planOn(d).base] = `Missed on ${dayName(d)}`;
       }
     }
     const order = cur ? [cur.type, ...TYPES.filter(t => t !== cur.type)] : TYPES;
-    return [day ? `Swap ${dayName(P.fromKey(day))}` : 'Pick a workout', `${day ? '<p class="sub">If you pick a workout that is planned for another day this week, the two days trade places.</p>' : ''}
-      ${order.map(t => `<div><h3 class="ahead">${typeIcon(t)}${P.TYPES[t].long}</h3><ul class="pick">${P.WORKOUTS.filter(w => w.type === t && !(cur && w.id === cur.id)).map(w =>
-        `<li><button data-do="${day ? 'swap' : 'peek'}" data-w="${w.id}" ${day ? `data-day="${day}"` : ''}><strong>${esc(w.name)}</strong><small>${P.contents(w).map(x => x.name).join(', ')}${where[w.id] ? `. <b>${where[w.id]}</b>` : ''}</small></button></li>`).join('')}</ul></div>`).join('')}`];
+    return [day ? `Swap ${dayName(P.fromKey(day))}` : 'Pick a workout', `${day ? '<p class="sub">If you pick a workout that is planned for another day this week, the two days trade places.</p>' : ''}${gearSwitch()}
+      ${order.map(t => `<div><h3 class="ahead">${typeIcon(t)}${P.TYPES[t].long}</h3><ul class="pick">${P.listFor(gear()).filter(w => w.type === t && !(cur && w.id === cur.id)).map(w =>
+        `<li><button data-do="${day ? 'swap' : 'peek'}" data-w="${w.id}" ${day ? `data-day="${day}"` : ''}><strong>${esc(w.name)}</strong><small>${w.walk ? `${howLong(w)}, ${packText(w).toLowerCase()}` : P.contents(w).map(x => x.name).join(', ')}${where[w.base] ? `. <b>${where[w.base]}</b>` : ''}</small></button></li>`).join('')}</ul></div>`).join('')}`];
   },
   exercise({ id }) {
     const x = exercise(id), m = dayTotals(id), list = entriesOf(id).sort((a, b) => b.ts - a.ts), r = ui.range, now = new Date();
@@ -421,6 +470,7 @@ const SHEETS = {
     const x = exercise(id), lib = P.EXERCISES[x.lib];
     return [`Log ${x.name}`, `<form class="stack" data-submit="amount" data-id="${id}"><label class="field">Amount in ${esc(x.unit)}<input type="number" id="amt" inputmode="decimal" min="0.01" max="100000" step="any" required></label>
       ${lib && lib.kb ? `<label class="field">Kettlebell weight<select id="amtKg">${KGS.map(k => `<option value="${k}" ${k === bell() ? 'selected' : ''}>${k} kg</option>`).join('')}</select></label>` : ''}
+      ${lib && (lib.bb || lib.pack) ? `<label class="field">${lib.bb ? 'Weight on the bar' : 'Backpack'} in kg<input type="number" id="amtKg" inputmode="decimal" min="0" max="500" step="any" value="${kgFor(x)}"></label>` : ''}
       <button class="btn primary">Save</button></form>`];
   },
   add() {
@@ -431,6 +481,13 @@ const SHEETS = {
   import() {
     return ['Bring over my old web log', `<p>Open the old Rep Counter page in the browser you used it in, scroll down to Backup and tap <strong>Copy backup</strong>. Then paste it here. You only do this once.</p>
       <form class="stack" data-submit="import"><textarea id="old" aria-label="Copied backup" required></textarea><button class="btn primary">Add to my log</button></form>`];
+  },
+  // The end of a walk. What is typed stays in ui.sheet, because people look up the distance in another app.
+  arrive(v) {
+    const input = (id, name, more) => `<label class="field">${name}<input type="number" inputmode="decimal" id="${id}" data-chg="note" value="${esc(v[id] ?? '')}" min="0" step="any" ${more}></label>`;
+    return [P.byId[db.kv.walk.w].name, `<form class="stack" data-submit="arrive">${input('wMins', 'Minutes', 'max="2880" required')}<p class="sub">Change the minutes if you forgot to stop the time.</p>
+      ${input('wKm', 'Distance in km (optional)', 'max="200" placeholder="From your watch or a map"')}${input('wKg', 'Backpack in kg', 'max="100"')}
+      <button class="btn primary">Save to my log</button></form><button class="btn" data-do="close">Keep walking</button><button class="btn plain danger" data-do="walk-drop">Delete this walk</button>`];
   },
   quit() {
     return ['Stop this workout?', `<div class="stack"><button class="btn primary" data-do="keep">Keep going</button><button class="btn" data-do="wrap-up">Stop and save what I did</button><button class="btn danger" data-do="drop">Stop without saving</button></div>`];
@@ -453,6 +510,24 @@ const actions = {
     toast(`${dayName(day)} is now ${P.byId[d.w].name}`);
   },
   level(d) { if (commit([kv('level', +d.n)])) render(); },
+  gear(d) {
+    const now = new Date(), w = planOn(now), out = d.g === 'outside', ops = out ? [] : [kv('gear', d.g)];
+    // The card on Today switches between a walk and 20 minutes with the same buttons.
+    if (!ui.sheet && !run && w.type === 'endurance' && out !== !!w.walk) ops.push(kv('swaps', P.putOn(now, out ? P.walkFor(now) : P.indoorFor(now, w.base), db.kv.swaps)));
+    if (!commit(ops)) return;
+    sharePlan(); render();
+    if (run) startWorkout(P.idIn(run.w.base, d.g), true);
+  },
+  kind(d) { if (commit([kv('swaps', P.putOn(P.fromKey(d.day), d.w, db.kv.swaps))])) { sharePlan(); render(); } },
+  // steppers: change the number, then do the same as if it had been typed
+  step(d, el) { const box = $('input', el.parentElement); box.value = Math.max(0, Math.round((+box.value + +d.n) * 100) / 100); actions[box.dataset.chg](box.dataset, box); },
+  bar(d, el) { if (+el.value > 0) commit([kv('bar', { ...db.kv.bar, [d.load]: limit(+el.value, 2.5, 500) })]); if (fin) renderFinish(); else render(); },
+  trip(d, el) {
+    const w = P.byId[d.w], v = d.k === 'mins' ? limit(Math.round(+el.value), 15, 1440) : limit(+el.value, 0, 100);
+    if (commit([kv('trips', { ...db.kv.trips, [w.id]: { ...trip(w), [d.k]: v } })])) sharePlan();
+    render();
+  },
+  note(d, el) { if (ui.sheet) ui.sheet[el.id] = el.value; },
   start(d) { startWorkout(d.w); },
   resume() { const a = db.kv.active; beginRun({ ...a, on: true }); },
   'wrap-up'() { ui.sheet = null; if (!run) loadRun({ ...db.kv.active, on: false }); finishRun(); },
@@ -468,7 +543,7 @@ const actions = {
     }
     openSheet('amount', { id: d.id }); $('#amt').focus();
   },
-  quick(d) { const x = exercise(d.id), lib = P.EXERCISES[x.lib]; addEntry(x, +d.n, lib && lib.kb ? bell() : 0); },
+  quick(d) { const x = exercise(d.id); addEntry(x, +d.n, kgFor(x)); },
   remove(d) {
     const doc = db[d.t].find(r => r.id === d.id);
     const parts = d.t === 'session' ? db.entry.filter(e => e.ses === d.id) : [];
@@ -483,6 +558,17 @@ const actions = {
   import() { openSheet('import'); },
   test() { N.testAlarm(); toast('Rings in 5 seconds. Lock your phone to see how it looks.'); },
   fix(d) { N.fix(d.kind); },
+  'walk-pause'() {
+    const a = db.kv.walk, now = Date.now();
+    if (commit([kv('walk', a.since ? { ...a, held: a.held + now - a.since, since: 0 } : { ...a, since: now })])) { shareWalk(); render(); }
+  },
+  'walk-end'() { const a = db.kv.walk; openSheet('arrive', { wMins: Math.max(1, Math.round(walked(a) / 60)), wKg: a.kg || '' }); },
+  'walk-drop'() {
+    const a = db.kv.walk;
+    if (!commit([kv('walk')])) return;
+    ui.sheet = null; shareWalk(); render();
+    toast('Walk deleted', 'Undo', () => { if (!db.kv.walk && commit([kv('walk', a)])) { shareWalk(); render(); } });
+  },
   'p-play'() { setRunning(!run.on); },
   'p-next'() { jump(1); },
   'p-prev'() { jump(-1); },
@@ -519,6 +605,17 @@ const submits = {
     ui.sheet = null; render(); toast(`${name} added`);
   },
   amount(d) { actions.amount(d); },
+  arrive() {
+    const a = db.kv.walk, w = P.byId[a.w], n = +field('wMins'), km = +field('wKm'), kg = +field('wKg');
+    if (!(n > 0)) return;
+    const ts = Date.now(), ses = `${a.day}:${uid()}`, ops = [put('session', { id: ses, w: w.id, name: w.name, day: a.day, ts, secs: Math.round(n * 60) })];
+    const add = (x, e) => { const { ex, op } = exerciseFor(x); if (op) ops.push(op); ops.push(put('entry', { id: uid(), ex: ex.id, ts, day: a.day, ses, ...e })); };
+    add(w.walk, kg > 0 ? { n, kg } : { n });
+    if (km > 0) add('dist', { n: km });
+    if (!commit([...ops, kv('walk')])) return;
+    ui.sheet = null; ui.tab = 'today'; shareWalk(); syncAlarms(); render(); $('#view').scrollTop = 0;
+    praise();
+  },
   rename(d) { const name = field('newName'); if (name && commit([put('exercise', { ...exercise(d.id), name })])) { render(); toast('Renamed'); } },
   import() { importOld(field('old')); },
 };
@@ -559,15 +656,58 @@ function importOld(text) {
   toast(`${count(n, 'entry', 'entries')} added to your log`);
 }
 
+/* ---------- a walk ----------
+   Only the start time and the pauses are stored, so the time is right even if Android closes the app on the way.
+   The signals to turn around and at the end come from the Android side. */
+const walked = a => Math.max(0, (a.since || Date.now()) - a.from - a.held) / 1000; // seconds without pauses
+const walkEnds = (a, part) => Date.now() + (a.mins * 60 * part - walked(a)) * 1000;
+function shareWalk() {
+  const a = db.kv.walk, at = part => (a.since ? 0 : Math.round(walkEnds(a, part)));
+  N.setWalk(a ? JSON.stringify({ day: a.day, half: at(0.5), end: at(1), length: hours(a.mins) }) : '');
+}
+function startWalk(w) {
+  const s = trip(w);
+  // A workout that was opened but never really started makes way, like for any other workout.
+  if (!commit([kv('walk', { w: w.id, day: todayKey(), mins: s.mins, kg: s.kg, from: Date.now(), held: 0, since: 0 }), ...(db.kv.active ? [kv('active')] : [])])) return;
+  ui.sheet = null; ui.tab = 'today'; shareWalk(); render(); $('#view').scrollTop = 0;
+  // Ask once for the permission to send the signals. After that the card only mentions it.
+  if (status.notif === false && !db.kv.asked) { commit([kv('asked', 1)]); N.fix('notif'); }
+}
+function walkText(a) {
+  const s = walked(a), at = part => timeText(new Date(walkEnds(a, part)));
+  if (a.since) return 'Paused. The time stands still until you continue.';
+  if (s < a.mins * 30) return `Turn around at ${at(0.5)} if you go back the same way. Your ${hours(a.mins)} are over at ${at(1)}.`;
+  return s < a.mins * 60 ? `More than half is done. Your ${hours(a.mins)} are over at ${at(1)}.` : `You did your ${hours(a.mins)}. Everything from here on is extra.`;
+}
+function walkingCard() {
+  const a = db.kv.walk, w = P.byId[a.w];
+  return `<section class="hero t-endurance"><p class="meta"><span>${icon('outside')}${w.name}</span>${a.kg ? `<span>${icon('pack')}${num(a.kg)} kg</span>` : ''}</p>
+      <p class="w-time" id="wTime" role="timer">${clock(walked(a))}</p><div class="p-bar"><i id="wBar" style="width:${limit(walked(a) / a.mins / 0.6, 0, 100)}%"></i></div><p id="wText">${walkText(a)}</p>
+      <div class="row"><button class="btn primary" data-do="walk-end">${icon('check')}Finish</button><button class="btn" data-do="walk-pause">${icon(a.since ? 'play' : 'pause')}${a.since ? 'Continue' : 'Pause'}</button></div></section>
+    ${status.notif === false ? '<section class="card warn"><p>Notifications are off, so you get no signal to turn around.</p><button class="btn" data-do="fix" data-kind="notif">Allow</button></section>' : ''}
+    <section class="card"><p>Lock your phone and enjoy the walk. The time keeps running, and you get a signal at half time and at the end.</p><ul class="tips">${w.tips.slice(1).map(t => `<li>${t}</li>`).join('')}</ul></section>`;
+}
+function paintWalk() {
+  const a = db.kv.walk, box = $('#wTime');
+  if (!box) return;
+  const put = (el, text) => { if (el.textContent !== text) el.textContent = text; };
+  put(box, clock(walked(a))); put($('#wText'), walkText(a));
+  $('#wBar').style.width = `${limit(walked(a) / a.mins / 0.6, 0, 100)}%`;
+}
+
 /* ---------- the guided workout ---------- */
 const READY = 10; // seconds to get in position before the 20 minutes start
 let run = null;   // the workout on screen
 let fin = null;   // the summary after it
 
-function startWorkout(wid) {
+// `pick`: came straight from the alarm, so the equipment can still be chosen while getting ready.
+function startWorkout(wid, pick) {
+  const w = P.byId[wid];
   // Never overwrite a workout that already has sets in it.
-  if (db.kv.active && db.kv.active.pos > 180) { ui.sheet = null; ui.tab = 'today'; render(); $('#view').scrollTop = 0; toast('Continue or save your open workout first'); return; }
-  beginRun({ wid, lvl: level(), day: todayKey(), pos: -READY, act: 0, rounds: {}, skipped: {}, on: true });
+  if (db.kv.walk || (db.kv.active && db.kv.active.pos > 180)) { ui.sheet = null; ui.tab = 'today'; render(); $('#view').scrollTop = 0; toast(db.kv.walk ? 'Finish your walk first' : 'Continue or save your open workout first'); return; }
+  if (w.walk) { startWalk(w); return; }
+  // Loading a barbell takes longer than the countdown, so that one waits for the play button.
+  beginRun({ wid, lvl: level(), day: todayKey(), pos: -READY, act: 0, rounds: {}, skipped: {}, on: !w.load, pick });
 }
 function loadRun(s) {
   const w = P.byId[s.wid];
@@ -585,9 +725,9 @@ function beginRun(s) {
   renderPlayer();
   $('#player').hidden = false;
   N.darkBars(true);
-  N.keepAwake(true);
+  N.keepAwake(run.on);
   backState();
-  announce();
+  if (run.on) announce();
 }
 const indexAt = pos => (pos < 0 ? -1 : run.ends.findIndex(e => pos < e));
 const stepStart = i => (i < 0 ? -READY : i === 0 ? 0 : run.ends[i - 1]);
@@ -606,12 +746,13 @@ function setRunning(on) {
   if (!on) N.hush();
   N.keepAwake(on);
   saveRun(); renderPlayer();
+  if (on && run.idx < 0) announce();
 }
 function askQuit() { setRunning(false); openSheet('quit'); }
 
 // Runs on the wall clock, so a slow or sleeping screen cannot stretch the workout.
 function tick() {
-  if (!run) return;
+  if (!run) { if (db.kv.walk) paintWalk(); return; }
   const now = Date.now(), d = Math.max(0, now - run.last) / 1000;
   run.last = now;
   if (!run.on) return;
@@ -637,6 +778,9 @@ function cues() {
     run.over = true;
     N.buzz(150); beep(520, 420); say(st.march ? 'March' : 'Rest');
   }
+  // A carry changes hands and a side plank changes sides at half time.
+  const half = it && P.EXERCISES[it.x].half;
+  if (half && !run.mid && st.secs - left() >= it.n / 2) { run.mid = true; N.buzz(150); beep(780, 250); say(half); }
   // Say what comes next while there is still time to get ready for it.
   if (st && !run.said && ((st.selfRest && st.secs >= 60 && s <= 10) || (st.flow && s <= 6))) {
     run.said = true;
@@ -651,7 +795,7 @@ function intro(st) {
   return st.secs >= 60 && st.side !== 'right' ? `${name}. ${cue}` : name;
 }
 function announce() {
-  run.beeped = 99; run.said = run.over = false;
+  run.beeped = 99; run.said = run.over = run.mid = false;
   const st = run.list[run.idx];
   N.buzz(st && (st.kind === 'work' || st.kind === 'hold') ? 350 : 150);
   if (st) beep(st.kind === 'rest' || quiet(st) ? 520 : 1040, 420);
@@ -689,7 +833,9 @@ function renderPlayer() {
   // While getting into position the screen already shows the stretch that follows.
   const show = st && st.kind === 'place' ? run.list[run.idx + 1] : st;
   let phase = '', what, cue = '';
-  if (!st) { phase = 'Get ready'; what = [esc(P.label(run.list[0]).name)]; cue = 'The warm-up starts in a moment.'; }
+  const waits = !st && !run.on && run.w.load; // for the barbell to be loaded
+  if (waits) { phase = 'Get ready'; what = [`Load the bar: ${num(barKg(run.w))} kg`]; cue = 'The weight stays on for the whole workout. Tap play when you are ready.'; }
+  else if (!st) { phase = 'Get ready'; what = [esc(P.label(run.list[0]).name)]; cue = 'The warm-up starts in a moment.'; }
   else if (st.kind === 'rest') what = ['Rest'];
   else {
     phase = { warm: 'Warm-up', cool: 'Cool-down', place: 'Get into position', hold: 'Hold' }[st.kind]
@@ -703,10 +849,10 @@ function renderPlayer() {
   const next = upNext(true), resting = st && st.kind === 'rest';
   el.innerHTML = `<div class="p-top"><button data-do="p-exit" aria-label="Stop workout">${icon('close')}</button><b id="pLeft"></b><button data-do="p-sound" aria-label="Sound: ${sound()}">${icon(sound())}</button></div>
     <div class="p-bar"><i id="pBar"></i></div>
-    <div class="p-main ${what.length > 2 ? 'many' : ''}"><div class="p-side"><p class="p-phase">${run.on ? phase : 'Paused'}</p><ul class="p-what ${what.length > 1 ? 'many' : ''}">${what.map(t => `<li>${t}</li>`).join('')}</ul></div>
+    <div class="p-main ${what.length > 2 ? 'many' : ''}"><div class="p-side"><p class="p-phase">${run.on || waits ? phase : 'Paused'}</p><ul class="p-what ${what.length > 1 ? 'many' : ''}">${what.map(t => `<li>${t}</li>`).join('')}</ul></div>
       <div class="p-time" id="pTime" role="timer"></div>
       ${st && st.amrap ? `<button class="p-round" data-do="p-round">+1 round<small>${run.rounds[run.idx] || 0} done</small></button>` : resting ? `<p class="p-then"><small>Next</small>${esc(next)}</p>` : `<p class="p-cue">${esc(cue)}</p>`}</div>
-    <p class="p-next">${next && !resting ? `<span>Next: <b>${esc(next)}</b></span>` : ''}</p>
+    ${!st && run.pick ? gearSwitch() : `<p class="p-next">${next && !resting ? `<span>Next: <b>${esc(next)}</b></span>` : ''}</p>`}
     <div class="p-ctl"><button data-do="p-prev" aria-label="Back">${icon('prev')}</button><button data-do="p-play" aria-label="${run.on ? 'Pause' : 'Continue'}">${icon(run.on ? 'pause' : 'play')}</button><button data-do="p-next" aria-label="Next">${icon('next')}</button></div>`;
   paint();
 }
@@ -739,6 +885,7 @@ function renderFinish() {
   const xs = P.exercisesIn(fin.w), am = fin.list.map((s, i) => (s.amrap ? i : -1)).filter(i => i >= 0);
   $('#finish').innerHTML = `<div class="fin"><div><h1>${fin.whole ? 'Workout done' : 'Stopped early'}</h1><p class="sub">${esc(fin.w.name)}, ${mins(fin)}</p></div>
     ${am.length ? `<section class="card"><h3>Rounds</h3><ul>${am.map((i, n) => `<li><span>${am.length > 1 ? (n ? 'Second part' : 'First part') : 'Rounds done'}</span><div class="stepper"><button data-do="f-round" data-i="${i}" data-n="-1" aria-label="One round less">${icon('minus')}</button><input value="${fin.rounds[i] || 0}" readonly aria-label="Rounds"><button data-do="f-round" data-i="${i}" data-n="1" aria-label="One round more">${icon('plus')}</button></div></li>`).join('')}</ul></section>` : ''}
+    ${fin.w.load ? `<section class="card">${barSetting(fin.w, 'Change it if you used another weight.')}</section>` : ''}
     ${xs.length ? `<section class="card"><h3>What you did</h3><p class="sub">Change a number if you did more or less.</p><ul>${xs.map(x => {
       const e = P.EXERCISES[x], v = fin.sums[x] || 0, by = e.unit === 'sec' ? 5 : 1;
       return `<li><span>${e.name}${e.unit === 'sec' ? ' <small>seconds</small>' : e.side ? ' <small>both sides</small>' : ''}</span><div class="stepper"><button data-do="f-step" data-x="${x}" data-n="-${by}" aria-label="Less">${icon('minus')}</button><input type="number" inputmode="numeric" min="0" id="f-${x}" data-chg="f-set" data-x="${x}" value="${v}" aria-label="${e.name}"><button data-do="f-step" data-x="${x}" data-n="${by}" aria-label="More">${icon('plus')}</button></div></li>`;
@@ -755,6 +902,7 @@ function saveFinish() {
     if (op) ops.push(op);
     const e = { id: uid(), ex: ex.id, n, ts, day: fin.day, ses: sid };
     if (P.EXERCISES[x].kb) e.kg = bell();
+    if (P.EXERCISES[x].bb) e.kg = barKg(fin.w);
     ops.push(put('entry', e));
   }
   ops.push(kv('active'));
@@ -763,6 +911,9 @@ function saveFinish() {
   $('#finish').hidden = true;
   ui.tab = 'today'; syncAlarms(); render();
   $('#view').scrollTop = 0;
+  praise();
+}
+function praise() {
   const s = streak();
   toast(s > 1 ? `Saved. That is ${s} in a row.` : 'Saved to your log');
 }
@@ -803,8 +954,9 @@ window.App = {
 function route() {
   const w = planOn(new Date());
   ui.tab = 'today'; ui.sheet = null; render();
-  if (db.kv.active) return;
-  if (!sessionsOn(todayKey()).length) startWorkout(w.id); else openSheet('library', {});
+  if (db.kv.active || db.kv.walk) return;
+  if (sessionsOn(todayKey()).length) openSheet('library', {});
+  else if (!w.walk) startWorkout(w.id, true); // before a walk there are shoes and a backpack to get ready
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && run) saveRun(); });
 
@@ -822,6 +974,7 @@ if (!db.exercise.length) {
   }
 }
 sharePlan();
+shareWalk();
 syncAlarms();
 render();
 {

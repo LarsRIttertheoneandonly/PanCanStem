@@ -11,12 +11,13 @@ test('screens', { concurrency: 6 }, async t => {
       assert.equal(await text(page, 'h1'), 'Monday');
       const week = await page.locator('.week strong').allInnerTexts();
       assert.equal(new Set(week).size, 7);
-      assert.deepEqual(await page.locator('.week small').allInnerTexts(), ['Strength', 'Endurance', 'Stretching', 'Strength', 'Endurance', 'Stretching', 'Endurance']);
+      assert.deepEqual(await page.locator('.week small').allInnerTexts(), ['Strength', 'Endurance', 'Stretching', 'Strength', 'Endurance', 'Stretching', 'Endurance, 45 min']);
       assert.equal(await text(page, '.hero h2'), week[0]);
       assert.equal((await calls(page, 'setAlarms')).at(-1).on, false);
       const plan = (await calls(page, 'setPlan')).at(-1);
-      assert.deepEqual(plan['2026-12-28'], { name: week[0], focus: 'Full-body strength' });
-      assert.deepEqual(plan['2027-01-02'], { name: week[5], focus: 'Stretching' });
+      assert.deepEqual(plan['2026-12-28'], { name: week[0], focus: 'Full-body strength', mins: 20 });
+      assert.deepEqual(plan['2027-01-02'], { name: week[5], focus: 'Stretching', mins: 20 });
+      assert.deepEqual(plan['2027-01-03'], { name: 'Backpack Walk', focus: 'Endurance', mins: 45 });
       assert.deepEqual((await docs(page)).exercise.map(e => e.name).slice(0, 3), ['Pull-ups', 'Dips', 'Kettlebell swings']);
       assert.deepEqual(page.errors, []);
     }),
@@ -195,6 +196,200 @@ test('screens', { concurrency: 6 }, async t => {
       assert.deepEqual(await page.locator('.week strong').allInnerTexts(), after);
     }),
 
+    t.test('equipment: the switch changes today, the week and the alarm, and is remembered', async t => {
+      const page = await open(t);
+      const week = () => page.locator('.week strong').allInnerTexts(), on = () => text(page, '.gear [aria-pressed=true]');
+      assert.equal(await on(), 'Kettlebell + bars');
+      assert.deepEqual(await page.locator('.gear button').allInnerTexts(), ['Bodyweight', 'Kettlebell + bars', 'Barbell'], 'no walk on a strength day');
+      await page.click('[data-g=body]');
+      assert.match(await text(page, '.hero .chips'), /^Door frame or post$/);
+      assert.match(await text(page, '.moves'), /Door frame rows/);
+      assert.equal((await calls(page, 'setPlan')).at(-1)['2027-01-01'].name, 'Fifteen Fifteen');
+      await page.click('[data-g=barbell]');
+      assert.equal((await week())[3], 'Barbell Basics');
+      assert.equal((await calls(page, 'setPlan')).at(-1)['2026-12-31'].name, 'Barbell Basics', 'the alarm text follows');
+      await page.click('[data-g=body]');
+      await page.reload();
+      assert.equal(await on(), 'Bodyweight');
+      // The list to choose from follows the switch too, and has its own.
+      await page.click('.hero [data-do=library]');
+      assert.match(await text(page, '.pick'), /Door frame rows/);
+      await page.click('.panel [data-g=barbell]');
+      assert.match(await text(page, '.pick'), /Barbell rows/);
+      await page.click('.panel [data-g=body]');
+      await page.click('.pick button:has(strong:text-is("Push and Pull"))');
+      assert.equal(await text(page, '.hero h2'), 'Push and Pull');
+      await page.click('[data-g=bell]');
+      assert.equal(await text(page, '.hero h2'), 'Thrust and Pull', 'the swap belongs to the day, not to the equipment');
+      await page.click('[data-g=body]');
+      await page.click('.hero [data-do=start]');
+      await page.evaluate(() => { run.pos = 1199.9; });
+      await page.clock.runFor(400);
+      await page.click('[data-do=f-save]');
+      const d = await docs(page);
+      assert.equal(d.session[0].w, 's6-body');
+      assert.ok(d.entry.length === 5 && d.entry.every(e => !e.kg));
+      assert.equal(await page.locator('.gear').count(), 0, 'no switch once the day is done');
+      assert.deepEqual(page.errors, []);
+    }),
+
+    t.test('barbell: one weight per workout, waits until the bar is loaded, the log keeps the weight', async t => {
+      const page = await open(t);
+      await page.click('[data-g=barbell]');
+      assert.match(await text(page, '.hero .chips'), /30 kg barbell/);
+      await page.click('.setting [aria-label^=More]');
+      assert.match(await text(page, '.hero .chips'), /32\.5 kg barbell/);
+      await page.fill('.setting input', '0'); await page.press('.setting input', 'Enter');
+      assert.equal(await page.inputValue('.setting input'), '32.5', 'a bar without weight is ignored');
+      await page.click('.hero [data-do=start]');
+      assert.match(await text(page, '#player'), /Get ready\s+Load the bar: 32\.5 kg/);
+      await page.clock.runFor(60_000);
+      assert.equal(await text(page, '#pLeft'), '20:00 left', 'loading takes as long as it takes');
+      assert.deepEqual([await calls(page, 'keepAwake'), await calls(page, 'speak')], [[false], []]);
+      await page.click('[data-do=p-play]');
+      assert.match((await calls(page, 'speak')).at(-1), /^Get ready/);
+      await page.clock.runFor(10_500);
+      assert.equal(await page.getAttribute('#player', 'class'), 'warm');
+      await page.evaluate(() => { run.pos = 1199.9; });
+      await page.clock.runFor(400);
+      await page.fill('#f-bbrow', '44'); await page.dispatchEvent('#f-bbrow', 'change');
+      await page.click('#finish .setting [aria-label^=More]');
+      assert.equal(await page.inputValue('#f-bbrow'), '44', 'changing the weight keeps the corrected reps');
+      await page.click('[data-do=f-save]');
+      const d = await docs(page), of = x => d.entry.find(e => d.exercise.find(o => o.id === e.ex).lib === x);
+      assert.deepEqual([d.session[0].w, of('bbrow').n, of('bbrow').kg, of('rdl').kg], ['s1-barbell', 44, 35, 35]);
+      await page.evaluate(() => { commit([kv('bar', { press: 60 })]); });
+      await go(page, 'log');
+      await page.click('.card:has-text("Barbell rows") [data-n="5"]');
+      await page.click('.card:has-text("Barbell rows") [data-do=amount]');
+      assert.equal(await page.inputValue('#amtKg'), '35', 'suggests the weight from last time');
+      await page.fill('#amt', '3'); await page.fill('#amtKg', '42.5'); await page.click('.panel .primary');
+      assert.deepEqual((await docs(page)).entry.slice(-2).map(e => [e.n, e.kg]), [[5, 35], [3, 42.5]]);
+    }),
+
+    t.test('from the alarm the equipment can still be chosen while getting ready', async t => {
+      const page = await open(t, { setup: () => { window.mockRoute = 'start'; } });
+      await page.clock.runFor(7_000);
+      await page.click('#player [data-g=body]');
+      assert.deepEqual(await page.evaluate(() => [run.wid, Math.round(run.pos), run.on]), ['s1-body', -10, true], 'the countdown starts again');
+      await page.click('#player [data-g=barbell]');
+      assert.match(await text(page, '#player'), /Load the bar: 30 kg/);
+      await page.click('#player [data-g=bell]');
+      await page.clock.runFor(11_000);
+      assert.equal(await page.evaluate(() => run.wid), 's1');
+      assert.equal(await page.locator('#player .gear').count(), 0, 'gone when the warm-up starts');
+      await page.evaluate(() => { dropRun(); render(); });
+      assert.equal(await text(page, '.gear [aria-pressed=true]'), 'Kettlebell + bars', 'the last choice stays');
+      await page.click('.hero [data-do=start]');
+      assert.equal(await page.locator('#player .gear').count(), 0, 'already chosen on the first screen');
+      const sun = await open(t, { time: '2027-01-03T10:00:00', setup: () => { window.mockRoute = 'start'; } });
+      assert.equal(await sun.evaluate(() => !!db.kv.walk), false, 'a walk does not start before the shoes are on');
+      assert.equal(await text(sun, '.hero h2'), 'Backpack Walk');
+    }),
+
+    t.test('endurance days: 20 minutes or a walk with one tap', async t => {
+      const page = await open(t, { time: '2026-12-29T10:00:00' });
+      const week = () => page.locator('.week strong').allInnerTexts(), before = await week();
+      await page.click('[data-g=outside]');
+      assert.equal(await text(page, '.gear [aria-pressed=true]'), 'Walk or hike');
+      assert.deepEqual(await week(), [before[0], 'Backpack Walk', ...before.slice(2)], 'the other days stay');
+      await page.click('[data-do=kind]:has-text("Hike")');
+      assert.match(await text(page, '.hero'), /Endurance\s+2 h\s+Backpack Hike/);
+      await page.reload();
+      assert.equal(await text(page, '.hero h2'), 'Backpack Hike');
+      await page.click('[data-g=barbell]');
+      assert.match(await text(page, '.hero'), /20 min\s+Two-Minute Engine\s+20 kg barbell/, 'an endurance weight is lighter');
+      assert.deepEqual(await page.evaluate(() => db.kv.swaps), {}, 'back to the plan');
+      const sun = await open(t, { time: '2027-01-03T10:00:00' });
+      await sun.click('[data-g=body]');
+      assert.match(await text(sun, '.hero'), /Optional, 20 min\s+Squat and March/);
+      assert.match(await text(sun, '#view'), /A steady day/);
+      await sun.click('[data-g=outside]');
+      assert.equal(await text(sun, '.hero h2'), 'Backpack Walk');
+    }),
+
+    t.test('a walk: remembers time and backpack, keeps time while the app is closed, sends signals, lands in the log', async t => {
+      const page = await open(t, { time: '2027-01-03T10:00:00' });
+      const now = () => page.evaluate(() => Date.now()), sent = async () => { const w = (await calls(page, 'setWalk')).at(-1), n = await now(); return [w.half && Math.round((w.half - n) / 60_000), w.end && Math.round((w.end - n) / 60_000), w.length]; };
+      await page.click('.setting >> nth=0 >> [aria-label^=More]');
+      await page.click('.setting >> nth=1 >> [aria-label^=Less]');
+      await page.reload();
+      assert.match(await text(page, '.hero'), /Optional, 1 h\s+Backpack Walk\s+7 kg backpack/);
+      assert.equal((await calls(page, 'setPlan')).at(-1)['2027-01-03'].mins, 60);
+      await page.click('.hero [data-do=start]');
+      assert.deepEqual(await sent(), [30, 60, '1 h']);
+      assert.match(await text(page, '#wText'), /Turn around at 10:30 .* over at 11:00/);
+      assert.equal(await page.locator('.gear').count(), 0);
+      await page.clock.runFor(1_000);
+      await page.clock.fastForward(19 * 60_000);
+      await page.reload(); // Android closed the app
+      assert.match(await text(page, '#wTime'), /^19:0\d$/);
+      await page.clock.fastForward(15 * 60_000);
+      await page.clock.runFor(300);
+      assert.match(await text(page, '#wText'), /More than half is done\. Your 1 h are over at 11:00/);
+      await page.click('[data-do=walk-pause]');
+      assert.deepEqual((await calls(page, 'setWalk')).at(-1), { day: '2027-01-03', half: 0, end: 0, length: '1 h' }, 'no signals during a break');
+      await page.clock.fastForward(20 * 60_000);
+      await page.clock.runFor(300);
+      assert.match(await text(page, '#wTime'), /^34:0\d$/, 'a break does not count');
+      await page.click('[data-do=walk-pause]');
+      assert.equal((await sent())[1], 26);
+      await page.clock.fastForward(30 * 60_000);
+      await page.clock.runFor(300);
+      assert.match(await text(page, '#wTime'), /^1:04:0\d$/);
+      assert.match(await text(page, '#wText'), /You did your 1 h/);
+      await page.click('[data-do=walk-end]');
+      assert.equal(await page.inputValue('#wMins'), '64');
+      await page.fill('#wKm', '5.2'); await page.locator('#wKg').focus();
+      await page.evaluate(() => { document.activeElement.blur(); App.resume(); });
+      assert.equal(await page.inputValue('#wKm'), '5.2', 'a look at another app does not lose what was typed');
+      await page.click('.panel .primary');
+      assert.equal((await calls(page, 'setWalk')).at(-1), '');
+      const d = await docs(page), lib = e => d.exercise.find(x => x.id === e.ex).lib;
+      assert.deepEqual(d.entry.map(e => [lib(e), e.n, e.kg]), [['ruck', 64, 7], ['dist', 5.2, undefined]]);
+      assert.deepEqual([d.session[0].w, d.session[0].secs, d.session[0].day], ['o1', 3840, '2027-01-03']);
+      assert.match(await text(page, '.hero'), /Done for today\s+Backpack Walk\s+1 h 4 min, 5\.2 km, 7 kg backpack/);
+      await go(page, 'progress');
+      assert.match(await text(page, '#view'), /Distance on foot/);
+      assert.deepEqual(await page.locator('.key b').allInnerTexts(), ['0', '1', '0'], 'counts as endurance');
+      assert.deepEqual(page.errors, []);
+    }),
+
+    t.test('a walk in progress is safe: nothing else starts, deleting can be undone, midnight does not matter', async t => {
+      const page = await open(t, { time: '2027-01-03T23:30:00', setup: () => { window.mockStatus = { notif: false }; } });
+      await page.click('.hero [data-do=start]');
+      assert.deepEqual(await calls(page, 'fix'), ['notif'], 'asks for the permission to send signals');
+      assert.match(await text(page, '.warn'), /no signal to turn around/);
+      await page.evaluate(() => { startWorkout('s1'); });
+      assert.match(await text(page, '#toast'), /Finish your walk first/);
+      assert.equal(await page.isVisible('#player'), false);
+      await page.click('[data-do=walk-end]');
+      await page.click('[data-do=walk-drop]');
+      assert.equal(await page.locator('#wTime').count(), 0);
+      await page.click('#toast button');
+      await page.clock.fastForward(60 * 60_000);
+      await page.reload();
+      assert.match(await text(page, '#wTime'), /^1:00:0\d$/);
+      await page.click('[data-do=walk-end]');
+      await page.fill('#wMins', '45'); await page.fill('#wKg', '');
+      await page.click('.panel .primary');
+      const d = await docs(page);
+      assert.deepEqual([d.session[0].day, d.session[0].secs, d.entry.length, d.entry[0].day, d.entry[0].kg], ['2027-01-03', 2700, 1, '2027-01-03', undefined]);
+      await page.evaluate(() => { startWorkout('s1'); setRunning(false); $('#player').hidden = true; run = null; startWorkout('o2'); });
+      assert.deepEqual(await page.evaluate(() => [db.kv.walk.w, db.kv.active]), ['o2', undefined], 'a workout that never got going makes way');
+      assert.deepEqual(await calls(page, 'fix'), [], 'asks only once');
+      assert.equal((await calls(page, 'setWalk')).at(-1).length, '1 h 30 min');
+    }),
+
+    t.test('a side plank says when to change sides', async t => {
+      const page = await open(t);
+      await page.evaluate(() => { startWorkout('s2-body'); const n = run.list.findIndex(s => s.items && s.items[0].x === 'sideplank'); run.pos = stepStart(n) + 18; run.idx = n; announce(); });
+      await page.clock.runFor(1_000);
+      assert.match((await calls(page, 'speak')).at(-1), /^Side plank, 40 seconds/);
+      await page.clock.runFor(1_500);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Switch sides');
+    }),
+
     t.test('log: quick add, undo, own amount with weight, new exercise, delete with undo', async t => {
       const page = await open(t);
       await go(page, 'log');
@@ -282,8 +477,8 @@ test('screens', { concurrency: 6 }, async t => {
     t.test('the weekend is optional until its alarm is switched on', async t => {
       const page = await open(t, { time: '2027-01-03T10:00:00' }); // a Sunday
       const tags = () => page.locator('.week .tag').allInnerTexts();
-      assert.match(await text(page, '.hero'), /Endurance\s+Optional, 20 min/);
-      assert.match(await text(page, '#view'), /A steady day/);
+      assert.match(await text(page, '.hero'), /Endurance\s+Optional, 45 min/);
+      assert.match(await text(page, '#view'), /slow enough to talk/);
       assert.deepEqual(await tags(), ['Today'], 'days before the first start are not missed');
       await page.evaluate(() => { commit(db.exercise.map(e => put('exercise', { ...e, at: e.at - 30 * 864e5 }))); render(); });
       assert.deepEqual(await tags(), ['Missed', 'Missed', 'Missed', 'Missed', 'Missed', 'Today'], 'an optional Saturday is not missed');
@@ -298,7 +493,7 @@ test('screens', { concurrency: 6 }, async t => {
       assert.doesNotMatch(await text(page, '#view'), /optional/i, 'nothing is optional any more');
       assert.match(await text(page, '.top'), /0 of 7 this week/);
       await page.click('[data-do=library]');
-      assert.equal(await page.locator('.pick button').count(), 20, 'everything except the one being swapped');
+      assert.equal(await page.locator('.pick button').count(), 23, '21 workouts and 3 walks, without the one being swapped');
     }),
 
     t.test('a free weekend does not break the streak, a missed training day does', async t => {
@@ -376,7 +571,7 @@ test('screens', { concurrency: 6 }, async t => {
     t.test('explanations open from the plan, for exercises and for stretches', async t => {
       const page = await open(t, { time: '2026-12-30T10:00:00' });
       assert.match(await text(page, '.hero'), /Stretching/);
-      assert.equal(await page.locator('.seg').count(), 0, 'stretching has no levels');
+      assert.equal(await page.locator('.card .seg').count(), 0, 'stretching has no levels');
       await page.evaluate(() => openSheet('peek', { w: 's2' }));
       assert.match(await text(page, '.panel .chips'), /Pull-up bar\s+Dip bars/, 'the warm-up needs the pull-up bar');
       await page.click('.panel [data-do=close]');
