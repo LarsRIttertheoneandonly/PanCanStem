@@ -43,6 +43,8 @@ public final class AlarmService extends Service {
     private PowerManager.WakeLock wake;
 
     static void start(Context c) {
+        // The phone could fall asleep again before the service runs.
+        wakeLock(c).acquire(10_000);
         try {
             c.startForegroundService(new Intent(c, AlarmService.class));
         } catch (IllegalStateException e) {
@@ -50,6 +52,10 @@ public final class AlarmService extends Service {
             Log.w("RepCounter", "Alarm service refused", e);
             c.getSystemService(NotificationManager.class).notify(RINGING, notification(c, false));
         }
+    }
+
+    private static PowerManager.WakeLock wakeLock(Context c) {
+        return c.getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RepCounter:alarm");
     }
 
     static void stop(Context c) {
@@ -63,7 +69,7 @@ public final class AlarmService extends Service {
         Alarms.cancelSnooze(this);
         if (!ringing) {
             ringing = true;
-            wake = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "RepCounter:alarm");
+            wake = wakeLock(this);
             wake.acquire(RING_MS + 10_000);
             ring();
         }
@@ -79,29 +85,34 @@ public final class AlarmService extends Service {
         if (!inCall) {
             audio.requestAudioFocus(focus);
             // The alarm sound chosen in the phone's settings, or the app's own if that one cannot be played.
-            if (!play(Settings.System.DEFAULT_ALARM_ALERT_URI)) {
-                play(Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.alarm));
-            }
+            play(Settings.System.DEFAULT_ALARM_ALERT_URI, Uri.parse("android.resource://" + getPackageName() + "/" + R.raw.alarm));
         }
         vibrator(this).vibrate(VibrationEffect.createWaveform(new long[] {0, 700, 500}, 0),
                 VibrationAttributes.createForUsage(VibrationAttributes.USAGE_ALARM));
     }
 
-    private boolean play(Uri sound) {
-        MediaPlayer p = new MediaPlayer();
-        try {
-            p.setAudioAttributes(ALARM);
-            p.setDataSource(this, sound);
-            p.setLooping(true);
-            p.prepare();
-            p.start();
-            player = p;
+    private void play(Uri sound, Uri otherwise) {
+        player = new MediaPlayer();
+        player.setAudioAttributes(ALARM);
+        player.setLooping(true);
+        player.setOnPreparedListener(MediaPlayer::start);
+        player.setOnErrorListener((p, what, extra) -> {
+            playInstead(otherwise);
             return true;
+        });
+        try {
+            player.setDataSource(this, sound);
+            player.prepareAsync(); // a slow sound must not hold up the screen
         } catch (IOException | RuntimeException e) {
-            Log.w("RepCounter", "Cannot play " + sound, e);
-            p.release();
-            return false;
+            playInstead(otherwise);
         }
+    }
+
+    private void playInstead(Uri sound) {
+        Log.w("RepCounter", "Cannot play the alarm sound");
+        player.release();
+        player = null;
+        if (sound != null) play(sound, null);
     }
 
     /** Nobody answered: go quiet and leave a normal notification. */
@@ -170,8 +181,8 @@ public final class AlarmService extends Service {
                 .setDeleteIntent(Alarms.broadcast(c, Alarms.DISMISS)) // Android 14 and newer let you swipe it away
                 .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
                 .setContentIntent(ringing ? screen : start)
-                .addAction(action(c, R.string.start, start))
-                .addAction(action(c, R.string.snooze, Alarms.broadcast(c, Alarms.SNOOZE)))
+                .addAction(action(c, R.string.start_short, start))
+                .addAction(action(c, R.string.snooze_short, Alarms.broadcast(c, Alarms.SNOOZE)))
                 .addAction(action(c, R.string.not_now, Alarms.broadcast(c, Alarms.DISMISS)));
         if (ringing) b.setFullScreenIntent(screen, true);
         return b.build();

@@ -10,6 +10,9 @@
     <string name="start">Start workout</string>
     <string name="snooze">Snooze 10 min</string>
     <string name="not_now">Not now</string>
+    <!-- Notification buttons have less room. -->
+    <string name="start_short">Start</string>
+    <string name="snooze_short">Snooze</string>
     <string name="missed">You missed your workout alarm</string>
     <string name="missed_text">%1$s is still waiting. It takes 20 minutes.</string>
     <string name="missed_any">There is still time for 20 minutes.</string>

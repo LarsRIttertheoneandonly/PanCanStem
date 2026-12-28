@@ -268,7 +268,7 @@ public final class MainActivity extends Activity {
                 Store.get(c).write(ops);
                 return "";
             } catch (JSONException | RuntimeException e) {
-                return String.valueOf(e.getMessage());
+                return e.toString();
             }
         }
 
