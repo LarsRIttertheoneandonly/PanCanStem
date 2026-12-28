@@ -37,7 +37,7 @@ final class Alarms {
         prefs(c).edit().putString("config", config).apply();
     }
 
-    /** plan: {"2026-12-28":{"name":"Pull and Swing","focus":"Back and hips"}, ...} */
+    /** plan: {"2026-12-28":{"name":"The Big Four","focus":"Full-body strength"}, ...} */
     static void savePlan(Context c, String plan) {
         prefs(c).edit().putString("plan", plan).apply();
     }

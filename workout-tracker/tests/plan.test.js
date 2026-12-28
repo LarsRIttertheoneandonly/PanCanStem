@@ -3,55 +3,112 @@ const test = require('node:test');
 const assert = require('node:assert');
 const P = require('../android/app/src/main/assets/plan.js');
 
+const LVLS = [0, 1, 2];
+const parts = w => w.main.flatMap(P.partsOf);
+const gear = w => parts(w).map(h => (h.x ? P.EXERCISES[h.x] : P.MOVES[h]));
+
 test('every workout is exactly 20 minutes at every level', () => {
-  for (const w of P.WORKOUTS) for (const lvl of [0, 1, 2]) {
-    const secs = P.steps(w, lvl).reduce((a, s) => a + s.secs, 0);
-    assert.equal(secs, 1200, `${w.id} level ${lvl}`);
+  for (const w of P.WORKOUTS) for (const lvl of LVLS) {
+    assert.equal(P.steps(w, lvl).reduce((a, s) => a + s.secs, 0), 1200, `${w.id} level ${lvl}`);
     assert.equal(w.main.reduce((a, b) => a + P.secsOf(b), 0), 900, `${w.id} main part`);
   }
 });
 
-test('all exercises and moves exist, and harder levels never ask for less', () => {
+test('all exercises and moves exist, are explained, and harder levels never ask for less', () => {
   for (const w of P.WORKOUTS) {
-    for (const s of P.steps(w, 1)) assert.ok(s.kind === 'rest' || s.move ? s.kind === 'rest' || P.MOVES[s.move] : s.items.length, w.id);
-    for (const b of w.main) for (const it of b.items || (b.stations || []).flat()) {
-      assert.ok(P.EXERCISES[it.x], `${w.id} ${it.x}`);
-      assert.ok(it.n.length === 3 && it.n[0] <= it.n[1] && it.n[1] <= it.n[2] && it.n[0] > 0, `${w.id} ${it.x} ${it.n}`);
+    for (const s of P.steps(w, 1)) {
+      if (s.kind === 'rest' || s.kind === 'place') continue;
+      if (s.items) { assert.ok(s.items.length, w.id); continue; }
+      const { name, cue } = P.label(s);
+      assert.ok(name && cue.length > 15 && !/[{}]/.test(name + cue), `${w.id} ${s.move}`);
+      assert.equal(/\b(left|right)\b/.test(cue), !!P.MOVES[s.move].side, `${s.move} names a side only if it has one`);
+    }
+    for (const h of parts(w)) {
+      if (!h.x) { assert.ok(P.MOVES[h].area && P.MOVES[h].easy, `${w.id} ${h}`); continue; }
+      assert.ok(P.EXERCISES[h.x].cue && P.EXERCISES[h.x].easy, `${w.id} ${h.x}`);
+      assert.ok(h.n.length === 3 && h.n[0] <= h.n[1] && h.n[1] <= h.n[2] && h.n[0] > 0, `${w.id} ${h.x} ${h.n}`);
     }
   }
 });
 
-test('the reps fit into the time of their step', () => {
+test('the reps fit into the time of their step, and strength leaves time to recover', () => {
   // Seconds per rep at a brisk but clean pace, plus time to switch exercise.
-  const pace = { swing: 1.65, deadlift: 2.5, goblet: 2.7, lunge: 2.6, thruster: 3.4, row: 2, press: 2.7, cleanpress: 4.4,
-    pullup: 3, chinup: 3, kneeraise: 2, dip: 2.4, pushup: 1.9 };
-  for (const w of P.WORKOUTS) for (const lvl of [0, 1, 2]) for (const s of P.steps(w, lvl)) {
+  const pace = { swing: 1.65, sldl: 3, goblet: 2.7, lunge: 2.6, split: 2.8, thruster: 3.4, row: 2, press: 2.7, cleanpress: 4.4,
+    pullup: 3, chinup: 3, kneeraise: 2, kneedip: 2, dip: 2.4, pushup: 1.9, burpee: 4.5 };
+  const slower = { 'Lower for 3 seconds': 2, 'Lower for 5 seconds': 4, 'Pause for 2 seconds at the bottom': 2 };
+  for (const w of P.WORKOUTS) for (const lvl of LVLS) for (const s of P.steps(w, lvl)) {
     if (s.kind !== 'work' || s.amrap) continue;
-    const need = s.items.reduce((a, it) => a + (P.EXERCISES[it.x].unit === 'sec' ? it.n : P.logged(it) * pace[it.x]), 0) + (s.items.length - 1) * 5;
-    assert.ok(need <= s.secs, `${w.id} level ${lvl}: ${s.items.map(P.amount)} needs ${need.toFixed(0)} s of ${s.secs}`);
+    const need = s.items.reduce((a, it) => a + (P.EXERCISES[it.x].unit === 'sec' ? it.n : P.logged(it) * (pace[it.x] + (slower[it.note] || 0))), 0)
+      + (s.items.length - 1) * 5 + (s.flow ? 4 : 0);
+    const have = w.type === 'strength' && s.selfRest ? s.secs * 0.8 : s.secs;
+    assert.ok(need <= have, `${w.id} level ${lvl}: ${s.items.map(P.amount)} needs ${need.toFixed(0)} s of ${have}`);
   }
 });
 
-test('each workout uses at least one of kettlebell, pull-up bar and dip bars', () => {
-  for (const w of P.WORKOUTS) assert.ok(P.exercisesIn(w).some(x => P.EXERCISES[x].gear || P.EXERCISES[x].kb), w.id);
-  for (const week of P.WEEKS) {
-    const all = new Set(week.flatMap(P.exercisesIn));
-    assert.ok(all.has('swing') && (all.has('pullup') || all.has('chinup')) && all.has('dip'), 'each week uses all three');
+test('every workout uses the kettlebell and at least one of the bars', () => {
+  for (const w of P.WORKOUTS) {
+    assert.ok(gear(w).some(g => g.kb), `${w.id} kettlebell`);
+    assert.ok(gear(w).some(g => g.gear), `${w.id} bars`);
   }
 });
 
-test('five different workouts a week, nothing repeats for three weeks, weekends are free', () => {
+test('the week: strength, endurance and stretching in turn, seven different workouts, nothing repeats for three weeks', () => {
   for (const start of ['2026-12-28', '2027-03-22', '2027-10-25', '2028-02-28']) {
     const mon = P.fromKey(start);
     assert.equal(P.weekday(mon), 0);
-    const ids = [];
-    for (let n = 0; n < 21; n++) {
-      const w = P.planFor(P.addDays(mon, n), {});
-      assert.equal(w === null, n % 7 > 4);
-      if (w) ids.push(w.id);
-    }
-    assert.equal(new Set(ids).size, 15);
+    const plan = Array.from({ length: 21 }, (_, n) => P.planFor(P.addDays(mon, n), {}));
+    assert.equal(new Set(plan.map(w => w.id)).size, 21);
+    plan.forEach((w, n) => {
+      assert.equal(w.type, ['strength', 'endurance', 'stretch', 'strength', 'endurance', 'stretch', 'endurance'][n % 7]);
+      assert.equal(!!w.steady, n % 7 === 6, 'the easy endurance day is Sunday, right before Monday strength');
+    });
   }
+});
+
+test('strength: each workout trains the whole body, and every movement gets 8 or more sets a week', () => {
+  for (const week of P.WEEKS) {
+    const sets = {};
+    for (const w of week.filter(x => x.type === 'strength')) {
+      const today = new Set();
+      for (const s of P.steps(w, 1)) for (const it of s.items || []) for (const t of P.EXERCISES[it.x].trains) { sets[t] = (sets[t] || 0) + 1; today.add(t); }
+      for (const t of ['pull', 'push', 'knee', 'hip']) assert.ok(today.has(t), `${w.id} has ${t}`);
+    }
+    for (const t of ['pull', 'push', 'knee', 'hip']) assert.ok(sets[t] >= 8, `${t}: ${sets[t]} sets`);
+    assert.ok(sets.core >= 3, `core: ${sets.core} sets`);
+  }
+});
+
+test('endurance: long intervals on Tuesday, short ones on Friday, no hard stop on Sunday', () => {
+  // Longest stretch of steps without a rest, in seconds.
+  const longest = w => { let best = 0, now = 0; for (const s of P.steps(w, 1)) { now = s.kind === 'work' ? now + s.secs : 0; best = Math.max(best, now); } return best; };
+  for (const week of P.WEEKS) {
+    assert.ok(longest(week[1]) >= 120 && !week[1].main.some(b => b.type === 'every'), week[1].id);
+    assert.ok(P.steps(week[4], 1).every(s => s.kind !== 'work' || s.secs <= 60), week[4].id);
+    assert.equal(longest(week[6]), 900, week[6].id);
+  }
+});
+
+test('stretching: Wednesday covers every area, and each area gets a full minute per side on two or more days', () => {
+  const areas = w => {
+    const secs = {};
+    for (const s of P.steps(w, 1)) {
+      if (s.kind !== 'hold' && s.kind !== 'cool') continue;
+      const area = s.move ? P.MOVES[s.move].area || [] : s.items.flatMap(it => P.EXERCISES[it.x].area);
+      if (s.side !== 'right') for (const a of area) secs[a] = (secs[a] || 0) + (s.move ? s.secs : s.items[0].n);
+    }
+    return Object.keys(secs).filter(a => secs[a] >= 60);
+  };
+  for (const week of P.WEEKS) {
+    assert.deepEqual(areas(week[2]).sort(), [...P.AREAS].sort(), week[2].id);
+    for (const a of P.AREAS) assert.ok(week.filter(w => areas(w).includes(a)).length >= 2, `${week[0].id}: ${a}`);
+  }
+});
+
+test('stretches name the right side', () => {
+  const [l, r] = P.steps(P.byId.f1, 1).filter(s => s.move === 'hipflex' && s.kind === 'hold');
+  assert.equal(P.label(l).name, 'Hip flexor stretch, left');
+  assert.match(P.label(l).cue, /Kneel on your left knee with your right foot in front/);
+  assert.match(P.label(r).cue, /Kneel on your right knee with your left foot in front/);
 });
 
 test('the week number moves on Mondays only, also over New Year and summer time', () => {
@@ -63,23 +120,32 @@ test('the week number moves on Mondays only, also over New Year and summer time'
   }
 });
 
-test('swapping trades places so the week stays five different workouts', () => {
+test('swapping trades places so the week keeps its mix', () => {
   const mon = P.fromKey('2026-12-28');
-  const week = s => [0, 1, 2, 3, 4].map(n => P.planFor(P.addDays(mon, n), s).id);
+  const week = s => [0, 1, 2, 3, 4, 5, 6].map(n => P.planFor(P.addDays(mon, n), s).id);
   const base = week({});
-  const traded = P.swapTo(mon, base[3], {});
-  assert.deepEqual(week(traded), [base[3], base[1], base[2], base[0], base[4]]);
+  const traded = P.swapTo(mon, base[5], {});
+  assert.deepEqual(week(traded), [base[5], base[1], base[2], base[3], base[4], base[0], base[6]]);
   const fresh = P.WORKOUTS.find(w => !base.includes(w.id)).id;
-  assert.equal(new Set(week(P.swapTo(mon, fresh, traded))).size, 5);
+  assert.equal(new Set(week(P.swapTo(mon, fresh, traded))).size, 7);
   // A day that is already done keeps its workout.
-  assert.deepEqual(week(P.swapTo(P.addDays(mon, 1), base[0], {}, d => P.weekday(d) === 0))[0], base[0]);
+  assert.equal(week(P.swapTo(P.addDays(mon, 1), base[0], {}, d => P.weekday(d) === 0))[0], base[0]);
+});
+
+test('workouts from version 2.0 keep their type, and old swaps are ignored', () => {
+  assert.deepEqual(['mon1', 'tue2', 'wed3', 'thu1', 'fri2', 's1', 'f3', 'nope', undefined].map(P.typeOf),
+    ['strength', 'strength', 'endurance', 'strength', 'strength', 'strength', 'stretch', undefined, undefined]);
+  const mon = P.fromKey('2026-12-28');
+  assert.equal(P.planFor(mon, { '2026-12-28': 'thu1' }).id, P.planFor(mon, {}).id);
 });
 
 test('totals count finished steps, both sides, and rounds', () => {
-  const st = P.steps(P.byId.mon1, 1);
-  assert.deepEqual(P.totals(st, () => true, {}), { pullup: 20, swing: 75, row: 80 });
-  assert.deepEqual(P.totals(st, n => n < 8, {}), { pullup: 4, swing: 15 });
-  const am = P.steps(P.byId.fri1, 1);
-  assert.deepEqual(P.totals(am, () => true, { 6: 6 }), { pullup: 18, dip: 36, goblet: 60, swing: 90 });
+  const st = P.steps(P.byId.s1, 1);
+  assert.deepEqual(P.totals(st, () => true, {}), { pullup: 20, goblet: 40, dip: 30, swing: 60 });
+  assert.deepEqual(P.totals(st, n => n < 8, {}), { pullup: 8, goblet: 16, dip: 12, swing: 24 });
+  assert.equal(P.totals(P.steps(P.byId.s2, 1), () => true, {}).row, 42);
+  const am = P.steps(P.byId.e9, 1);
+  assert.deepEqual(P.totals(am, () => true, { 6: 4 }), { swing: 40, goblet: 24, pushup: 20, kneeraise: 20, carry: 120 });
   assert.deepEqual(P.totals(am, () => true, {}), {});
+  assert.deepEqual(P.totals(P.steps(P.byId.f1, 1), () => true, {}), { hang: 30 }, 'of a stretching session only the hang is counted');
 });

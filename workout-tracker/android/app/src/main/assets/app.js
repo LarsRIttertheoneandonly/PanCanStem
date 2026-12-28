@@ -35,6 +35,9 @@ const ICON = {
   prev: '<path d="M18 5.5v13L9 12z" fill="currentColor"/><path d="M5.5 5.5v13"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   swap: '<path d="M4 8.5h14l-3.5-3.5M20 15.5H6L9.5 19"/>',
+  strength: '<path d="M8.6 10.4 7.3 5.6A2 2 0 0 1 9.2 3h5.6a2 2 0 0 1 1.9 2.6l-1.3 4.8"/><circle cx="12" cy="15" r="6"/>',
+  endurance: '<path d="M2.5 12.5h4L9.5 5l5 14 3-6.5h4"/>',
+  stretch: '<circle cx="12.5" cy="6.5" r="2.3"/><path d="M4 19h16.5v-3M4 19 9 10.5l9.5 4"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   go: '<path d="m9 5 7 7-7 7"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -44,6 +47,10 @@ const ICON = {
   off: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>',
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+// Every type has its own icon and colour (class t-strength, t-endurance, t-stretch).
+const TYPES = Object.keys(P.TYPES);
+const typeIcon = t => `<span class="ti t-${t}">${icon(t)}</span>`;
+const typeOf = s => P.typeOf(s.w) || 'strength';
 
 // Competition kettlebells are colour coded by weight. The little bell in the app follows that code.
 const BELL = { 8: '#e58fb1', 12: '#4a8fd6', 16: '#f0c419', 20: '#9a6cc9', 24: '#4caf50', 28: '#f08a24', 32: '#e04a3f' };
@@ -109,13 +116,18 @@ function dayTotals(id) {
 }
 const between = (m, from, to) => sum(Object.keys(m).filter(k => k >= from && k <= to).map(k => m[k]));
 
-// Workouts in a row without missing a weekday. A free weekend or an open today does not break it.
+// Days with an alarm are training days. The others are optional and cannot be missed. No day chosen means Monday to Friday.
+const trains = d => { const a = alarms().days, n = P.weekday(d); return a.some(x => x.on) ? a[n].on : n < 5; };
+const missed = d => { const k = P.dayKey(d), start = Math.min(Date.now(), ...db.exercise.map(e => e.at)); return trains(d) && k < todayKey() && k >= P.dayKey(new Date(start)); };
+const weekDays = d => { const mon = P.monday(d); return [0, 1, 2, 3, 4, 5, 6].map(n => P.addDays(mon, n)); };
+
+// Workouts in a row without missing a training day. An optional day or an open today does not break it.
 function streak() {
   const days = new Set(db.session.map(s => s.day));
   let n = 0, d = new Date();
   for (let k = 0; k < 5000; k++, d = P.addDays(d, -1)) {
     if (days.has(P.dayKey(d))) n++;
-    else if (P.weekday(d) < 5 && k > 0) break;
+    else if (trains(d) && k > 0) break;
   }
   return n;
 }
@@ -125,7 +137,7 @@ function sharePlan() {
   const out = {};
   for (let n = 0; n < 60; n++) {
     const d = P.addDays(new Date(), n), w = planOn(d);
-    if (w) out[P.dayKey(d)] = { name: w.name, focus: P.FOCUS[w.focus].name };
+    out[P.dayKey(d)] = { name: w.name, focus: P.TYPES[w.type].long };
   }
   N.setPlan(JSON.stringify(out));
 }
@@ -170,7 +182,8 @@ function toast(msg, label, fn) {
 
 /* ---------- pieces ---------- */
 function chips(w) {
-  const xs = P.exercisesIn(w).map(x => P.EXERCISES[x]);
+  // Warm-up and cool-down count too, so everything can be ready before the start.
+  const xs = [...P.contents(w), ...[...P.TYPES[w.type].warm, ...w.cool].map(m => P.MOVES[m])];
   const out = [];
   if (xs.some(x => x.kb)) out.push(`${bellIcon(bell())}${bell()} kg`);
   if (xs.some(x => x.gear === 'bar')) out.push(`${icon('bar')}Pull-up bar`);
@@ -178,21 +191,23 @@ function chips(w) {
   return `<ul class="chips" aria-label="You need">${out.map(c => `<li>${c}</li>`).join('')}</ul>`;
 }
 function workoutBody(w) {
-  const lvl = level();
-  const at = it => ({ x: it.x, n: it.n[lvl] });
-  const line = it => `<li><button data-do="how" data-x="${it.x}"><b>${P.amount(at(it))}</b><span>${P.EXERCISES[it.x].name}</span>${icon('go')}</button></li>`;
+  const lvl = level(), t = P.TYPES[w.type], stretching = w.type === 'stretch';
+  const at = it => ({ ...it, n: it.n[lvl] });
+  const row = (kind, id, amount, name, small) => `<li><button data-do="how" data-${kind}="${id}"><b>${amount}</b><span>${name}${small ? `<small>${small}</small>` : ''}</span>${icon('go')}</button></li>`;
+  // A stretch is only a key, an exercise is an item with numbers.
+  const line = h => (h.x ? row('x', h.x, P.amount(at(h)), P.EXERCISES[h.x].name, h.note) : row('m', h, '1 min', P.MOVES[h].name, P.MOVES[h].side ? 'each side' : ''));
   const blocks = w.main.filter(b => b.type !== 'rest').map(b => {
-    const t = P.blockText(b);
-    const items = b.items || b.stations.flat();
+    const text = P.blockText(b);
     const list = b.labels
-      ? `<ul class="rounds">${b.stations.map((s, n) => `<li><b>${b.labels} ${n + 1}</b><span>${s.map(it => target(at(it))).join(', ')}</span></li>`).join('')}</ul>`
-      : `<ul class="moves">${items.map(line).join('')}</ul>`;
-    return `<div class="block"><h3>${t.title}</h3><p>${t.how}</p>${list}</div>`;
+      ? `<ul class="rounds">${b.stations.map((st, n) => `<li><b>${b.labels} ${n + 1}</b><span>${st.map(it => target(at(it))).join(', ')}</span></li>`).join('')}</ul>`
+      : `<ul class="moves">${P.partsOf(b).map(line).join('')}</ul>`;
+    return `<div class="block"><h3>${text.title}</h3><p>${text.how}</p>${list}</div>`;
   });
-  return `<div class="seg" role="group" aria-label="Level">${P.LEVELS.map((l, n) => `<button data-do="level" data-n="${n}" aria-pressed="${n === lvl}">${l}</button>`).join('')}</div>
+  return `<p class="note">${w.steady ? t.steady : t.note}</p>
+    ${stretching ? '' : `<div class="seg" role="group" aria-label="Level">${P.LEVELS.map((l, n) => `<button data-do="level" data-n="${n}" aria-pressed="${n === lvl}">${l}</button>`).join('')}</div>`}
     <p class="phase"><span>First: warm-up</span><span>3 min</span></p>
     ${blocks.join('')}
-    <p class="phase"><span>Last: cool-down and stretching</span><span>2 min</span></p>`;
+    <p class="phase"><span>Last: ${w.cool.map(m => P.MOVES[m].name.toLowerCase()).join(', then ')}</span><span>2 min</span></p>`;
 }
 function problems() {
   const out = [];
@@ -217,15 +232,25 @@ function bars(rows, label) {
   return `<div class="bars" role="img" aria-label="${esc(label)}">${rows.map(([l, v]) =>
     `<div class="${v ? '' : 'nil'}"><em>${v ? compact(v) : ''}</em><i style="height:${v ? Math.max(3, v / max * 78) : 0}%"></i><span>${l}</span></div>`).join('')}</div>`;
 }
+// Workouts per week, split by type. Tapping a week shows its numbers below.
+function balance() {
+  const wk = weeksBack(8), at = ui.week ?? 7, day = d => dateText(d, { day: 'numeric', month: 'long' });
+  const rows = wk.map(w => { const list = db.session.filter(s => s.day >= w.from && s.day <= w.to); return TYPES.map(t => list.filter(s => typeOf(s) === t).length); });
+  const max = Math.max(1, ...rows.map(sum));
+  return `<div class="bars weeks">${rows.map((r, k) => `<button data-do="week" data-n="${k}" aria-pressed="${k === at}" aria-label="Week of ${day(wk[k].d)}: ${TYPES.map((t, n) => `${r[n]} ${P.TYPES[t].name.toLowerCase()}`).join(', ')}">
+      <em>${sum(r) || ''}</em><span class="pile" style="height:${sum(r) / max * 78}%">${TYPES.map((t, n) => (r[n] ? `<i class="t-${t}" style="flex-grow:${r[n]}"></i>` : '')).join('')}</span><span>${dateText(wk[k].d, { day: 'numeric', month: 'numeric' })}</span></button>`).join('')}</div>
+    <div><p class="sub">${at === 7 ? 'This week' : `Week of ${day(wk[at].d)}`}</p>
+    <ul class="key">${TYPES.map((t, n) => `<li class="t-${t}"><i></i><span>${P.TYPES[t].name}</span><b>${rows[at][n]}</b></li>`).join('')}</ul></div>`;
+}
 
 /* ---------- Today ---------- */
 function viewToday() {
-  const now = new Date(), key = todayKey(), w = planOn(now), done = sessionsOn(key);
-  const mon = P.monday(now), days = [0, 1, 2, 3, 4].map(n => P.addDays(mon, n));
-  const got = days.filter(d => sessionsOn(P.dayKey(d)).length).length;
+  const now = new Date(), done = sessionsOn(todayKey()), days = weekDays(now);
+  const got = days.filter(d => sessionsOn(P.dayKey(d)).length).length, goal = days.filter(trains).length;
+  const pip = d => { const s = sessionsOn(P.dayKey(d))[0]; return `<i class="${s ? `on t-${typeOf(s)}` : trains(d) ? '' : 'free'}"></i>`; };
   return `<header class="top"><div><h1>${dayName(now)}</h1><p class="sub">${dateText(now, { day: 'numeric', month: 'long' })}</p></div>
-      <div><p class="sub">${got} of 5 this week</p><div class="pips" aria-hidden="true">${days.map((_, n) => `<i class="${n < got ? 'on' : ''}"></i>`).join('')}</div></div></header>
-    <div class="cols"><div class="stack">${db.kv.active ? resumeCard() : ''}${done.length ? doneCard(done) : w ? workoutCard(w) : restCard(now)}</div>
+      <div><p class="sub">${got > goal ? got : `${got} of ${goal}`} this week</p><div class="pips" aria-hidden="true">${days.map(pip).join('')}</div></div></header>
+    <div class="cols"><div class="stack">${db.kv.active ? resumeCard() : ''}${done.length ? doneCard(done) : workoutCard(planOn(now), now)}</div>
     <div class="stack">${alarmCard()}${warnCard()}${weekCard(now)}</div></div>`;
 }
 function resumeCard() {
@@ -234,45 +259,40 @@ function resumeCard() {
     <p>${a.pos >= 1200 ? 'You reached the end but have not saved it yet.' : `${clock(1200 - Math.max(0, a.pos))} left.`}</p>
     <div class="row">${a.pos >= 1200 ? '' : '<button class="btn primary grow" data-do="resume">Continue</button>'}<button class="btn grow" data-do="wrap-up">Save what I did</button></div></section>`;
 }
-function workoutCard(w) {
-  return `<section class="hero"><p class="meta"><span>${P.FOCUS[w.focus].name}</span><span>20 min</span></p>
+function workoutCard(w, day) {
+  return `<section class="hero t-${w.type}"><p class="meta"><span>${icon(w.type)}${P.TYPES[w.type].long}</span><span>${trains(day) ? '' : 'Optional, '}20 min</span></p>
       <h2>${esc(w.name)}</h2>${chips(w)}
-      <div class="row"><button class="btn primary" data-do="start" data-w="${w.id}">${icon('play')}Start workout</button><button class="btn" data-do="library" data-day="${todayKey()}">${icon('swap')}Swap</button></div></section>
+      <div class="row"><button class="btn primary" data-do="start" data-w="${w.id}">${icon('play')}Start workout</button><button class="btn" data-do="library" data-day="${P.dayKey(day)}">${icon('swap')}Swap</button></div></section>
     <section class="card">${workoutBody(w)}</section>`;
 }
 function doneCard(done) {
-  const s = done[done.length - 1];
+  const s = done[done.length - 1], next = P.addDays(new Date(), 1), w = planOn(next);
   return `<section class="hero calm"><p class="done">${icon('check')}Done for today</p><h2>${esc(s.name)}</h2>
-      <p>${mins(s)}. ${sessionText(s)}</p>
+      <p>${sessionLine(s)}</p>
+      <p class="ahead">${typeIcon(w.type)}<span>Tomorrow: ${P.TYPES[w.type].name.toLowerCase()}, ${esc(w.name)}${trains(next) ? '' : ' (optional)'}</span></p>
       <div class="row"><button class="btn grow" data-do="library">Do another workout</button></div></section>`;
-}
-function restCard(now) {
-  const next = P.addDays(P.monday(now), 7), w = planOn(next);
-  return `<section class="hero calm"><p class="meta"><span>Rest day</span></p><h2>Take it easy</h2>
-      <p>Next up: ${esc(w.name)} on Monday.</p>
-      <div class="row"><button class="btn grow" data-do="library">Train anyway</button></div></section>`;
 }
 function alarmCard() {
   if (alarms().on) {
     return `<section class="card split"><div><h3>Next alarm</h3><p>${nextAlarm() || 'No day is switched on'}</p></div><button class="btn" data-do="tab" data-tab="alarm">Change</button></section>`;
   }
-  return `<section class="card"><h2>Workout alarm</h2><p>Rings every weekday, also when the phone is on silent.</p>
+  return `<section class="card"><h2>Workout alarm</h2><p>Rings Monday to Friday, also when the phone is on silent. You can add the weekend in the Alarm tab.</p>
     <form class="row" data-submit="alarm-start"><input class="grow" type="time" id="firstTime" value="${alarms().days[0].t}" aria-label="Alarm time" required><button class="btn primary grow">Turn on</button></form></section>`;
 }
 function weekCard(now) {
-  const weekend = P.weekday(now) > 4;
-  const mon = P.addDays(P.monday(now), weekend ? 7 : 0);
-  return `<section class="card"><h2>${weekend ? 'Next week' : 'This week'}</h2><ul class="week">${[0, 1, 2, 3, 4].map(n => {
-    const d = P.addDays(mon, n), key = P.dayKey(d), s = sessionsOn(key)[0], w = planOn(d), isNow = key === todayKey();
-    const tag = s ? `<span class="tag ok">${icon('check')}Done</span>` : isNow ? '<span class="tag ok">Today</span>' : key < todayKey() ? '<span class="tag">Missed</span>' : icon('go');
-    return `<li class="${isNow ? 'now' : ''}"><button data-do="peek" data-day="${key}"><span class="day">${shortDay(d)}</span><span><strong>${esc(s ? s.name : w.name)}</strong><small>${P.FOCUS[(P.byId[s ? s.w : w.id] || w).focus].name}</small></span>${tag}</button></li>`;
-  }).join('')}</ul></section>`;
+  return `<section class="card"><h2>This week</h2><ul class="week">${weekDays(now).map(d => {
+    const key = P.dayKey(d), s = sessionsOn(key)[0], w = planOn(d), type = s ? typeOf(s) : w.type, isNow = key === todayKey(), past = key < todayKey();
+    const tag = s ? `<span class="tag ok">${icon('check')}Done</span>` : isNow ? '<span class="tag ok">Today</span>'
+      : missed(d) ? '<span class="tag">Missed</span>' : past ? '' : trains(d) ? icon('go') : '<span class="tag">Optional</span>';
+    return `<li class="${isNow ? 'now' : ''}"><button data-do="peek" data-day="${key}"><span class="day">${shortDay(d)}</span>${typeIcon(type)}<span><strong>${esc(s ? s.name : w.name)}</strong><small>${P.TYPES[type].name}</small></span>${tag}</button></li>`;
+  }).join('')}</ul>${weekDays(now).every(trains) ? '' : '<p class="sub">Days without an alarm are optional. Switch them on in the Alarm tab to train the full week.</p>'}</section>`;
 }
 const entryText = e => { const ex = exercise(e.ex); return `<span class="nb">${num(e.n)}${ex && ex.unit !== 'reps' ? ' ' + ex.unit : ''}${e.kg ? ` · ${num(e.kg)} kg` : ''}</span>`; };
 // "4 pull-ups", "8 kettlebell rows each side", "30 s plank"
 const target = it => { const x = P.EXERCISES[it.x]; return `${it.n}${x.unit === 'sec' ? ' s' : ''} ${x.name.toLowerCase()}${x.side ? ' each side' : ''}`; };
 const nameOf = e => (exercise(e.ex) || { name: 'Exercise' }).name;
 const sessionText = s => db.entry.filter(e => e.ses === s.id).map(e => { const ex = exercise(e.ex); return `${num(e.n)}${ex && ex.unit !== 'reps' ? ' ' + ex.unit : ''} ${nameOf(e).toLowerCase()}`; }).map(esc).join(', ');
+const sessionLine = s => { const what = sessionText(s); return `${mins(s)}${what ? `: ${what}` : ''}`; };
 
 /* ---------- Log ---------- */
 function viewLog() {
@@ -293,12 +313,11 @@ function weeksBack(n) {
 }
 function viewProgress() {
   const wk = weeksBack(8), secs = sum(db.session.map(s => s.secs));
-  const perWeek = wk.map(w => [dateText(w.d, { day: 'numeric', month: 'numeric' }), db.session.filter(s => s.day >= w.from && s.day <= w.to).length]);
   const rows = db.exercise.map(x => { const m = dayTotals(x.id); return { x, v: wk.map(w => between(m, w.from, w.to)) }; })
     .filter(r => sum(r.v) || !r.x.hidden).sort((a, b) => sum(b.v.slice(-4)) - sum(a.v.slice(-4)));
   return `<header class="top"><h1>Progress</h1></header><div class="cols"><div class="stack">
-    <section class="card"><div class="tiles"><div><b>${perWeek[7][1]}</b><small>this week</small></div><div><b>${streak()}</b><small>in a row</small></div><div><b>${db.session.length}</b><small>in total</small></div></div>
-      <h3>Workouts per week</h3>${bars(perWeek, `Workouts per week for the last 8 weeks: ${perWeek.map(r => r[1]).join(', ')}`)}
+    <section class="card"><div class="tiles"><div><b>${db.session.filter(s => s.day >= wk[7].from).length}</b><small>this week</small></div><div><b>${streak()}</b><small>in a row</small></div><div><b>${db.session.length}</b><small>in total</small></div></div>
+      <h3>Workouts per week</h3>${balance()}
       ${secs ? `<p class="sub">${num(Math.round(secs / 360) / 10)} hours of training so far.</p>` : ''}</section>
     <section class="card"><div class="line"><h2>Exercises</h2><small>8 weeks</small><small class="amt">this week</small></div><ul class="list">${rows.map(({ x, v }) => {
       const max = Math.max(1, ...v);
@@ -315,7 +334,7 @@ function historyCard() {
   return `<section class="card"><h2>History</h2>${keys.length ? '' : '<p class="sub">Your workouts and sets will be listed here.</p>'}
     ${keys.slice(0, ui.days).map(k => {
       const d = P.fromKey(k), far = d.getFullYear() !== new Date().getFullYear();
-      const ses = by[k].s.sort((a, b) => b.ts - a.ts).map(s => `<li class="wk"><span>${esc(s.name)}, ${mins(s)}</span>${x('session', s.id, s.name)}</li>`
+      const ses = by[k].s.sort((a, b) => b.ts - a.ts).map(s => `<li class="wk"><span>${typeIcon(typeOf(s))}${esc(s.name)}, ${mins(s)}</span>${x('session', s.id, s.name)}</li>`
         + by[k].e.filter(e => e.ses === s.id).map(e => `<li class="part"><span>${esc(nameOf(e))}</span><span>${entryText(e)}</span></li>`).join(''));
       const own = by[k].e.filter(e => !e.ses || !by[k].s.some(s => s.id === e.ses)).sort((a, b) => b.ts - a.ts)
         .map(e => `<li><span>${esc(nameOf(e))} <small>${timeText(new Date(e.ts))}</small></span><span class="row">${entryText(e)}${x('entry', e.id, nameOf(e))}</span></li>`);
@@ -327,11 +346,13 @@ function historyCard() {
 /* ---------- Alarm and settings ---------- */
 function viewAlarm() {
   const a = alarms(), names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const mix = weekDays(new Date()).filter(trains).map(d => P.WEEKS[0][P.weekday(d)].type);
   const first = db.entry.concat(db.session).reduce((m, e) => (m && m < e.day ? m : e.day), '');
   return `<header class="top"><h1>Alarm and settings</h1></header><div class="cols"><div class="stack">
     <section class="card"><div class="split"><div><h2>Workout alarm</h2><p class="sub">${a.on ? (nextAlarm() ? `Next: ${nextAlarm()}` : 'No day is switched on') : 'Off'}</p></div>
         <input type="checkbox" class="switch" id="alarmOn" data-chg="alarm-on" ${a.on ? 'checked' : ''} aria-label="Workout alarm"></div>
-      <ul class="days">${a.days.map((d, n) => `<li class="${d.on && a.on ? '' : 'off'}"><span class="day">${names[n].slice(0, 3)}</span><input type="time" id="t${n}" data-chg="alarm-time" data-n="${n}" value="${d.t}" aria-label="${names[n]} time" required><input type="checkbox" class="switch" id="d${n}" data-chg="alarm-day" data-n="${n}" ${d.on ? 'checked' : ''} aria-label="${names[n]}"></li>`).join('')}</ul>
+      <ul class="days">${a.days.map((d, n) => `<li class="${d.on && a.on ? '' : 'off'}"><span class="day">${names[n].slice(0, 3)}<small>${P.TYPES[P.WEEKS[0][n].type].name}</small></span><input type="time" id="t${n}" data-chg="alarm-time" data-n="${n}" value="${d.t}" aria-label="${names[n]} time" required><input type="checkbox" class="switch" id="d${n}" data-chg="alarm-day" data-n="${n}" ${d.on ? 'checked' : ''} aria-label="${names[n]}"></li>`).join('')}</ul>
+      <p class="sub">Your training days: ${TYPES.map(t => `${mix.filter(m => m === t).length} ${P.TYPES[t].name.toLowerCase()}`).join(', ')}. Days that are switched off are optional.</p>
       <p class="sub">The alarm stays quiet on days when you have already trained.</p>
       <button class="btn" data-do="test">Test the alarm</button></section>
     ${a.on ? problems().map(p => `<section class="card warn"><p>${p[1]}</p><button class="btn" data-do="fix" data-kind="${p[0]}">${p[2]}</button></section>`).join('') : ''}</div>
@@ -353,26 +374,31 @@ function saveAlarms(a) {
 
 /* ---------- sheets ---------- */
 const SHEETS = {
-  how({ x }) {
-    const e = P.EXERCISES[x];
-    return [e.name, `<p>${e.cue}</p><p><strong>Too hard?</strong> ${e.easy}</p>${ui.sheet.from ? '<button class="btn" data-do="how-back">Back</button>' : ''}`];
+  how({ x, m }) {
+    const e = x ? P.EXERCISES[x] : P.MOVES[m], twice = m && e.side;
+    return [e.name, `<p>${P.sided(e.cue)}${twice ? ' Then the other side.' : ''}</p>${e.easy ? `<p><strong>Too hard?</strong> ${P.sided(e.easy)}</p>` : ''}${ui.sheet.from ? '<button class="btn" data-do="how-back">Back</button>' : ''}`];
   },
   peek({ day, w: id }) {
     const d = day && P.fromKey(day), s = day && sessionsOn(day)[0], w = P.byId[id] || planOn(d);
     const title = day ? `${dayName(d)}: ${s ? s.name : w.name}` : w.name;
-    if (s) return [title, `<p>${mins(s)}. ${sessionText(s)}</p>`];
-    return [title, `<p class="sub">${P.FOCUS[w.focus].name}, 20 min</p>${chips(w)}
+    if (s) return [title, `<p>${sessionLine(s)}</p>`];
+    return [title, `<p class="ahead">${typeIcon(w.type)}<span>${P.TYPES[w.type].long}, 20 min</span></p>${chips(w)}
       <div class="row"><button class="btn primary grow" data-do="start" data-w="${w.id}">${icon('play')}Start now</button>${day && day >= todayKey() ? `<button class="btn grow" data-do="library" data-day="${day}">${icon('swap')}Swap</button>` : ''}</div>${workoutBody(w)}`];
   },
   library({ day }) {
-    const cur = day && planOn(P.fromKey(day));
-    const mon = day && P.monday(P.fromKey(day));
-    const where = {};
-    if (day) for (let n = 0; n < 5; n++) { const d = P.addDays(mon, n); where[planOn(d).id] = dayName(d); }
-    const focus = Object.keys(P.FOCUS).sort((a, b) => (cur ? (b === cur.focus) - (a === cur.focus) : 0));
-    return [day ? `Swap ${dayName(P.fromKey(day))}` : 'Pick a workout', `${day ? '<p class="sub">If you pick a workout from another day this week, the two days trade places.</p>' : ''}
-      ${focus.map(f => `<div><h3>${P.FOCUS[f].name}</h3><ul class="pick">${P.WORKOUTS.filter(w => w.focus === f && !(cur && w.id === cur.id)).map(w =>
-        `<li><button data-do="${day ? 'swap' : 'peek'}" data-w="${w.id}" ${day ? `data-day="${day}"` : ''}><strong>${esc(w.name)}</strong><small>${P.exercisesIn(w).map(x => P.EXERCISES[x].name).join(', ')}${where[w.id] ? `. Planned for ${where[w.id]}.` : ''}</small></button></li>`).join('')}</ul></div>`).join('')}`];
+    const cur = day && planOn(P.fromKey(day)), where = {};
+    if (day) {
+      for (const d of weekDays(P.fromKey(day))) {
+        const key = P.dayKey(d), s = sessionsOn(key)[0];
+        if (s) where[s.w] = `Done on ${dayName(d)}`;
+        else if (key >= todayKey()) where[planOn(d).id] = `Planned for ${dayName(d)}`;
+        else if (missed(d)) where[planOn(d).id] = `Missed on ${dayName(d)}`;
+      }
+    }
+    const order = cur ? [cur.type, ...TYPES.filter(t => t !== cur.type)] : TYPES;
+    return [day ? `Swap ${dayName(P.fromKey(day))}` : 'Pick a workout', `${day ? '<p class="sub">If you pick a workout that is planned for another day this week, the two days trade places.</p>' : ''}
+      ${order.map(t => `<div><h3 class="ahead">${typeIcon(t)}${P.TYPES[t].long}</h3><ul class="pick">${P.WORKOUTS.filter(w => w.type === t && !(cur && w.id === cur.id)).map(w =>
+        `<li><button data-do="${day ? 'swap' : 'peek'}" data-w="${w.id}" ${day ? `data-day="${day}"` : ''}><strong>${esc(w.name)}</strong><small>${P.contents(w).map(x => x.name).join(', ')}${where[w.id] ? `. <b>${where[w.id]}</b>` : ''}</small></button></li>`).join('')}</ul></div>`).join('')}`];
   },
   exercise({ id }) {
     const x = exercise(id), m = dayTotals(id), list = entriesOf(id).sort((a, b) => b.ts - a.ts), r = ui.range, now = new Date();
@@ -414,9 +440,9 @@ const SHEETS = {
 /* ---------- actions ---------- */
 const field = id => $('#' + id).value.trim();
 const actions = {
-  tab(d) { ui.tab = d.tab; ui.sheet = null; ui.days = 14; refreshStatus(); render(); $('#view').scrollTop = 0; },
+  tab(d) { ui.tab = d.tab; ui.sheet = null; ui.days = 14; ui.week = 7; refreshStatus(); render(); $('#view').scrollTop = 0; },
   close: closeSheet,
-  how(d) { openSheet('how', { x: d.x, from: ui.sheet }); },
+  how(d) { openSheet('how', { x: d.x, m: d.m, from: ui.sheet }); },
   'how-back'() { ui.sheet = ui.sheet.from; renderSheet(); },
   peek(d) { openSheet('peek', { day: d.day, w: d.w }); },
   library(d) { openSheet('library', { day: d.day }); },
@@ -452,6 +478,7 @@ const actions = {
   },
   older() { ui.days += 30; render(); },
   range(d) { ui.range = d.r; renderSheet(); },
+  week(d) { ui.week = +d.n; render(); },
   hide(d) { const x = exercise(d.id); if (!commit([put('exercise', { ...x, hidden: x.hidden ? 0 : 1 })])) return; ui.sheet = null; render(); toast(x.hidden ? `${x.name} is back in your list` : `${x.name} removed from your list`); },
   import() { openSheet('import'); },
   test() { N.testAlarm(); toast('Rings in 5 seconds. Lock your phone to see how it looks.'); },
@@ -599,26 +626,47 @@ function tick() {
 }
 setInterval(tick, 200);
 
+// Stretching is quiet: no countdown, and a softer tone.
+const quiet = st => ['place', 'hold', 'cool'].includes(st.kind);
 function cues() {
   const s = Math.ceil(left()), st = run.list[run.idx];
-  if (s <= 3 && s >= 1 && s < run.beeped) { run.beeped = s; beep(660, 130); }
-  if (st && st.selfRest && st.secs >= 60 && s <= 10 && !run.said) { run.said = true; const n = upNext(); if (n) say(`Next: ${n}`); }
+  if (!(st && quiet(st)) && s <= 3 && s >= 1 && s < run.beeped) { run.beeped = s; beep(660, 130); }
+  // A 30 second hang in a one minute slot needs a signal: nobody can look at the phone while hanging.
+  const it = st && st.items && st.items.length === 1 && st.items[0];
+  if (it && !run.over && P.EXERCISES[it.x].unit === 'sec' && st.secs - it.n >= 10 && st.secs - left() >= it.n) {
+    run.over = true;
+    N.buzz(150); beep(520, 420); say(st.march ? 'March' : 'Rest');
+  }
+  // Say what comes next while there is still time to get ready for it.
+  if (st && !run.said && ((st.selfRest && st.secs >= 60 && s <= 10) || (st.flow && s <= 6))) {
+    run.said = true;
+    const n = upNext(), pause = (run.list[run.idx + 1] || {}).kind === 'rest';
+    if (n) say(pause ? 'Then rest' : `Next: ${n}`);
+  }
+}
+// A stretch is explained once. The second side only needs its name.
+function intro(st) {
+  if (st.items) return st.items.map(P.spoken).join('. ') + (st.march && st.round === 1 ? '. Then march' : '');
+  const { name, cue } = P.label(st);
+  return st.secs >= 60 && st.side !== 'right' ? `${name}. ${cue}` : name;
 }
 function announce() {
-  run.beeped = 99; run.said = false;
+  run.beeped = 99; run.said = run.over = false;
   const st = run.list[run.idx];
-  N.buzz(st && st.kind === 'work' ? 350 : 150);
-  if (run.idx >= 0) beep(st.kind === 'rest' ? 520 : 1040, 420);
-  if (run.idx < 0) say(`Get ready. ${P.MOVES[run.list[0].move][0]}.`);
-  else if (st.move) say(P.MOVES[st.move][0]);
+  N.buzz(st && (st.kind === 'work' || st.kind === 'hold') ? 350 : 150);
+  if (st) beep(st.kind === 'rest' || quiet(st) ? 520 : 1040, 420);
+  if (!st) say(`Get ready. ${P.label(run.list[0]).name}.`);
+  else if (st.kind === 'place') say(intro(run.list[run.idx + 1]));
+  else if (st.kind === 'hold') say(st.items ? 'Go' : 'Hold');
   else if (st.kind === 'rest') { const n = upNext(); say(n ? `Rest. Next: ${n}` : 'Rest'); }
-  else if (st.amrap) say(`As many rounds as you can. ${st.items.map(P.spoken).join('. ')}`);
-  else say(st.items.map(P.spoken).join('. '));
+  else if (st.amrap) say(`As many rounds as you can. ${intro(st)}`);
+  else say(intro(st));
 }
 function upNext(shown) {
-  const st = run.list.slice(run.idx + 1).find(s => s.kind !== 'rest');
+  const now = run.list[run.idx], from = run.idx + (now && now.kind === 'place' ? 2 : 1);
+  const st = run.list.slice(from).find(s => s.kind !== 'rest' && s.kind !== 'place');
   if (!st) return '';
-  if (st.move) return P.MOVES[st.move][0];
+  if (st.move) return P.label(st).name;
   return shown ? st.items.map(target).join(', ') : st.items.map(P.spoken).join('. ');
 }
 function jump(dir) {
@@ -638,19 +686,24 @@ function jump(dir) {
 function renderPlayer() {
   const st = run.list[run.idx], el = $('#player');
   el.className = st ? st.kind : 'ready';
-  let phase, what, cue = '';
-  if (!st) { phase = 'Get ready'; what = [P.MOVES[run.list[0].move][0]]; cue = 'The warm-up starts in a moment.'; }
-  else if (st.move) { phase = st.kind === 'warm' ? 'Warm-up' : 'Cool-down'; what = [P.MOVES[st.move][0]]; cue = P.MOVES[st.move][1]; }
-  else if (st.kind === 'rest') { phase = ''; what = ['Rest']; }
+  // While getting into position the screen already shows the stretch that follows.
+  const show = st && st.kind === 'place' ? run.list[run.idx + 1] : st;
+  let phase = '', what, cue = '';
+  if (!st) { phase = 'Get ready'; what = [esc(P.label(run.list[0]).name)]; cue = 'The warm-up starts in a moment.'; }
+  else if (st.kind === 'rest') what = ['Rest'];
   else {
-    phase = st.amrap ? 'As many rounds as you can' : st.rounds > 1 ? `Round ${st.round} of ${st.rounds}` : 'Work';
-    what = st.items.map(target);
-    cue = st.items.length === 1 ? P.EXERCISES[st.items[0].x].cue : st.amrap ? '' : 'Rest when you are done.';
+    phase = { warm: 'Warm-up', cool: 'Cool-down', place: 'Get into position', hold: 'Hold' }[st.kind]
+      || (st.amrap ? 'As many rounds as you can' : st.rounds > 1 ? `Round ${st.round} of ${st.rounds}` : 'Work');
+    if (show.move) { const l = P.label(show); what = [esc(l.name)]; cue = l.cue; }
+    else {
+      what = show.items.map(it => esc(target(it)) + (it.note ? `<small>${it.note}</small>` : ''));
+      cue = st.march ? 'Then march on the spot until the time is up.' : show.items.length === 1 ? P.EXERCISES[show.items[0].x].cue : st.amrap ? '' : 'Rest when you are done.';
+    }
   }
   const next = upNext(true), resting = st && st.kind === 'rest';
   el.innerHTML = `<div class="p-top"><button data-do="p-exit" aria-label="Stop workout">${icon('close')}</button><b id="pLeft"></b><button data-do="p-sound" aria-label="Sound: ${sound()}">${icon(sound())}</button></div>
     <div class="p-bar"><i id="pBar"></i></div>
-    <div class="p-main ${what.length > 2 ? 'many' : ''}"><div class="p-side"><p class="p-phase">${run.on ? phase : 'Paused'}</p><ul class="p-what ${what.length > 1 ? 'many' : ''}">${what.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>
+    <div class="p-main ${what.length > 2 ? 'many' : ''}"><div class="p-side"><p class="p-phase">${run.on ? phase : 'Paused'}</p><ul class="p-what ${what.length > 1 ? 'many' : ''}">${what.map(t => `<li>${t}</li>`).join('')}</ul></div>
       <div class="p-time" id="pTime" role="timer"></div>
       ${st && st.amrap ? `<button class="p-round" data-do="p-round">+1 round<small>${run.rounds[run.idx] || 0} done</small></button>` : resting ? `<p class="p-then"><small>Next</small>${esc(next)}</p>` : `<p class="p-cue">${esc(cue)}</p>`}</div>
     <p class="p-next">${next && !resting ? `<span>Next: <b>${esc(next)}</b></span>` : ''}</p>
@@ -686,10 +739,10 @@ function renderFinish() {
   const xs = P.exercisesIn(fin.w), am = fin.list.map((s, i) => (s.amrap ? i : -1)).filter(i => i >= 0);
   $('#finish').innerHTML = `<div class="fin"><div><h1>${fin.whole ? 'Workout done' : 'Stopped early'}</h1><p class="sub">${esc(fin.w.name)}, ${mins(fin)}</p></div>
     ${am.length ? `<section class="card"><h3>Rounds</h3><ul>${am.map((i, n) => `<li><span>${am.length > 1 ? (n ? 'Second part' : 'First part') : 'Rounds done'}</span><div class="stepper"><button data-do="f-round" data-i="${i}" data-n="-1" aria-label="One round less">${icon('minus')}</button><input value="${fin.rounds[i] || 0}" readonly aria-label="Rounds"><button data-do="f-round" data-i="${i}" data-n="1" aria-label="One round more">${icon('plus')}</button></div></li>`).join('')}</ul></section>` : ''}
-    <section class="card"><h3>What you did</h3><p class="sub">Change a number if you did more or less.</p><ul>${xs.map(x => {
+    ${xs.length ? `<section class="card"><h3>What you did</h3><p class="sub">Change a number if you did more or less.</p><ul>${xs.map(x => {
       const e = P.EXERCISES[x], v = fin.sums[x] || 0, by = e.unit === 'sec' ? 5 : 1;
       return `<li><span>${e.name}${e.unit === 'sec' ? ' <small>seconds</small>' : e.side ? ' <small>both sides</small>' : ''}</span><div class="stepper"><button data-do="f-step" data-x="${x}" data-n="-${by}" aria-label="Less">${icon('minus')}</button><input type="number" inputmode="numeric" min="0" id="f-${x}" data-chg="f-set" data-x="${x}" value="${v}" aria-label="${e.name}"><button data-do="f-step" data-x="${x}" data-n="${by}" aria-label="More">${icon('plus')}</button></div></li>`;
-    }).join('')}</ul></section>
+    }).join('')}</ul></section>` : '<p>Nothing to count here. Save it to tick off the day.</p>'}
     <button class="btn primary" data-do="f-save">Save to my log</button><button class="btn plain" data-do="f-drop">Do not save</button></div>`;
 }
 function saveFinish() {
@@ -751,7 +804,7 @@ function route() {
   const w = planOn(new Date());
   ui.tab = 'today'; ui.sheet = null; render();
   if (db.kv.active) return;
-  if (w && !sessionsOn(todayKey()).length) startWorkout(w.id); else openSheet('library', {});
+  if (!sessionsOn(todayKey()).length) startWorkout(w.id); else openSheet('library', {});
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden && run) saveRun(); });
 
@@ -760,6 +813,13 @@ loadAll();
 if (!db.exercise.length) {
   const at = Date.now();
   commit(['pullup', 'dip', 'swing', 'goblet', 'pushup', 'plank'].map((x, n) => put('exercise', { id: uid(), name: P.EXERCISES[x].name, unit: P.EXERCISES[x].unit, lib: x, at: at + n })));
+}
+{
+  // An update can replace the workout that was still open. It cannot go on, but the time already trained is kept.
+  const a = db.kv.active;
+  if (a && !P.byId[a.wid]) {
+    commit([kv('active'), ...(a.act > 180 ? [put('session', { id: `${a.day}:${uid()}`, w: a.wid, name: 'Workout', day: a.day, ts: a.at, secs: Math.round(a.act), lvl: a.lvl })] : [])]);
+  }
 }
 sharePlan();
 syncAlarms();

@@ -11,6 +11,7 @@ public class AlarmTimesTest {
     private static final ZoneId BERLIN = ZoneId.of("Europe/Berlin");
     private static final int SIX_PM = 18 * 60;
     private static final int[] WEEKDAYS = {SIX_PM, SIX_PM, SIX_PM, SIX_PM, SIX_PM, -1, -1};
+    private static final int[] DAILY = {SIX_PM, SIX_PM, SIX_PM, SIX_PM, SIX_PM, SIX_PM, SIX_PM};
 
     private static String next(int[] minutes, String now, boolean skipToday) {
         long at = Alarms.next(minutes, ZonedDateTime.parse(now + "[Europe/Berlin]"), skipToday);
@@ -29,6 +30,11 @@ public class AlarmTimesTest {
         assertEquals("2026-12-29T18:00", next(WEEKDAYS, "2026-12-28T10:00:00+01:00", true));
     }
 
+    @Test public void ringsAtTheWeekendWhenSwitchedOn() {
+        assertEquals("2027-01-02T18:00", next(DAILY, "2027-01-01T18:00:01+01:00", false));
+        assertEquals("2027-01-03T18:00", next(DAILY, "2027-01-02T10:00:00+01:00", true));
+    }
+
     @Test public void oneDayAWeekComesBackNextWeek() {
         int[] monday = {SIX_PM, -1, -1, -1, -1, -1, -1};
         assertEquals("2027-01-04T18:00", next(monday, "2026-12-28T18:00:01+01:00", false));
@@ -37,8 +43,7 @@ public class AlarmTimesTest {
     }
 
     @Test public void staysAtSixWhenTheClocksChange() {
-        int[] daily = {SIX_PM, SIX_PM, SIX_PM, SIX_PM, SIX_PM, SIX_PM, SIX_PM};
-        assertEquals("2027-03-28T18:00", next(daily, "2027-03-27T18:00:01+01:00", false));
-        assertEquals("2027-10-31T18:00", next(daily, "2027-10-30T18:00:01+02:00", false));
+        assertEquals("2027-03-28T18:00", next(DAILY, "2027-03-27T18:00:01+01:00", false));
+        assertEquals("2027-10-31T18:00", next(DAILY, "2027-10-30T18:00:01+02:00", false));
     }
 }

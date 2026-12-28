@@ -6,16 +6,17 @@ const { open, text, docs, calls, go } = require('./browser.js');
 
 test('screens', { concurrency: 6 }, async t => {
   await Promise.all([
-    t.test('first start: a workout for today, five different ones this week, nothing rings yet', async t => {
+    t.test('first start: a workout for today, seven different ones this week, nothing rings yet', async t => {
       const page = await open(t);
       assert.equal(await text(page, 'h1'), 'Monday');
       const week = await page.locator('.week strong').allInnerTexts();
-      assert.equal(new Set(week).size, 5);
+      assert.equal(new Set(week).size, 7);
+      assert.deepEqual(await page.locator('.week small').allInnerTexts(), ['Strength', 'Endurance', 'Stretching', 'Strength', 'Endurance', 'Stretching', 'Endurance']);
       assert.equal(await text(page, '.hero h2'), week[0]);
       assert.equal((await calls(page, 'setAlarms')).at(-1).on, false);
       const plan = (await calls(page, 'setPlan')).at(-1);
-      assert.equal(plan['2026-12-28'].name, week[0]);
-      assert.equal(plan['2027-01-02'], undefined, 'no workout on Saturday');
+      assert.deepEqual(plan['2026-12-28'], { name: week[0], focus: 'Full-body strength' });
+      assert.deepEqual(plan['2027-01-02'], { name: week[5], focus: 'Stretching' });
       assert.deepEqual((await docs(page)).exercise.map(e => e.name).slice(0, 3), ['Pull-ups', 'Dips', 'Kettlebell swings']);
       assert.deepEqual(page.errors, []);
     }),
@@ -61,7 +62,8 @@ test('screens', { concurrency: 6 }, async t => {
       const said = await calls(page, 'speak');
       assert.match(said[0], /^Get ready/);
       assert.equal(said.length, 8, 'ready, six warm-up moves, first exercise');
-      await page.clock.runFor(50_000);
+      assert.match(said.at(-1), /Goblet squats\. Lower for 3 seconds/, 'the tempo is spoken too');
+      await page.clock.runFor(170_000);
       assert.match((await calls(page, 'speak')).at(-1), /^Next: /);
       assert.deepEqual(await calls(page, 'keepAwake'), [true]);
       await page.click('[data-do=p-play]');
@@ -78,44 +80,44 @@ test('screens', { concurrency: 6 }, async t => {
 
     t.test('stopping early saves only what was done', async t => {
       const page = await open(t);
-      await page.evaluate(() => startWorkout('mon1'));
+      await page.evaluate(() => startWorkout('s3'));
       await page.clock.runFor(10_000 + 180_000 + 125_000);
       await page.click('[data-do=p-exit]');
       await page.click('.panel [data-do=wrap-up]');
       assert.equal(await text(page, '#finish h1'), 'Stopped early');
-      assert.equal(await page.inputValue('#f-pullup'), '4');
-      assert.equal(await page.inputValue('#f-swing'), '15');
-      assert.equal(await page.inputValue('#f-row'), '0');
+      assert.equal(await page.inputValue('#f-chinup'), '3');
+      assert.equal(await page.inputValue('#f-goblet'), '7');
+      assert.equal(await page.inputValue('#f-dip'), '0');
       await page.click('[data-do=f-save]');
       const d = await docs(page);
-      assert.deepEqual(d.entry.map(e => [e.n, e.kg]), [[4, undefined], [15, 16]], 'zero is not logged, the bell weight is');
+      assert.deepEqual(d.entry.map(e => [e.n, e.kg]), [[3, undefined], [7, 16]], 'zero is not logged, the bell weight is');
     }),
 
     t.test('skipping at once does not count, moving on after the reps does', async t => {
       const page = await open(t);
-      await page.evaluate(() => startWorkout('mon1'));
+      await page.evaluate(() => startWorkout('s3'));
       await page.click('[data-do=p-next]');
       for (let n = 0; n < 6; n++) await page.click('[data-do=p-next]');
-      await page.clock.runFor(20_000); await page.click('[data-do=p-next]'); // pull-ups done in 20 s
-      await page.clock.runFor(2_000); await page.click('[data-do=p-next]'); // swings skipped
-      assert.deepEqual(await page.evaluate(() => P.totals(run.list, i => i < run.idx && !run.skipped[i], {})), { pullup: 4 });
+      await page.clock.runFor(20_000); await page.click('[data-do=p-next]'); // chin-ups done in 20 s
+      await page.clock.runFor(2_000); await page.click('[data-do=p-next]'); // squats skipped
+      assert.deepEqual(await page.evaluate(() => P.totals(run.list, i => i < run.idx && !run.skipped[i], {})), { chinup: 3 });
       await page.click('[data-do=p-prev]');
-      assert.match(await text(page, '#player'), /15 kettlebell swings/);
+      assert.match(await text(page, '#player'), /7 goblet squats/);
       await page.clock.runFor(61_000);
-      assert.deepEqual(await page.evaluate(() => P.totals(run.list, i => i < run.idx && !run.skipped[i], {})), { pullup: 4, swing: 15 });
+      assert.deepEqual(await page.evaluate(() => P.totals(run.list, i => i < run.idx && !run.skipped[i], {})), { chinup: 3, goblet: 7 });
     }),
 
     t.test('rounds are counted and can be corrected at the end', async t => {
       const page = await open(t, { time: '2027-01-01T10:00:00' });
-      await page.evaluate(() => { startWorkout('fri1'); run.pos = 200; });
+      await page.evaluate(() => { startWorkout('e9'); run.pos = 200; });
       await page.clock.runFor(300);
       for (let n = 0; n < 3; n++) await page.click('.p-round');
       await page.evaluate(() => { run.pos = 1199.9; });
       await page.clock.runFor(400);
-      assert.equal(await page.inputValue('#f-swing'), '45');
+      assert.equal(await page.inputValue('#f-swing'), '30');
       await page.click('[data-do=f-round][data-n="1"]');
-      assert.equal(await page.inputValue('#f-swing'), '60');
-      assert.equal(await page.inputValue('#f-pullup'), '12');
+      assert.equal(await page.inputValue('#f-swing'), '40');
+      assert.equal(await page.inputValue('#f-goblet'), '24');
     }),
 
     t.test('a workout continues after Android closed the app, and pauses after a long absence', async t => {
@@ -161,7 +163,7 @@ test('screens', { concurrency: 6 }, async t => {
       assert.equal((await calls(page, 'setAlarms')).at(-1).days[5].on, true);
       await page.reload();
       assert.equal((await calls(page, 'setAlarms')).at(-1).days[5].on, true, 'set again after a restart');
-      await page.evaluate(() => { saveAlarms({ ...alarms(), days: alarms().days.map(d => ({ ...d, t: '20:00' })) }); startWorkout('mon1'); run.pos = 1199.9; });
+      await page.evaluate(() => { saveAlarms({ ...alarms(), days: alarms().days.map(d => ({ ...d, t: '20:00' })) }); startWorkout('s1'); run.pos = 1199.9; });
       await page.clock.runFor(400);
       await page.click('[data-do=f-save]');
       assert.match(await text(page, '#view'), /Tomorrow at 20:00/);
@@ -173,7 +175,12 @@ test('screens', { concurrency: 6 }, async t => {
       await page.evaluate(() => { dropRun(); render(); Native.setRoute('start'); App.resume(); });
       assert.equal(await page.isVisible('#player'), true, 'also when the app was already open');
       const sat = await open(t, { time: '2027-01-02T10:00:00', setup: () => { window.mockRoute = 'start'; } });
-      assert.match(await text(sat, '.panel h2'), /Pick a workout/);
+      assert.equal(await sat.isVisible('#player'), true, 'the weekend has workouts too');
+      await sat.evaluate(() => { run.pos = 1199.9; });
+      await sat.clock.runFor(400);
+      await sat.click('[data-do=f-save]');
+      await sat.evaluate(() => { Native.setRoute('start'); App.resume(); });
+      assert.match(await text(sat, '.panel h2'), /Pick a workout/, 'already trained: choose freely');
     }),
 
     t.test('swap: pick another workout, week stays different, choice survives', async t => {
@@ -182,7 +189,7 @@ test('screens', { concurrency: 6 }, async t => {
       await page.click('.hero [data-do=library]');
       await page.click(`.pick button:has(strong:text-is("${before[3]}"))`);
       const after = await page.locator('.week strong').allInnerTexts();
-      assert.deepEqual(after, [before[3], before[1], before[2], before[0], before[4]]);
+      assert.deepEqual(after, [before[3], before[1], before[2], before[0], ...before.slice(4)]);
       assert.equal((await calls(page, 'setPlan')).at(-1)['2026-12-31'].name, before[0], 'the alarm text follows');
       await page.reload();
       assert.deepEqual(await page.locator('.week strong').allInnerTexts(), after);
@@ -224,7 +231,7 @@ test('screens', { concurrency: 6 }, async t => {
       assert.equal(await page.locator('.ex-name:has-text("Pull-ups")').count(), 0);
       await go(page, 'progress');
       assert.match(await text(page, '#view'), /Pull-ups/);
-      await page.evaluate(() => { startWorkout('mon1'); run.pos = 1199.9; });
+      await page.evaluate(() => { startWorkout('s1'); run.pos = 1199.9; });
       await page.clock.runFor(400);
       await page.click('[data-do=f-save]');
       await go(page, 'log');
@@ -272,14 +279,148 @@ test('screens', { concurrency: 6 }, async t => {
       await back(); assert.equal(await page.evaluate(() => run.on), true, 'second back keeps going');
     }),
 
-    t.test('weekend shows a rest day and next week', async t => {
-      const page = await open(t, { time: '2027-01-02T10:00:00' });
-      assert.match(await text(page, '.hero'), /Rest day/);
-      assert.match(await text(page, '#view'), /Next week/);
+    t.test('the weekend is optional until its alarm is switched on', async t => {
+      const page = await open(t, { time: '2027-01-03T10:00:00' }); // a Sunday
+      const tags = () => page.locator('.week .tag').allInnerTexts();
+      assert.match(await text(page, '.hero'), /Endurance\s+Optional, 20 min/);
+      assert.match(await text(page, '#view'), /A steady day/);
+      assert.deepEqual(await tags(), ['Today'], 'days before the first start are not missed');
+      await page.evaluate(() => { commit(db.exercise.map(e => put('exercise', { ...e, at: e.at - 30 * 864e5 }))); render(); });
+      assert.deepEqual(await tags(), ['Missed', 'Missed', 'Missed', 'Missed', 'Missed', 'Today'], 'an optional Saturday is not missed');
+      assert.match(await text(page, '.top'), /0 of 5 this week/);
+      assert.match(await text(page, '#view'), /Days without an alarm are optional/);
+      await go(page, 'alarm');
+      assert.match(await text(page, '#view'), /Your training days: 2 strength, 2 endurance, 1 stretching/);
+      await page.click('#d5'); await page.click('#d6');
+      assert.match(await text(page, '#view'), /Your training days: 2 strength, 3 endurance, 2 stretching/);
+      await go(page, 'today');
+      assert.deepEqual(await tags(), ['Missed', 'Missed', 'Missed', 'Missed', 'Missed', 'Missed', 'Today']);
+      assert.doesNotMatch(await text(page, '#view'), /optional/i, 'nothing is optional any more');
+      assert.match(await text(page, '.top'), /0 of 7 this week/);
       await page.click('[data-do=library]');
-      assert.equal(await page.locator('.pick button').count(), 15);
-      await page.click('.pick button >> nth=2'); await page.click('.panel [data-do=start]');
-      assert.equal(await page.isVisible('#player'), true);
+      assert.equal(await page.locator('.pick button').count(), 20, 'everything except the one being swapped');
+    }),
+
+    t.test('a free weekend does not break the streak, a missed training day does', async t => {
+      const page = await open(t, { time: '2027-01-04T10:00:00' });
+      const streaks = await page.evaluate(() => {
+        const on = days => { commit(db.session.map(s => del('session', s.id))); commit(days.map(day => put('session', { id: day + ':x', w: 's1', name: 'x', day, ts: 1, secs: 1200, lvl: 1 }))); return streak(); };
+        const week = ['2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01'];
+        const out = [on(week), on([...week, '2027-01-02']), on(week.filter(d => d !== '2026-12-30'))];
+        saveAlarms({ on: false, days: alarms().days.map(d => ({ ...d, on: true })) });
+        return [...out, on(week)];
+      });
+      assert.deepEqual(streaks, [5, 6, 2, 0]);
+    }),
+
+    t.test('stretching: explained once, quiet while holding, nothing to count', async t => {
+      const page = await open(t, { time: '2026-12-29T10:00:00' });
+      await page.evaluate(() => { window.beeps = []; window.beep = hz => beeps.push(hz); startWorkout('f2'); });
+      await page.clock.runFor(10_000 + 180_000 + 1_000);
+      assert.equal(await page.getAttribute('#player', 'class'), 'place');
+      assert.match(await text(page, '#player'), /Get into position\s+Thigh stretch, left/);
+      assert.match(await text(page, '#player'), /Next: Thigh stretch, right/);
+      assert.match((await calls(page, 'speak')).at(-1), /^Thigh stretch, left\. Stand and hold a dip bar\. Pull your left heel/);
+      await page.evaluate(() => { beeps.length = 0; });
+      await page.clock.runFor(15_000);
+      assert.equal(await page.getAttribute('#player', 'class'), 'hold');
+      assert.equal((await calls(page, 'speak')).at(-1), 'Hold');
+      await page.clock.runFor(60_000);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Thigh stretch, right', 'no second explanation');
+      assert.deepEqual(await page.evaluate(() => beeps), [520, 520], 'one soft tone per change, no countdown');
+      await page.evaluate(() => { run.pos = 1199.9; });
+      await page.clock.runFor(400);
+      assert.match(await text(page, '#finish'), /Nothing to count here/);
+      await page.click('[data-do=f-save]');
+      const d = await docs(page);
+      assert.deepEqual([d.session.length, d.session[0].w, (d.entry || []).length], [1, 'f2', 0]);
+      assert.match(await text(page, '.hero'), /Done for today/);
+      assert.match(await text(page, '.hero'), /Tomorrow: stretching/);
+      assert.deepEqual(page.errors, []);
+    }),
+
+    t.test('a hang that is shorter than its minute ends with a signal', async t => {
+      const page = await open(t);
+      const at = (id, x, sec) => page.evaluate(([id, x, sec]) => {
+        if (run) dropRun();
+        startWorkout(id); run.lvl = 1;
+        const n = run.list.findIndex(s => s.items && s.items.length === 1 && s.items[0].x === x);
+        run.pos = stepStart(n) + sec; run.idx = n; announce();
+      }, [id, x, sec]);
+      await at('f1', 'hang', 28);
+      await page.clock.runFor(1_500);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Go');
+      await page.clock.runFor(1_000);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Rest', 'after 30 of 60 seconds');
+      await at('e3', 'carry', 0);
+      assert.match((await calls(page, 'speak')).at(-1), /^Suitcase carry, 45 seconds\. Then march$/);
+      await page.clock.runFor(45_500);
+      assert.equal((await calls(page, 'speak')).at(-1), 'March');
+    }),
+
+    t.test('long intervals announce the next exercise and the rest in time', async t => {
+      const page = await open(t);
+      await page.evaluate(() => { startWorkout('e1'); run.pos = 180.1; });
+      await page.clock.runFor(26_000);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Next: Mountain climbers, 25 seconds');
+      await page.evaluate(() => { run.pos = 180 + 90.1; });
+      await page.clock.runFor(26_000);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Then rest');
+      await page.clock.runFor(6_000);
+      assert.match((await calls(page, 'speak')).at(-1), /^Rest\. Next: 12 Kettlebell swings/);
+      await page.evaluate(() => { dropRun(); startWorkout('e3'); run.pos = 180.1; });
+      await page.clock.runFor(400);
+      assert.match(await text(page, '#player'), /Then march on the spot/);
+    }),
+
+    t.test('explanations open from the plan, for exercises and for stretches', async t => {
+      const page = await open(t, { time: '2026-12-30T10:00:00' });
+      assert.match(await text(page, '.hero'), /Stretching/);
+      assert.equal(await page.locator('.seg').count(), 0, 'stretching has no levels');
+      await page.evaluate(() => openSheet('peek', { w: 's2' }));
+      assert.match(await text(page, '.panel .chips'), /Pull-up bar\s+Dip bars/, 'the warm-up needs the pull-up bar');
+      await page.click('.panel [data-do=close]');
+      await page.click('.moves button:has-text("Hip flexor stretch")');
+      assert.match(await text(page, '.panel'), /Kneel on your left knee with your right foot in front.*Then the other side\..*Too hard\?/s);
+      await page.click('.panel [data-do=close]');
+      await page.click('.moves button:has-text("Dead hang")');
+      assert.match(await text(page, '.panel'), /Hang from the bar/);
+    }),
+
+    t.test('progress shows the balance of the three types, week by week', async t => {
+      const page = await open(t);
+      await page.evaluate(() => commit([['s1', '2026-12-28'], ['s1', '2026-12-21'], ['e1', '2026-12-22'], ['e2', '2026-12-25'], ['f1', '2026-12-23'], ['wed1', '2026-12-26']]
+        .map(([w, day], n) => put('session', { id: `${day}:${n}`, w, name: w, day, ts: n, secs: 1200, lvl: 1 }))));
+      await go(page, 'progress');
+      const key = () => page.locator('.key b').allInnerTexts();
+      assert.deepEqual(await key(), ['1', '0', '0']);
+      await page.click('.weeks button >> nth=6');
+      assert.deepEqual(await key(), ['1', '3', '1'], 'an old engine workout counts as endurance');
+      assert.match(await text(page, '#view'), /Week of 21 December/);
+      assert.equal(await page.getAttribute('.weeks button >> nth=6', 'aria-label'), 'Week of 21 December: 1 strength, 3 endurance, 1 stretching');
+    }),
+
+    t.test('update from version 2.0: old log, old swap and an open old workout', async t => {
+      const page = await open(t, { time: '2026-12-29T10:00:00', setup: () => {
+        if (localStorage.docs) return;
+        const docs = {
+          'exercise/a': { id: 'a', name: 'Pull-ups', unit: 'reps', lib: 'pullup', at: 1 },
+          'session/2026-12-28:x': { id: '2026-12-28:x', w: 'mon1', name: 'Pull and Swing', day: '2026-12-28', ts: Date.parse('2026-12-28T18:00:00'), secs: 1200, lvl: 1 },
+          'entry/e': { id: 'e', ex: 'a', n: 20, ts: Date.parse('2026-12-28T18:00:00'), day: '2026-12-28', ses: '2026-12-28:x' },
+          'kv/swaps': { id: 'swaps', v: { '2026-12-29': 'thu1' } },
+          'kv/active': { id: 'active', v: { wid: 'wed2', lvl: 1, day: '2026-12-28', pos: 500, act: 480, rounds: {}, skipped: {}, on: false, at: Date.parse('2026-12-28T20:00:00') } },
+        };
+        localStorage.setItem('docs', JSON.stringify(docs));
+      } });
+      assert.deepEqual(page.errors, []);
+      assert.match(await text(page, '.hero'), /Endurance/, 'Tuesday follows the new plan');
+      assert.match(await text(page, '.week li'), /Pull and Swing\s+Strength\s+Done/);
+      const d = await docs(page);
+      assert.equal((d.kv || []).find(k => k.id === 'active'), undefined);
+      assert.deepEqual(d.session.map(s => [s.name, s.secs]).sort(), [['Pull and Swing', 1200], ['Workout', 480]], 'the trained minutes are kept');
+      await go(page, 'progress');
+      assert.match(await text(page, '#view'), /Pull and Swing, 20 min/);
+      assert.deepEqual(page.errors, []);
     }),
   ]);
 });
