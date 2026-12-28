@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="color-scheme" content="dark">
+<title>FoldDraw AI</title>
+<style>
+:root{
+  --ink:#101318; --panel:#191d24; --raised:#252b35; --line:#323a46;
+  --text:#e9ebee; --muted:#a3acb8;
+  --pencil:#ffc24b; --mint:#5fe0c0; --alert:#ff9c8a;
+  --accent:var(--pencil);
+}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ink);color:var(--text);
+  font:14px/1.35 system-ui,Roboto,sans-serif;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column}
+button,input,textarea,select{font:inherit;color:inherit}
+textarea,input{user-select:text;-webkit-user-select:text}
+button{border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Top bar */
+#top{display:flex;align-items:center;gap:8px;padding:6px 10px;flex:none}
+#brand{display:flex;align-items:center;gap:8px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+#brand svg{width:26px;height:26px;stroke:none}
+#top .seg{margin:0 auto}
+.seg{display:flex;background:var(--panel);border-radius:10px;padding:3px}
+.seg button{flex:1;min-height:36px;padding:0 14px;border-radius:8px;color:var(--muted);font-weight:560;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--raised);color:var(--text)}
+.top-btn{min-width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--muted)}
+.top-btn:active{background:var(--raised)}
+#batchCount{font-weight:650;font-variant-numeric:tabular-nums;color:var(--mint)}
+
+/* Panes */
+#panes{flex:1;min-height:0;display:flex}
+.pane{flex:1 1 0;min-width:0;min-height:0;display:flex;flex-direction:column;gap:6px;padding:4px 8px 8px}
+#aiPane{--accent:var(--mint)}
+#crease{width:1px;flex:none;background:var(--line);box-shadow:0 0 14px 5px rgba(0,0,0,.45)}
+body[data-view=draw] :is(#aiPane,#crease),body[data-view=ai] :is(#drawPane,#crease){display:none}
+body[data-view=ai] #aiPane{max-width:760px;margin:0 auto}
+
+/* Drawing tools */
+.tools{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;flex:none}
+.tool{height:40px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.tool:active{background:var(--raised)}
+.tool[aria-pressed=true]{background:var(--pencil);color:#1c1503}
+.tool.act{color:var(--text)}
+.stage{flex:1;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
+.paper{position:relative;width:min(100cqw,75cqh);aspect-ratio:3/4;background:#fff;border-radius:4px;overflow:hidden}
+.paper[data-paper=dark]{background:#1b1d22}
+.paper[data-paper=grid]{background-image:linear-gradient(#cfd8e3 1px,transparent 1px),linear-gradient(90deg,#cfd8e3 1px,transparent 1px);
+  background-size:calc(100%/12) calc(100%/16);background-position:-1px -1px}
+.paper>*{position:absolute;inset:0;width:100%;height:100%}
+#underlay{object-fit:contain;pointer-events:none}
+#view{touch-action:none;cursor:crosshair}
+#guide{left:50%;width:0;border-left:1.5px dashed #e4572e;opacity:.75;pointer-events:none}
+#sizeRing{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 1.5px #fff,0 0 0 3px #101318}
+.controls{display:flex;flex-direction:column;gap:6px;flex:none}
+.swatches{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.swatch{height:32px;border-radius:7px;background:var(--c);border:1px solid rgba(255,255,255,.18)}
+.swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--pencil)}
+#pickColor{position:relative;border:0;overflow:hidden;
+  background:conic-gradient(#f44,#fc3,#3c6,#3cf,#64f,#f4a,#f44)}
+#pickColor i{position:absolute;inset:6px;border-radius:4px;background:var(--now);border:1.5px solid #fff}
+.sliders{display:flex;gap:14px}
+.slider{flex:1;min-width:0;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.slider output{min-width:38px;text-align:right;font-variant-numeric:tabular-nums;color:var(--text)}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:32px;background:none;touch-action:none}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8px;border-radius:50%;background:var(--accent)}
+#traceBar{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:9px;padding:2px 4px 2px 10px}
+.btn{min-height:42px;padding:0 14px;border-radius:10px;background:var(--raised);font-weight:560;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:active{filter:brightness(1.2)}
+.btn.small{min-height:36px;padding:0 10px}
+.btn.main{background:var(--mint);color:#05251c;font-weight:680}
+.btn.stop{background:var(--raised);color:var(--alert)}
+
+/* AI studio */
+#aiPane textarea{width:100%;height:64px;flex:none;resize:none;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:9px 11px;font-size:16px;line-height:1.3}
+#aiPane textarea::placeholder{color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:none;margin:0 -8px;padding:0 8px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:36px;padding:0 13px;border-radius:18px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chip[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:rgba(95,224,192,.1)}
+.go{display:flex;gap:10px;align-items:center;flex:none}
+.go .btn{flex:1}
+.switch{display:flex;align-items:center;gap:8px;min-height:42px;font-weight:560;cursor:pointer}
+.switch input{-webkit-appearance:none;appearance:none;width:42px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.switch input::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--text);transition:transform .15s}
+.switch input:checked{background:var(--mint)}
+.switch input:checked::after{transform:translateX(18px);background:#05251c}
+.switch input:disabled{opacity:.4}
+.result{flex:1;min-height:0;position:relative;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.result img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .2s}
+.result.busy img{opacity:.35}
+.result p{max-width:32ch;padding:16px;text-align:center;color:var(--muted);text-wrap:balance}
+#timer{position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:rgba(16,19,24,.86);font-variant-numeric:tabular-nums}
+#timer i{position:absolute;left:0;top:0;height:3px;background:var(--mint)}
+#aiNote{flex:none;border-radius:9px;padding:8px 11px;background:var(--panel);font-size:13px;color:var(--muted);user-select:text;-webkit-user-select:text;max-height:96px;overflow:auto}
+#aiNote.bad{color:var(--alert)}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:none}
+.four .btn{flex-direction:column;gap:2px;font-size:12px;min-height:50px;padding:0 2px}
+
+/* Short window, e.g. the cover screen held sideways */
+body.short .pane{flex-direction:row}
+body.short .side{width:310px;flex:none;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:4px;margin:-4px}
+body:not(.short) .side{display:contents}
+body.short .stage{order:2}
+body.short[data-view=split] .side{width:46%}
+body.short[data-view=split] #modeSeg button{padding:0 4px;font-size:13px}
+body.short .swatches{grid-template-columns:repeat(6,1fr)}
+body.short[data-view=split] .four{grid-template-columns:1fr 1fr}
+body.short[data-view=split] .switch{white-space:nowrap}
+body.short[data-view=split] .go{flex-wrap:wrap}
+body.short[data-view=split] .tools{grid-template-columns:repeat(4,1fr)}
+body.short[data-view=split] .sliders{flex-direction:column;gap:0}
+body:not(.short) #drawPane .controls{order:3}
+body:not(.short) #drawPane .stage{order:2}
+body:not(.short) #aiPane :is(.result){order:2}
+body:not(.short) #aiPane :is(#aiNote){order:3}
+body:not(.short) #aiPane :is(.four){order:4}
+
+/* Unfolded, drawing only: single rows leave more height for the canvas */
+@media (min-width:640px){
+  body[data-view=draw]:not(.short) #drawPane{display:grid;grid-template:auto minmax(0,1fr) auto/1fr 1fr}
+  body[data-view=draw]:not(.short) #drawPane :is(.stage,.controls){grid-column:1/-1}
+  body[data-view=draw]:not(.short) .controls{flex-flow:row wrap;align-items:center;gap:6px 16px}
+  body[data-view=draw]:not(.short) #traceBar{flex:1 1 100%}
+  body[data-view=draw]:not(.short) :is(.swatches,.sliders){flex:1 1 300px;min-width:0}
+}
+
+/* Panels */
+dialog{margin:auto;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);width:min(94vw,560px);max-height:94vh}
+dialog::backdrop{background:rgba(6,8,11,.72)}
+dialog[open]{display:flex;flex-direction:column}
+.head{display:flex;align-items:center;justify-content:space-between;padding:10px 8px 6px 18px;flex:none}
+.head h2{font-size:18px;font-weight:650}
+.body{padding:4px 18px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;user-select:text;-webkit-user-select:text}
+.field{display:flex;flex-direction:column;gap:5px}
+.field>span{font-weight:560}
+.field small,.body small{color:var(--muted);font-size:13px}
+.field :is(input,select){height:46px;border-radius:10px;border:1px solid var(--line);background:var(--ink);padding:0 12px;font-size:16px;width:100%}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>input{flex:1;width:auto!important;min-width:0}
+a{color:var(--mint)}
+#batch{width:min(96vw,760px);--accent:var(--mint)}
+#batchGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;overflow-y:auto;min-height:120px;padding:4px 18px;flex:1}
+.shot{position:relative;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:var(--ink);cursor:pointer}
+.shot img{width:100%;height:100%;object-fit:cover;display:block}
+.shot input{position:absolute;right:6px;top:6px;width:26px;height:26px;accent-color:var(--mint)}
+.shot span{position:absolute;left:0;right:0;bottom:0;padding:3px 7px;font-size:12px;background:rgba(16,19,24,.78)}
+.shot:not(:has(:checked)) img{opacity:.42}
+#batchGrid>p{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);padding:20px}
+.foot{padding:10px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:none}
+.foot .row .btn{flex:1 1 30%}
+#sv{position:relative;height:200px;border-radius:10px;touch-action:none;
+  background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),hsl(var(--h) 100% 50%)}
+#sv i{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1px #000;pointer-events:none}
+#hue{width:100%;flex:none}
+#hue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#hue::-webkit-slider-thumb{margin-top:-5px;width:24px;height:24px;background:#fff;border:3px solid #101318}
+#newColor{width:46px;height:46px;border-radius:10px;border:1px solid var(--line)}
+#toast{position:fixed;left:50%;top:8px;bottom:auto;transform:translateX(-50%);max-width:min(92vw,440px);width:max-content;margin:0;right:auto;
+  padding:11px 16px;border:0;border-radius:11px;background:var(--text);color:#101318;font-weight:560;text-align:center;pointer-events:none}
+
+@media (max-width:639px){
+  #brand b,.wide-only{display:none!important}
+  .top-btn{min-width:38px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-view="draw">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M20 4 10.5 13.5M8 13.500c-2.200 0-3.500 1.500-3.500 3.500 0 1.500-.7 2.300-1.500 3 3.500.6 8 .2 8-3.500 0-1.700-1.300-3-3-3Z"/></symbol>
+  <symbol id="i-air" viewBox="0 0 24 24"><path d="M12 10h6a2 2 0 0 1 2 2v9h-10v-9a2 2 0 0 1 2-2ZM12.500 10V6h5v4M7 5h.01M7 9h.01M4 3h.01M4 7h.01M4 11h.01"/></symbol>
+  <symbol id="i-fill" viewBox="0 0 24 24"><path d="m11 3 8 8-7.300 7.300a1.500 1.500 0 0 1-2.100 0l-5.900-5.900a1.500 1.500 0 0 1 0-2.100L11 3ZM3.500 11.500H18.500M21 15s1.500 2.200 1.500 3.500a1.500 1.500 0 0 1-3 0C19.500 17.200 21 15 21 15Z"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><path d="m8.500 19.500-5-5a1.500 1.500 0 0 1 0-2.100l8.900-8.900a1.500 1.500 0 0 1 2.100 0l6 6a1.500 1.500 0 0 1 0 2.100l-7.900 7.900H8.500ZM8 8l8.500 8.500M12 19.500h9"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M5 19 19 5"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="3.500" y="5.500" width="17" height="13" rx="1"/></symbol>
+  <symbol id="i-oval" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="9" ry="6.800"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="m13 7 4 4M11.500 8.500 4.500 15.500V19.500h4l7-7M12 6l6 6M15 9l3.200-3.200a2 2 0 0 0-2.900-2.900L12 6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a6 6 0 0 0 0 12h3"/></symbol>
+  <symbol id="i-hollow" viewBox="0 0 24 24"><circle cx="9.500" cy="9.500" r="6"/><path d="M12 19.500h8V11"/></symbol>
+  <symbol id="i-solid" viewBox="0 0 24 24"><circle cx="9.500" cy="9.500" r="6" fill="currentColor"/><path d="M12 19.500h8V11" /></symbol>
+  <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v18M8.500 7 3 17h5.500ZM15.500 7 21 17h-5.500Z"/></symbol>
+  <symbol id="i-paper" viewBox="0 0 24 24"><path d="M5 3.500h9l5 5v12H5ZM14 3.500v5h5M5 13h14M10 8.500v12"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.600"/><path d="m4 17 5-4 3 2.500 4-4 4.500 4.500"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 6.500h16M9 6.500V4h6v2.500M6.500 6.500l1 14h9l1-14M10 10.500v6M14 10.500v6"/></symbol>
+  <symbol id="i-batch" viewBox="0 0 24 24"><rect x="7.500" y="3.500" width="13" height="13" rx="2"/><path d="M16.500 20.500h-11a2 2 0 0 1-2-2v-11"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M12 3v11M7.500 9.500 12 14l4.500-4.500M4 15v5h16v-5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3.500h11l4.500 4.500v12.500h-17v-17ZM8 3.500V9h7V3.500M7.500 20.500V14h9v6.500"/></symbol>
+  <symbol id="i-pair" viewBox="0 0 24 24"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></symbol>
+</svg>
+
+<header id="top">
+  <div id="brand">
+    <svg viewBox="28 32 52 49" aria-hidden="true"><path fill="#ffc24b" d="M30 34 53 40V79L30 73Z"/><path fill="#5fe0c0" d="M55 40 78 34V73L55 79Z"/></svg>
+    <b>FoldDraw AI</b>
+  </div>
+  <div class="seg" id="viewSeg" role="group" aria-label="Layout">
+    <button class="wide-only" data-v="split">Split</button>
+    <button data-v="draw">Draw</button>
+    <button data-v="ai">AI Studio</button>
+  </div>
+  <button class="top-btn" id="openBatch" aria-label="Session batch"><svg><use href="#i-batch"/></svg><span id="batchCount">0</span></button>
+  <button class="top-btn" id="openSettings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+</header>
+
+<main id="panes">
+  <section class="pane" id="drawPane" aria-label="Drawing">
+    <div class="side">
+      <div class="tools" id="tools" role="group" aria-label="Tools">
+        <button class="tool" data-tool="brush" aria-label="Brush"><svg><use href="#i-brush"/></svg></button>
+        <button class="tool" data-tool="air" aria-label="Soft airbrush"><svg><use href="#i-air"/></svg></button>
+        <button class="tool" data-tool="fill" aria-label="Flood fill"><svg><use href="#i-fill"/></svg></button>
+        <button class="tool" data-tool="erase" aria-label="Eraser"><svg><use href="#i-erase"/></svg></button>
+        <button class="tool" data-tool="line" aria-label="Line"><svg><use href="#i-line"/></svg></button>
+        <button class="tool" data-tool="rect" aria-label="Rectangle"><svg><use href="#i-rect"/></svg></button>
+        <button class="tool" data-tool="oval" aria-label="Oval"><svg><use href="#i-oval"/></svg></button>
+        <button class="tool" data-tool="drop" aria-label="Eyedropper"><svg><use href="#i-drop"/></svg></button>
+      </div>
+      <div class="tools" role="group" aria-label="Canvas actions">
+        <button class="tool act" id="undo" aria-label="Undo"><svg><use href="#i-undo"/></svg></button>
+        <button class="tool act" id="redo" aria-label="Redo"><svg><use href="#i-redo"/></svg></button>
+        <button class="tool act" id="solid" aria-label="Shapes: outline"><svg><use href="#i-hollow"/></svg></button>
+        <button class="tool act" id="mirror" aria-label="Mirror symmetry" aria-pressed="false"><svg><use href="#i-mirror"/></svg></button>
+        <button class="tool act" id="paperBtn" aria-label="Background: white"><svg><use href="#i-paper"/></svg></button>
+        <button class="tool act" id="photo" aria-label="Import reference photo"><svg><use href="#i-photo"/></svg></button>
+        <button class="tool act" id="saveSketch" aria-label="Save sketch to Gallery"><svg><use href="#i-save"/></svg></button>
+        <button class="tool act" id="clear" aria-label="Clear canvas"><svg><use href="#i-clear"/></svg></button>
+      </div>
+      <div class="controls">
+        <div id="traceBar" hidden>
+          <label class="slider">Trace <input type="range" id="traceOp" min="5" max="100" value="40"><output id="traceOut">40%</output></label>
+          <button class="btn small" id="traceOff">Remove</button>
+        </div>
+        <div class="swatches" id="swatches" role="group" aria-label="Colors"></div>
+        <div class="sliders">
+          <label class="slider">Size <input type="range" id="size" min="0" max="100"><output id="sizeOut"></output></label>
+          <label class="slider">Opacity <input type="range" id="opacity" min="5" max="100" value="100"><output id="opOut">100%</output></label>
+        </div>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="paper" id="paper" data-paper="white">
+        <img id="underlay" alt="" hidden>
+        <canvas id="view" aria-label="Drawing canvas"></canvas>
+        <div id="guide" hidden></div>
+        <div id="sizeRing" hidden></div>
+      </div>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+  </section>
+
+  <div id="crease"></div>
+
+  <section class="pane" id="aiPane" aria-label="AI Studio">
+    <div class="side">
+      <div class="seg" id="modeSeg" role="group" aria-label="Generation mode">
+        <button data-m="sketch">Sketch + Prompt</button>
+        <button data-m="text">Text Only</button>
+      </div>
+      <textarea id="prompt" aria-label="Prompt" enterkeyhint="done"></textarea>
+      <div class="chips" id="chips" role="group" aria-label="Style"></div>
+      <div class="go">
+        <label class="switch"><input type="checkbox" id="auto" role="switch"> Auto-Sync</label>
+        <button class="btn main" id="go">Generate</button>
+      </div>
+      <div id="aiNote" role="status" hidden></div>
+      <div class="four" id="actions">
+        <button class="btn" id="aTrace"><svg><use href="#i-brush"/></svg>Trace</button>
+        <button class="btn" id="aStamp"><svg><use href="#i-stamp"/></svg>To Canvas</button>
+        <button class="btn" id="aPair"><svg><use href="#i-pair"/></svg>Side-by-Side</button>
+        <button class="btn" id="aSave"><svg><use href="#i-save"/></svg>Save</button>
+      </div>
+    </div>
+    <div class="result" id="result">
+      <p id="empty"></p>
+      <img id="resultImg" alt="Generated image" hidden>
+      <div id="timer" hidden><i></i><span></span></div>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings" aria-labelledby="setT">
+  <div class="head"><h2 id="setT">Settings</h2><button class="top-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="body">
+    <label class="field"><span>Google AI Studio API key</span>
+      <div class="row"><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key"><button class="btn" id="showKey" type="button">Show</button></div>
+      <small>Stored only on this device and sent only to Google. <a href="https://aistudio.google.com/apikey">Get a key</a>. Image models usually need billing turned on for the key’s project.</small>
+    </label>
+    <label class="field"><span>Model</span>
+      <select id="model">
+        <option value="gemini-3.1-flash-image">gemini-3.1-flash-image (recommended)</option>
+        <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview</option>
+      </select>
+    </label>
+    <label class="field"><span>Custom model</span>
+      <input id="custom" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Leave empty to use the model above">
+      <small>When filled in, this exact model ID is used instead.</small>
+    </label>
+    <div class="row"><button class="btn main" id="testKey">Check key and model</button><small id="testOut" role="status" style="flex:1 1 55%"></small></div>
+  </div>
+</dialog>
+
+<dialog id="batch" aria-labelledby="batT">
+  <div class="head"><h2 id="batT">Session Batch</h2><button class="top-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div id="batchGrid"></div>
+  <div class="foot">
+    <label class="switch"><input type="checkbox" id="pairToggle" role="switch"> Include Sketch Side-by-Side</label>
+    <div class="row">
+      <button class="btn" id="addSketch">Add sketch</button>
+      <button class="btn" id="selAll">Select all</button>
+      <button class="btn stop" id="delSel">Delete</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="saveSheet">Save as 1 sheet</button>
+      <button class="btn main" id="saveSel">Save</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="picker" aria-labelledby="picT">
+  <div class="head"><h2 id="picT">Color</h2><button class="top-btn" data-close aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+  <div class="body">
+    <div id="sv"><i></i></div>
+    <input type="range" id="hue" min="0" max="359" aria-label="Hue">
+    <div class="row"><div id="newColor"></div><input id="hex" aria-label="Hex color" maxlength="7" autocomplete="off" spellcheck="false" style="height:46px;border-radius:10px;border:1px solid var(--line);background:var(--ink);padding:0 12px;font-size:16px"><button class="btn main" data-close>Use</button></div>
+  </div>
+</dialog>
+
+<div id="toast" popover="manual" role="status"></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const W = 1200, H = 1600;               // canvas size in pixels; it never changes, so folding cannot crop a drawing
+const UNDO_STEPS = 25, TIMEOUT = 38000, SYNC_DELAY = 2500;
+
+function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+const toBlob = (canvas, type, q) => new Promise((ok, no) =>
+  canvas.toBlob(b => b ? ok(b) : no(new Error('Not enough memory for this image')), type, q));
+
+let toastTimer;
+function toast(text, ms = 2600) {
+  const t = $('toast');
+  if (t.matches(':popover-open')) t.hidePopover();
+  t.textContent = text;
+  t.showPopover();                      // the top layer, so it also shows above open panels
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.hidePopover(), ms);
+}
+
+/* ---------- Saved preferences ---------- */
+const prefs = Object.assign({
+  wide: 'split', narrow: 'draw', color: '#1a1d23', size: 22, opacity: 100, solid: false, mirror: false, paper: 'white',
+  traceOp: 40, mode: 'sketch', prompt: '', style: '', key: '', model: 'gemini-3.1-flash-image', custom: '', pair: false
+}, JSON.parse(localStorage.getItem('folddraw') || '{}'));
+const savePrefs = () => localStorage.setItem('folddraw', JSON.stringify(prefs));
+
+/* ---------- On-device database: session batch and canvas autosave ---------- */
+const dbReady = new Promise((ok, no) => {
+  const r = indexedDB.open('folddraw', 1);
+  r.onupgradeneeded = () => {
+    r.result.createObjectStore('shots', { keyPath: 'id', autoIncrement: true });
+    r.result.createObjectStore('state');
+  };
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => no(r.error);
+});
+async function db(store, mode, run) {
+  const tx = (await dbReady).transaction(store, mode);
+  const req = run(tx.objectStore(store));
+  return new Promise((ok, no) => {
+    tx.oncomplete = () => ok(req && req.result);
+    tx.onerror = tx.onabort = () => no(tx.error || new Error('Storage is full'));
+  });
+}
+
+/* ---------- Layout ---------- */
+const wideQuery = matchMedia('(min-width:640px)');
+function layout() {
+  const view = wideQuery.matches ? prefs.wide : prefs.narrow;
+  document.body.dataset.view = view;
+  for (const b of $('viewSeg').children) b.setAttribute('aria-pressed', b.dataset.v === view);
+  // The keyboard also makes the window short. Do not rearrange the page under someone who is typing.
+  if (!document.activeElement.matches('textarea,input:not([type=range],[type=checkbox])'))
+    document.body.classList.toggle('short', innerHeight < 520);
+}
+$('viewSeg').onclick = e => {
+  const v = e.target.dataset.v; if (!v) return;
+  if (wideQuery.matches) prefs.wide = v;
+  if (v !== 'split') prefs.narrow = v;
+  savePrefs(); layout();
+};
+addEventListener('resize', layout);
+addEventListener('focusout', () => setTimeout(layout));
+
+if (window.AndroidApp && AndroidApp.setCanvasArea) {
+  const watch = new ResizeObserver(() => {
+    const r = $('paper').getBoundingClientRect(), px = v => Math.round(v * devicePixelRatio);
+    AndroidApp.setCanvasArea(px(r.left), px(r.top), px(r.right), px(r.bottom));
+  });
+  watch.observe($('paper')); watch.observe($('paper').parentElement);
+}
+
+/* ---------- Drawing engine ----------
+   layer = finished artwork (transparent), live = the stroke in progress, view = what is on screen. */
+const layer = makeCanvas(W, H), L = layer.getContext('2d');
+const live = makeCanvas(W, H), V = live.getContext('2d');
+const view = $('view'); view.width = W; view.height = H;
+const C = view.getContext('2d');
+for (const c of [L, V, C]) c.lineCap = c.lineJoin = 'round';
+
+const PAPER = { white: '#ffffff', dark: '#1b1d22', grid: '#ffffff' };
+let tool = 'brush', stroke = null, dirty = null, frame = 0, blank = true;
+const undoStack = [], redoStack = [];
+
+const FULL = { x: 0, y: 0, w: W, h: H };
+function box(x0, y0, x1, y1) {
+  const x = clamp(Math.floor(x0), 0, W), y = clamp(Math.floor(y0), 0, H);
+  return { x, y, w: clamp(Math.ceil(x1), 0, W) - x, h: clamp(Math.ceil(y1), 0, H) - y };
+}
+function union(a, b) {
+  if (!a || !a.w || !a.h) return b;
+  if (!b || !b.w || !b.h) return a;
+  const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y);
+  return { x, y, w: Math.max(a.x + a.w, b.x + b.w) - x, h: Math.max(a.y + a.h, b.y + b.h) - y };
+}
+function compose(r) {
+  if (!r || r.w < 1 || r.h < 1) return;
+  C.clearRect(r.x, r.y, r.w, r.h);
+  C.drawImage(layer, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+  if (stroke) blendStroke(C, r);
+}
+function blendStroke(ctx, r) {
+  ctx.save();
+  ctx.globalAlpha = stroke.alpha;
+  ctx.globalCompositeOperation = stroke.erase ? 'destination-out' : 'source-over';
+  ctx.drawImage(live, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+  ctx.restore();
+}
+function touched(r) {
+  dirty = union(dirty, r);
+  if (stroke) stroke.bounds = union(stroke.bounds, r);
+  if (!frame) frame = requestAnimationFrame(() => { frame = 0; compose(dirty); dirty = null; });
+}
+
+/* Undo keeps only the rectangle that a step changed. */
+function capture(r) {
+  const c = makeCanvas(r.w, r.h);
+  c.getContext('2d').drawImage(layer, r.x, r.y, r.w, r.h, 0, 0, r.w, r.h);
+  return { c, r, blank };
+}
+const release = step => { step.c.width = step.c.height = 0; };
+function remember(r) {
+  undoStack.push(capture(r));
+  if (undoStack.length > UNDO_STEPS) release(undoStack.shift());
+  redoStack.splice(0).forEach(release);
+}
+function timeTravel(from, to) {
+  if (stroke || !from.length) return;
+  const step = from.pop(), { r } = step;
+  to.push(capture(r));
+  L.clearRect(r.x, r.y, r.w, r.h);
+  L.drawImage(step.c, r.x, r.y);
+  blank = step.blank;
+  release(step);
+  compose(r);
+  changed();
+}
+function changed() {
+  $('undo').disabled = !undoStack.length;
+  $('redo').disabled = !redoStack.length;
+  autosave();
+  queueSync();
+}
+$('undo').onclick = () => timeTravel(undoStack, redoStack);
+$('redo').onclick = () => timeTravel(redoStack, undoStack);
+$('clear').onclick = () => {
+  if (blank || stroke) return;
+  remember(FULL); L.clearRect(0, 0, W, H); blank = true; compose(FULL); changed();
+  toast('Canvas cleared. Undo brings it back.');
+};
+
+/* Strokes. Points carry a width so that a pressure-sensitive stylus can vary it. */
+const brushSize = () => Math.round(2 + (prefs.size / 100) ** 2 * 298);
+const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, w: (a.w + b.w) / 2 });
+const flip = p => ({ ...p, x: W - p.x });
+const bothSides = (...pts) => prefs.mirror ? [pts, pts.map(flip)] : [pts];
+
+function toPoint(e) {
+  const r = view.getBoundingClientRect();
+  const pen = e.pointerType === 'pen';
+  return {
+    x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height,
+    w: !pen ? stroke.size : e.pressure > 0 ? stroke.size * (.2 + 1.1 * e.pressure) : stroke.last ? stroke.last.w : stroke.size
+  };
+}
+function around(...pts) {
+  const pad = Math.max(...pts.map(p => p.w)) / 2 + 2;
+  const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+  return box(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad);
+}
+function curve(a, ctrl, b) {
+  const uniform = Math.abs(a.w - b.w) < .5;
+  const steps = uniform ? 1 : Math.ceil((Math.hypot(ctrl.x - a.x, ctrl.y - a.y) + Math.hypot(b.x - ctrl.x, b.y - ctrl.y)) / 4) || 1;
+  for (const [p, q, r] of bothSides(a, ctrl, b)) {
+    if (uniform) {
+      V.lineWidth = r.w; V.beginPath(); V.moveTo(p.x, p.y); V.quadraticCurveTo(q.x, q.y, r.x, r.y); V.stroke();
+    } else {
+      let from = p;
+      for (let i = 1; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        const to = { x: u * u * p.x + 2 * u * t * q.x + t * t * r.x, y: u * u * p.y + 2 * u * t * q.y + t * t * r.y };
+        V.lineWidth = p.w + (r.w - p.w) * t;
+        V.beginPath(); V.moveTo(from.x, from.y); V.lineTo(to.x, to.y); V.stroke();
+        from = to;
+      }
+    }
+    touched(around(p, q, r));
+  }
+}
+function softSprite(size, color) {
+  const c = makeCanvas(Math.max(4, Math.ceil(size)), Math.max(4, Math.ceil(size))), g = c.getContext('2d'), r = c.width / 2;
+  const [R, G, B] = hexToRgb(color), grad = g.createRadialGradient(r, r, 0, r, r, r);
+  for (const [at, a] of [[0, 1], [.3, .72], [.6, .28], [.85, .05], [1, 0]]) grad.addColorStop(at, `rgba(${R},${G},${B},${a})`);
+  g.fillStyle = grad; g.fillRect(0, 0, c.width, c.width);
+  return c;
+}
+function spray(a, ctrl, b) {
+  const len = Math.hypot(ctrl.x - a.x, ctrl.y - a.y) + Math.hypot(b.x - ctrl.x, b.y - ctrl.y);
+  const gap = Math.max(1, stroke.size * .07);
+  V.globalAlpha = .13;
+  while (stroke.travel <= len) {
+    const t = len ? stroke.travel / len : 0, u = 1 - t;
+    const p = { x: u * u * a.x + 2 * u * t * ctrl.x + t * t * b.x, y: u * u * a.y + 2 * u * t * ctrl.y + t * t * b.y, w: a.w + (b.w - a.w) * t };
+    for (const [q] of bothSides(p)) {
+      V.drawImage(stroke.sprite, q.x - q.w / 2, q.y - q.w / 2, q.w, q.w);
+      touched(around(q));
+    }
+    stroke.travel += gap;
+  }
+  stroke.travel -= len;
+  V.globalAlpha = 1;
+}
+function shape(a, b) {
+  const old = stroke.bounds;
+  V.clearRect(0, 0, W, H);
+  stroke.bounds = null;
+  V.lineWidth = stroke.size;
+  const outline = tool === 'line' || !prefs.solid;
+  for (const [p, q] of bothSides(a, b)) {
+    V.beginPath();
+    if (tool === 'line') { V.moveTo(p.x, p.y); V.lineTo(q.x, q.y); }
+    else if (tool === 'rect') V.rect(Math.min(p.x, q.x), Math.min(p.y, q.y), Math.abs(q.x - p.x), Math.abs(q.y - p.y));
+    else V.ellipse((p.x + q.x) / 2, (p.y + q.y) / 2, Math.abs(q.x - p.x) / 2, Math.abs(q.y - p.y) / 2, 0, 0, 7);
+    outline ? V.stroke() : V.fill();
+    touched(around({ ...p, w: stroke.size }, { ...q, w: stroke.size }));
+  }
+  dirty = union(dirty, old);
+}
+
+function beginStroke(e) {
+  stroke = {
+    id: e.pointerId, size: brushSize(), alpha: prefs.opacity / 100, erase: tool === 'erase', bounds: null, travel: 0,
+    draw: tool === 'air' ? spray : curve, shape: ['line', 'rect', 'oval'].includes(tool)
+  };
+  V.clearRect(0, 0, W, H);
+  V.strokeStyle = V.fillStyle = stroke.erase ? '#000' : prefs.color;
+  if (tool === 'air') stroke.sprite = softSprite(stroke.size, prefs.color);
+  const p = toPoint(e);
+  stroke.start = stroke.last = stroke.mid = p;
+  if (!stroke.shape) stroke.draw(p, p, p);
+}
+function moveStroke(e) {
+  if (stroke.shape) { stroke.last = toPoint(e); shape(stroke.start, stroke.last); return; }
+  const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const ev of events.length ? events : [e]) {
+    const p = toPoint(ev);
+    if (Math.hypot(p.x - stroke.last.x, p.y - stroke.last.y) < 1.5) continue;
+    const m = mid(stroke.last, p);
+    stroke.draw(stroke.mid, stroke.last, m);
+    stroke.mid = m; stroke.last = p;
+  }
+}
+function endStroke(keep) {
+  if (keep && !stroke.shape && stroke.mid !== stroke.last) stroke.draw(stroke.mid, stroke.last, stroke.last);
+  if (stroke.shape && Math.hypot(stroke.last.x - stroke.start.x, stroke.last.y - stroke.start.y) < 6) keep = false;
+  const r = stroke.bounds, useful = keep && r && r.w > 0 && r.h > 0 && !(stroke.erase && blank);
+  if (useful) {
+    remember(r);
+    blendStroke(L, r);
+    if (!stroke.erase) blank = false;
+  }
+  stroke = null;
+  compose(union(r, dirty)); dirty = null;
+  if (useful) changed();
+}
+
+const hexToRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgbToHex = c => '#' + [...c].slice(0, 3).map(v => v.toString(16).padStart(2, '0')).join('');
+
+function floodFill(x0, y0) {
+  if (x0 < 0 || y0 < 0 || x0 >= W || y0 >= H) return;
+  const img = L.getImageData(0, 0, W, H), d = img.data, d32 = new Uint32Array(d.buffer);
+  const mask = new Uint8Array(W * H), color = hexToRgb(prefs.color), alpha = prefs.opacity / 100;
+  let x1 = W, y1 = H, x2 = -1, y2 = -1;
+
+  const flood = start => {
+    if (mask[start]) return;
+    const exact = d32[start], i = start * 4, A = d[i + 3], k = A / 255, R = d[i] * k, G = d[i + 1] * k, B = d[i + 2] * k, tol = 44;
+    const same = n => {
+      if (mask[n]) return false;
+      if (d32[n] === exact) return true;
+      const j = n * 4, a = d[j + 3], m = a / 255;
+      return Math.abs(a - A) <= tol && Math.abs(d[j] * m - R) <= tol && Math.abs(d[j + 1] * m - G) <= tol && Math.abs(d[j + 2] * m - B) <= tol;
+    };
+    const todo = [start];
+    while (todo.length) {
+      let n = todo.pop();
+      if (!same(n)) continue;
+      const y = (n / W) | 0, left = y * W, right = left + W - 1;
+      while (n > left && same(n - 1)) n--;
+      let up = false, down = false;
+      const from = n;
+      for (; n <= right && same(n); n++) {
+        mask[n] = 1;
+        if (y > 0) { const s = same(n - W); if (s && !up) todo.push(n - W); up = s; }
+        if (y < H - 1) { const s = same(n + W); if (s && !down) todo.push(n + W); down = s; }
+      }
+      x1 = Math.min(x1, from - left); x2 = Math.max(x2, n - 1 - left); y1 = Math.min(y1, y); y2 = Math.max(y2, y);
+    }
+  };
+  flood(y0 * W + x0);
+  if (prefs.mirror) flood(y0 * W + (W - 1 - x0));
+
+  // Creep two pixels under the soft edge of the surrounding lines, so that no pale rim is left.
+  x1 = Math.max(0, x1 - 2); y1 = Math.max(0, y1 - 2); x2 = Math.min(W - 1, x2 + 2); y2 = Math.min(H - 1, y2 + 2);
+  for (let pass = 1; pass <= 2; pass++)
+    for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) {
+      const n = y * W + x;
+      if (!mask[n] && ((x > 0 && mask[n - 1] === pass) || (x < W - 1 && mask[n + 1] === pass) ||
+        (y > 0 && mask[n - W] === pass) || (y < H - 1 && mask[n + W] === pass))) mask[n] = pass + 1;
+    }
+  for (let y = y1; y <= y2; y++) for (let x = x1; x <= x2; x++) {
+    const m = mask[y * W + x]; if (!m) continue;
+    const j = (y * W + x) * 4, old = d[j + 3] / 255;
+    const top = m === 1 ? alpha : old, under = m === 1 ? old : alpha, out = top + under * (1 - top);
+    if (!out) continue;
+    for (let c = 0; c < 3; c++) {
+      const t = m === 1 ? color[c] : d[j + c], u = m === 1 ? d[j + c] : color[c];
+      d[j + c] = (t * top + u * under * (1 - top)) / out;
+    }
+    d[j + 3] = out * 255;
+  }
+  const r = box(x1, y1, x2 + 1, y2 + 1);
+  remember(r);
+  L.putImageData(img, 0, 0, r.x, r.y, r.w, r.h);
+  blank = false; compose(r); changed();
+}
+
+function fitInside(w, h, W2 = W, H2 = H) {
+  const s = Math.min(W2 / w, H2 / h);
+  return [(W2 - w * s) / 2, (H2 - h * s) / 2, w * s, h * s];
+}
+const dropper = makeCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+function sampleColor(p) {
+  dropper.setTransform(1, 0, 0, 1, 0, 0);
+  dropper.fillStyle = PAPER[prefs.paper]; dropper.fillRect(0, 0, 1, 1);
+  dropper.setTransform(1, 0, 0, 1, -clamp(Math.floor(p.x), 0, W - 1), -clamp(Math.floor(p.y), 0, H - 1));
+  const u = $('underlay');
+  if (!u.hidden && u.naturalWidth) {
+    dropper.globalAlpha = prefs.traceOp / 100;
+    dropper.drawImage(u, ...fitInside(u.naturalWidth, u.naturalHeight));
+    dropper.globalAlpha = 1;
+  }
+  dropper.drawImage(layer, 0, 0);
+  setColor(rgbToHex(dropper.getImageData(0, 0, 1, 1).data));
+}
+
+view.addEventListener('pointerdown', e => {
+  if (stroke || (e.pointerType === 'mouse' && e.button)) return;
+  e.preventDefault();
+  document.activeElement.blur();
+  clearTimeout(syncTimer);
+  if (tool === 'fill') {
+    stroke = { size: 1 }; const p = toPoint(e); stroke = null;
+    floodFill(Math.floor(p.x), Math.floor(p.y));
+    return;
+  }
+  view.setPointerCapture(e.pointerId);
+  if (tool === 'drop') { stroke = { id: e.pointerId, size: 1, drop: true }; sampleColor(toPoint(e)); return; }
+  beginStroke(e);
+});
+view.addEventListener('pointermove', e => {
+  if (!stroke || e.pointerId !== stroke.id) return;
+  stroke.drop ? sampleColor(toPoint(e)) : moveStroke(e);
+});
+function lift(e, keep) {
+  if (!stroke || e.pointerId !== stroke.id) return;
+  if (stroke.drop) { stroke = null; setTool('brush'); toast('Color picked'); return; }
+  if (keep) moveStroke(e);
+  endStroke(keep);
+}
+view.addEventListener('pointerup', e => lift(e, true));
+view.addEventListener('pointercancel', e => lift(e, false));
+
+/* ---------- Drawing controls ---------- */
+function setTool(t) {
+  tool = t;
+  for (const b of $('tools').children) b.setAttribute('aria-pressed', b.dataset.tool === t);
+}
+$('tools').onclick = e => { const b = e.target.closest('button'); if (b) setTool(b.dataset.tool); };
+
+const SWATCHES = [['Black', '#1a1d23'], ['White', '#ffffff'], ['Gray', '#8b929c'], ['Red', '#e23d3d'], ['Orange', '#f58a2c'],
+  ['Yellow', '#fbd13d'], ['Green', '#3aa655'], ['Blue', '#2f7de1'], ['Purple', '#7d4fd1'], ['Brown', '#8a5a36']];
+$('swatches').innerHTML = SWATCHES.map(([n, c]) =>
+  `<button class="swatch" data-c="${c}" aria-label="${n}" style="--c:${c}"></button>`).join('') +
+  '<button class="swatch" id="pickColor" aria-label="Choose any color"><i></i></button>';
+$('swatches').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'pickColor') return openPicker();
+  setColor(b.dataset.c);
+  if (tool === 'erase') setTool('brush');
+};
+function setColor(c) {
+  prefs.color = c; savePrefs();
+  $('pickColor').style.setProperty('--now', c);
+  for (const b of $('swatches').children) if (b.dataset.c) b.setAttribute('aria-pressed', b.dataset.c === c);
+}
+
+let ringTimer;
+function showRing() {
+  const r = $('sizeRing'), px = brushSize() * view.getBoundingClientRect().width / W;
+  r.style.width = r.style.height = px + 'px';
+  r.style.background = tool === 'erase' ? 'transparent' : prefs.color + Math.round(prefs.opacity * 2.55).toString(16).padStart(2, '0');
+  r.hidden = false;
+  clearTimeout(ringTimer); ringTimer = setTimeout(() => { r.hidden = true; }, 900);
+}
+$('size').value = prefs.size; $('opacity').value = prefs.opacity; $('traceOp').value = prefs.traceOp;
+function readSliders() {
+  $('sizeOut').textContent = brushSize();
+  $('opOut').textContent = prefs.opacity + '%';
+  $('traceOut').textContent = prefs.traceOp + '%';
+  $('underlay').style.opacity = prefs.traceOp / 100;
+}
+for (const [id, name, ring] of [['size', 'size', 1], ['opacity', 'opacity', 1], ['traceOp', 'traceOp', 0]])
+  $(id).oninput = e => { prefs[name] = +e.target.value; savePrefs(); readSliders(); if (ring) showRing(); };
+
+function showToggles() {
+  $('solid').querySelector('use').setAttribute('href', prefs.solid ? '#i-solid' : '#i-hollow');
+  $('solid').setAttribute('aria-label', 'Shapes: ' + (prefs.solid ? 'solid' : 'outline'));
+  $('mirror').setAttribute('aria-pressed', prefs.mirror);
+  $('guide').hidden = !prefs.mirror;
+  $('paper').dataset.paper = prefs.paper;
+  $('paperBtn').setAttribute('aria-label', 'Background: ' + prefs.paper);
+}
+$('solid').onclick = () => { prefs.solid = !prefs.solid; savePrefs(); showToggles(); toast(prefs.solid ? 'Solid shapes' : 'Outline shapes', 1200); };
+$('mirror').onclick = () => { prefs.mirror = !prefs.mirror; savePrefs(); showToggles(); };
+$('paperBtn').onclick = () => {
+  prefs.paper = { white: 'dark', dark: 'grid', grid: 'white' }[prefs.paper];
+  savePrefs(); showToggles();
+  toast({ white: 'White paper', dark: 'Dark paper', grid: 'Grid paper. The lines are a guide and are not saved.' }[prefs.paper], 1600);
+};
+
+/* Color picker */
+let hsv = [0, 0, 0];
+function hsvToHex([h, s, v]) {
+  const f = n => { const k = (n + h / 60) % 6; return Math.round(255 * (v - v * s * Math.max(0, Math.min(k, 4 - k, 1)))); };
+  return rgbToHex([f(5), f(3), f(1)]);
+}
+function hexToHsv(hex) {
+  const [r, g, b] = hexToRgb(hex).map(v => v / 255), v = Math.max(r, g, b), c = v - Math.min(r, g, b);
+  const h = c && 60 * (v === r ? (g - b) / c : v === g ? 2 + (b - r) / c : 4 + (r - g) / c);
+  return [(h + 360) % 360, v && c / v, v];
+}
+function showHsv(typing) {
+  const c = hsvToHex(hsv);
+  $('sv').style.setProperty('--h', hsv[0]);
+  $('sv').firstElementChild.style.cssText = `left:${hsv[1] * 100}%;top:${100 - hsv[2] * 100}%;background:${c}`;
+  $('hue').value = hsv[0]; $('newColor').style.background = c;
+  if (!typing) $('hex').value = c;
+  setColor(c);
+}
+function openPicker() { if (tool === 'erase') setTool('brush'); hsv = hexToHsv(prefs.color); showHsv(); $('picker').showModal(); }
+$('hue').oninput = e => { hsv[0] = +e.target.value; if (!hsv[1] || !hsv[2]) hsv = [hsv[0], 1, 1]; showHsv(); };
+$('hex').oninput = e => { const v = '#' + e.target.value.replace('#', '').toLowerCase(); if (/^#[0-9a-f]{6}$/.test(v)) { hsv = hexToHsv(v); showHsv(true); } };
+const pickSv = e => {
+  const r = $('sv').getBoundingClientRect();
+  hsv[1] = clamp((e.clientX - r.left) / r.width, 0, 1); hsv[2] = 1 - clamp((e.clientY - r.top) / r.height, 0, 1); showHsv();
+};
+$('sv').onpointerdown = e => { $('sv').setPointerCapture(e.pointerId); pickSv(e); };
+$('sv').onpointermove = e => { if ($('sv').hasPointerCapture(e.pointerId)) pickSv(e); };
+
+/* ---------- Trace underlay and photos ---------- */
+let underlayBlob = null;
+async function setUnderlay(blob) {
+  const img = $('underlay'), old = img.src;
+  if (blob) {
+    const url = URL.createObjectURL(blob), probe = new Image();
+    probe.src = url;
+    try { await probe.decode(); }
+    catch { URL.revokeObjectURL(url); throw new Error('This photo format cannot be opened. HEIC photos must be converted to JPEG first.'); }
+    img.src = url;
+  } else img.removeAttribute('src');
+  if (old) URL.revokeObjectURL(old);
+  underlayBlob = blob;
+  img.hidden = $('traceBar').hidden = !blob;
+  readSliders();
+  autosave();
+}
+$('photo').onclick = () => $('file').click();
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { await setUnderlay(new Blob([await f.arrayBuffer()], { type: f.type })); toast('Photo placed under the canvas to trace'); }
+  catch (err) { toast(err.message, 4500); }
+  e.target.value = '';
+};
+$('traceOff').onclick = () => setUnderlay(null);
+
+/* ---------- Flattening and saving ---------- */
+function flatSketch() {
+  const c = makeCanvas(W, H), g = c.getContext('2d');
+  g.fillStyle = PAPER[prefs.paper]; g.fillRect(0, 0, W, H); g.drawImage(layer, 0, 0);
+  return c;
+}
+const stampName = (kind, n) => {
+  const d = new Date(), p = v => String(v).padStart(2, '0');
+  return `FoldDraw_${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}_${kind}${n ? '_' + n : ''}`;
+};
+const dataUrl = blob => new Promise((ok, no) => {
+  const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(r.error); r.readAsDataURL(blob);
+});
+async function saveToGallery(blob, name) {
+  const file = name + '.' + ({ 'image/jpeg': 'jpg', 'image/webp': 'webp' }[blob.type] || 'png');
+  if (window.AndroidApp) {
+    const answer = AndroidApp.saveImage(await dataUrl(blob), file);
+    if (answer !== 'ok') throw new Error(String(answer).replace(/^error: /, ''));
+  } else {                              // page opened in a desktop browser
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  }
+}
+const GAP = '#d9dee5';                  // shows where one white sketch ends and the next begins
+const SAVED = 'Saved to Pictures / AI generations';
+async function attempt(button, work) {
+  button.disabled = true;
+  try { await work(); } catch (e) { toast('Could not finish: ' + e.message, 4500); }
+  finally { button.disabled = false; }
+}
+/** Sketch on the left, AI image on the right, at equal height. */
+async function sideBySide(sketchBlob, imageBlob, h = H) {
+  const [a, b] = await Promise.all([createImageBitmap(sketchBlob), createImageBitmap(imageBlob)]);
+  const wa = Math.round(a.width * h / a.height), wb = Math.round(b.width * h / b.height), gap = Math.round(h * .015);
+  const c = makeCanvas(wa + gap + wb, h), g = c.getContext('2d');
+  g.fillStyle = GAP; g.fillRect(0, 0, c.width, h);
+  g.drawImage(a, 0, 0, wa, h); g.drawImage(b, wa + gap, 0, wb, h);
+  a.close(); b.close();
+  return c;
+}
+$('saveSketch').onclick = e => attempt(e.currentTarget, async () => {
+  if (blank) return toast('The canvas is empty');
+  await saveToGallery(await toBlob(flatSketch(), 'image/png'), stampName('sketch')); toast(SAVED);
+});
+
+/* ---------- AI studio ---------- */
+const STYLES = [
+  ['Photo', 'a photorealistic photograph taken with a 50mm lens, natural directional light, shallow depth of field and true-to-life textures'],
+  ['Watercolor', 'a loose watercolor painting with soft washes, visible paper texture and gentle color bleeding'],
+  ['Ink', 'a confident black ink drawing with varied line weight and cross-hatched shadows'],
+  ['Anime', 'a cel-shaded anime illustration with clean outlines, vivid color and dramatic light'],
+  ['3D render', 'a polished 3D render with soft studio lighting, rounded forms and physically based materials'],
+  ['Oil paint', 'a classical oil painting with thick visible brushwork and warm chiaroscuro light'],
+  ['Comic', 'a comic book panel with bold outlines, flat colors and halftone shading'],
+  ['Pixel art', 'detailed pixel art with a limited palette and crisp square pixels'],
+  ['Clay', 'a handmade claymation scene with fingerprints in the clay and soft tabletop lighting'],
+  ['Pencil', 'a finely shaded graphite pencil drawing on textured paper']
+];
+let job = null, syncTimer = 0, syncWaiting = false, result = null;
+
+$('prompt').value = prefs.prompt;
+$('prompt').oninput = e => { prefs.prompt = e.target.value; savePrefs(); };
+$('prompt').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.target.blur(); } };
+$('chips').innerHTML = STYLES.map(([n]) => `<button class="chip" data-s="${n}">${n}</button>`).join('');
+$('chips').onclick = e => { const s = e.target.dataset.s; if (!s) return; prefs.style = prefs.style === s ? '' : s; savePrefs(); showMode(); };
+$('modeSeg').onclick = e => { const m = e.target.dataset.m; if (!m) return; prefs.mode = m; savePrefs(); showMode(); };
+function showMode() {
+  const sketch = prefs.mode === 'sketch';
+  for (const b of $('modeSeg').children) b.setAttribute('aria-pressed', b.dataset.m === prefs.mode);
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.s === prefs.style);
+  $('prompt').placeholder = sketch ? 'What is your sketch? e.g. a lighthouse at dusk' : 'Describe the image you want';
+  $('empty').textContent = sketch ? 'Draw something, describe it, then tap Generate. You can keep drawing while it renders.'
+    : 'Describe an image, then tap Generate. The canvas is not sent in this mode.';
+  $('auto').disabled = !sketch;
+  if (!sketch) { $('auto').checked = false; stopSync(); }
+}
+function buildPrompt(mode) {
+  const text = prefs.prompt.trim(), style = (STYLES.find(s => s[0] === prefs.style) || [])[1];
+  if (mode === 'text') return text + (style ? `\n\nRender it as ${style}.` : '');
+  return [
+    'Turn the attached rough sketch into a finished image.',
+    text && `The sketch shows: ${text}.`,
+    `Render it as ${style || 'a detailed, fully colored illustration with considered lighting'}.`,
+    'Keep from the sketch: the composition, framing, pose, proportions and the position of every drawn element. Treat its colors as a guide to the intended colors.',
+    'Replace the rough strokes with finished detail and fill the whole frame with the scene. No borders, watermark or added text.'
+  ].filter(Boolean).join('\n');
+}
+function note(text, bad) { const n = $('aiNote'); n.hidden = !text; n.textContent = text || ''; n.classList.toggle('bad', !!bad); }
+const ANY_IMAGE = ['aTrace', 'aStamp', 'aPair', 'aSave'];
+
+class ApiError extends Error { constructor(text, status, stopSync) { super(text); this.status = status; this.stopSync = stopSync; } }
+const API = 'https://generativelanguage.googleapis.com/v1beta/models/';
+async function readError(res) {
+  const body = await res.json().catch(() => ({})), said = (body.error && body.error.message || '').split('\n')[0].slice(0, 260);
+  if (/api key/i.test(said) || res.status === 401) return new ApiError('Google did not accept the API key. Check it in Settings.', res.status, true);
+  if (res.status === 403) return new ApiError('This key is not allowed to use the model. ' + said, 403, true);
+  if (res.status === 404) return new ApiError('Google does not offer this model to your key. Check the model in Settings.', 404, true);
+  if (res.status === 429) return new ApiError('Quota reached. Image models usually need billing turned on for the key’s project. ' + said, 429, true);
+  if (res.status >= 500) return new ApiError('Google’s image service is busy. Try again in a moment.', res.status);
+  return new ApiError(said || `Google answered with error ${res.status}.`, res.status);
+}
+function modelChain() {
+  if (prefs.custom.trim()) return [prefs.custom.trim().replace(/^models\//, '')];
+  return [...new Set([prefs.model, 'gemini-3.1-flash-image', 'gemini-3.1-flash-image-preview'])];
+}
+async function callGemini(prompt, sketchBlob, signal) {
+  const parts = [{ text: prompt }];
+  if (sketchBlob) parts.push({ inlineData: { mimeType: 'image/jpeg', data: (await dataUrl(sketchBlob)).split(',')[1] } });
+  const body = JSON.stringify({
+    contents: [{ role: 'user', parts }],
+    generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: '3:4' } }
+  });
+  let missing;
+  for (const model of modelChain()) {
+    const res = await fetch(API + encodeURIComponent(model) + ':generateContent', {
+      method: 'POST', signal, body, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': prefs.key }
+    });
+    if (!res.ok) {
+      const err = await readError(res);
+      if (err.status === 404) { missing = missing || err; continue; }   // only a missing model moves on to the next one
+      throw err;
+    }
+    const data = await res.json(), first = (data.candidates || [])[0] || {};
+    const out = first.content && first.content.parts || [];
+    const image = out.filter(p => p.inlineData && p.inlineData.data && !p.thought).pop();   // "thought" images are drafts
+    if (image) {
+      const raw = atob(image.inlineData.data), bytes = new Uint8Array(raw.length);
+      for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+      return { blob: new Blob([bytes], { type: image.inlineData.mimeType || 'image/png' }), model };
+    }
+    const why = data.promptFeedback && data.promptFeedback.blockReason || first.finishReason || '';
+    if (/SAFETY|PROHIBITED|BLOCK|RECITATION|SPII/.test(why)) throw new ApiError('Google’s safety filter declined this one. Try different wording or a different sketch.');
+    const said = out.filter(p => p.text && !p.thought).map(p => p.text).join(' ').trim().slice(0, 200);
+    throw new ApiError('No image came back.' + (said ? ' The model said: ' + said : ' Try rewording the prompt.'));
+  }
+  throw missing;
+}
+
+async function generate(fromSync) {
+  if (job) return;
+  const mode = prefs.mode;
+  if (!prefs.key) { stopSync(); toast('Add your Google AI Studio key first'); $('settings').showModal(); return; }
+  if (mode === 'text' && !prefs.prompt.trim()) { toast('Describe the image first'); $('prompt').focus(); return; }
+  if (mode === 'sketch' && blank) { if (!fromSync) toast('Draw something first, or switch to Text Only'); return; }
+
+  const mine = job = { abort: new AbortController(), at: performance.now(), why: '' };
+  const limit = setTimeout(() => { mine.why = 'timeout'; mine.abort.abort(); }, TIMEOUT);
+  const tick = () => {
+    const s = (performance.now() - mine.at) / 1000;
+    $('timer').lastElementChild.textContent = `Rendering ${s.toFixed(0)}s. Keep drawing.`;
+    $('timer').firstElementChild.style.width = clamp(s / (TIMEOUT / 1000) * 100, 0, 100) + '%';
+  };
+  const ticker = setInterval(tick, 250);
+  const prompt = buildPrompt(mode), promptText = prefs.prompt.trim();
+  tick(); note(''); showJob();
+  let failure = null;
+  try {
+    const sketch = blank ? null : await toBlob(flatSketch(), 'image/jpeg', .9);
+    if (mine.abort.signal.aborted) throw new Error('stopped');
+    const { blob, model } = await callGemini(prompt, mode === 'sketch' ? sketch : null, mine.abort.signal);
+    result = { blob, sketch };
+    await showResult();
+    note(`${model}, ${((performance.now() - mine.at) / 1000).toFixed(1)}s`);
+    addShot({ kind: 'ai', blob, sketch, prompt: promptText, model }).catch(e => note('Shown, but not added to the Session Batch: ' + e.message, true));
+  } catch (e) {
+    failure = e;
+    if (mine.why === 'cancel') note('Cancelled');
+    else if (mine.why === 'timeout') note(`No image after ${TIMEOUT / 1000} seconds, so it was stopped. Try again.`, true);
+    else if (e instanceof ApiError) note(e.message, true);
+    else note(navigator.onLine === false ? 'You are offline. Drawing still works.' : 'Could not reach Google. Check the connection and try again.', true);
+  } finally {
+    clearTimeout(limit); clearInterval(ticker);
+    job = null; showJob();
+    if (failure && failure.stopSync && $('auto').checked) { stopSync(); note(failure.message + ' Auto-Sync was turned off.', true); }
+    else if (mine.why === 'cancel') syncWaiting = false;
+    else if (syncWaiting) queueSync();
+  }
+}
+function showJob() {
+  const b = $('go');
+  b.textContent = job ? 'Cancel' : 'Generate';
+  b.className = 'btn ' + (job ? 'stop' : 'main');
+  $('timer').hidden = !job;
+  $('result').classList.toggle('busy', !!job);
+}
+$('go').onclick = () => { if (job) { job.why = 'cancel'; job.abort.abort(); } else { document.activeElement.blur(); generate(); } };
+async function showResult() {
+  const img = $('resultImg'), old = img.src, url = URL.createObjectURL(result.blob), probe = new Image();
+  probe.src = url;
+  await probe.decode().catch(() => { throw new ApiError('The image that came back could not be opened.'); });
+  img.src = url; img.hidden = false; $('empty').hidden = true;
+  if (old) URL.revokeObjectURL(old);
+  ANY_IMAGE.forEach(id => { $(id).disabled = false; });
+}
+
+/* Auto-Sync renders again a moment after the pen is lifted. */
+function queueSync() {
+  clearTimeout(syncTimer); syncWaiting = false;
+  if (!$('auto').checked || prefs.mode !== 'sketch') return;
+  if (job) { syncWaiting = true; return; }                // render the newest state once this one is done
+  syncTimer = setTimeout(() => { if (stroke) return; job ? syncWaiting = true : generate(true); }, SYNC_DELAY);
+}
+function stopSync() { clearTimeout(syncTimer); syncWaiting = false; $('auto').checked = false; }
+$('auto').onchange = e => {
+  if (!e.target.checked) return stopSync();
+  if (!prefs.key) { stopSync(); toast('Add your Google AI Studio key first'); $('settings').showModal(); return; }
+  toast('Renders 2.5s after each stroke. Every render uses your API credit.', 3800);
+  if (!blank) queueSync();
+};
+
+$('aTrace').onclick = e => attempt(e.currentTarget, async () => {
+  await setUnderlay(result.blob);
+  if (!wideQuery.matches) { prefs.narrow = 'draw'; layout(); }
+  toast('Placed under the canvas to trace');
+});
+$('aStamp').onclick = e => attempt(e.currentTarget, async () => {
+  if (stroke) return;
+  const bmp = await createImageBitmap(result.blob);
+  remember(FULL);
+  L.drawImage(bmp, ...fitInside(bmp.width, bmp.height)); bmp.close();
+  blank = false; compose(FULL); changed();
+  if (!wideQuery.matches) { prefs.narrow = 'draw'; layout(); }
+  toast('Added to the canvas. Undo removes it.');
+});
+$('aSave').onclick = e => attempt(e.currentTarget, async () => { await saveToGallery(result.blob, stampName('ai')); toast(SAVED); });
+$('aPair').onclick = e => attempt(e.currentTarget, async () => {
+  const sketch = result.sketch || (blank ? null : await toBlob(flatSketch(), 'image/jpeg', .92));
+  if (!sketch) return toast('There is no sketch to place beside it');
+  await saveToGallery(await toBlob(await sideBySide(sketch, result.blob), 'image/png'), stampName('side-by-side'));
+  toast('Side-by-side saved to Pictures / AI generations');
+});
+
+/* ---------- Session batch ---------- */
+let shots = [], unselected = new Set(), thumbUrls = [];
+async function addShot(shot) {
+  const bmp = await createImageBitmap(shot.blob), s = 320 / Math.max(bmp.width, bmp.height);
+  const t = makeCanvas(Math.round(bmp.width * s), Math.round(bmp.height * s));
+  t.getContext('2d').drawImage(bmp, 0, 0, t.width, t.height); bmp.close();
+  shot.thumb = await toBlob(t, 'image/jpeg', .85); shot.at = Date.now();
+  shot.id = await db('shots', 'readwrite', o => o.add(shot));
+  shots.push(shot);
+  showBatch();
+}
+const chosen = () => shots.filter(s => !unselected.has(s.id));
+function showBatch() {
+  $('batchCount').textContent = shots.length;
+  $('openBatch').setAttribute('aria-label', `Session batch, ${shots.length} images`);
+  if (!$('batch').open) return;
+  thumbUrls.splice(0).forEach(URL.revokeObjectURL);
+  const grid = $('batchGrid'); grid.textContent = '';
+  if (!shots.length) { const p = document.createElement('p'); p.textContent = 'Every AI image you make is collected here, ready to save together.'; grid.append(p); }
+  for (const s of [...shots].reverse()) {
+    const card = document.createElement('label'), img = new Image(), tick = document.createElement('input'), cap = document.createElement('span');
+    card.className = 'shot';
+    img.src = URL.createObjectURL(s.thumb); thumbUrls.push(img.src);
+    img.alt = s.prompt || (s.kind === 'ai' ? 'AI image' : 'Sketch');
+    tick.type = 'checkbox'; tick.checked = !unselected.has(s.id); tick.setAttribute('aria-label', 'Select ' + img.alt);
+    tick.onchange = () => { tick.checked ? unselected.delete(s.id) : unselected.add(s.id); batchButtons(); };
+    cap.textContent = (s.kind === 'ai' ? 'AI ' : 'Sketch ') + new Date(s.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    card.append(img, tick, cap); grid.append(card);
+  }
+  batchButtons();
+}
+let deleteArmed = 0;
+function batchButtons() {
+  const n = chosen().length;
+  clearTimeout(deleteArmed); deleteArmed = 0;
+  $('delSel').textContent = 'Delete';
+  $('saveSel').textContent = n ? `Save ${n} to Gallery` : 'Save to Gallery';
+  $('selAll').textContent = shots.length && n === shots.length ? 'Select none' : 'Select all';
+  $('saveSel').disabled = $('saveSheet').disabled = $('delSel').disabled = !n;
+  $('selAll').disabled = !shots.length;
+}
+$('openBatch').onclick = () => { $('batch').showModal(); showBatch(); };
+$('pairToggle').checked = prefs.pair;
+$('pairToggle').onchange = e => { prefs.pair = e.target.checked; savePrefs(); };
+$('selAll').onclick = () => { unselected = chosen().length === shots.length ? new Set(shots.map(s => s.id)) : new Set(); showBatch(); };
+$('addSketch').onclick = e => attempt(e.currentTarget, async () => {
+  if (blank) return toast('The canvas is empty');
+  await addShot({ kind: 'sketch', blob: await toBlob(flatSketch(), 'image/png'), sketch: null, prompt: '' });
+  toast('Sketch added');
+});
+$('delSel').onclick = async () => {
+  const gone = chosen();
+  if (!deleteArmed) { $('delSel').textContent = `Delete ${gone.length}?`; deleteArmed = setTimeout(batchButtons, 3000); return; }
+  try {
+    await db('shots', 'readwrite', o => { gone.forEach(s => o.delete(s.id)); });
+    shots = shots.filter(s => !gone.includes(s)); showBatch();
+  } catch (e) { toast('Could not delete: ' + e.message, 4500); }
+};
+async function batchWork(button, work) {
+  const list = chosen();
+  $('saveSel').disabled = $('saveSheet').disabled = true;
+  try { await work(list); } catch (e) { toast('Could not finish: ' + e.message, 5000); }
+  finally { batchButtons(); }
+}
+$('saveSel').onclick = e => batchWork(e.target, async list => {
+  const base = stampName('batch');
+  for (const [i, s] of list.entries()) {
+    e.target.textContent = `Saving ${i + 1} of ${list.length}`;
+    const pair = prefs.pair && s.sketch;
+    await saveToGallery(pair ? await toBlob(await sideBySide(s.sketch, s.blob), 'image/png') : s.blob, `${base}_${i + 1}`);
+  }
+  toast(`${list.length} saved to Pictures / AI generations`);
+});
+$('saveSheet').onclick = e => batchWork(e.target, async list => {
+  const pair = prefs.pair && list.some(s => s.sketch), ratio = pair ? 1.52 : .75;           // width : height of one cell
+  const cols = clamp(Math.round(Math.sqrt(list.length / ratio)), 1, list.length), rows = Math.ceil(list.length / cols), gap = 24;
+  // Stay within what a phone's canvas can hold: 8000 px a side, 20 megapixels in all.
+  const ch = Math.floor(Math.min(1200, (8000 - gap) / rows - gap, ((8000 - gap) / cols - gap) / ratio, Math.sqrt(20e6 / (cols * rows * ratio)) - gap));
+  const cw = Math.round(ch * ratio);
+  const sheet = makeCanvas(cols * (cw + gap) + gap, rows * (ch + gap) + gap), g = sheet.getContext('2d');
+  g.fillStyle = GAP; g.fillRect(0, 0, sheet.width, sheet.height);
+  for (const [i, s] of list.entries()) {
+    const src = pair && s.sketch ? await sideBySide(s.sketch, s.blob, ch) : await createImageBitmap(s.blob);
+    const [x, y, w, h] = fitInside(src.width, src.height, cw, ch);
+    g.drawImage(src, gap + (i % cols) * (cw + gap) + x, gap + Math.floor(i / cols) * (ch + gap) + y, w, h);
+    src.close ? src.close() : src.width = 0;
+  }
+  await saveToGallery(await toBlob(sheet, 'image/png'), stampName('sheet'));
+  toast('Sheet saved to Pictures / AI generations');
+});
+
+/* ---------- Settings ---------- */
+$('key').value = prefs.key; $('model').value = prefs.model; $('custom').value = prefs.custom;
+$('key').oninput = e => { prefs.key = e.target.value.trim(); savePrefs(); };
+$('model').onchange = e => { prefs.model = e.target.value; savePrefs(); };
+$('custom').oninput = e => { prefs.custom = e.target.value; savePrefs(); };
+$('showKey').onclick = () => { const h = $('key').type === 'password'; $('key').type = h ? 'text' : 'password'; $('showKey').textContent = h ? 'Hide' : 'Show'; };
+$('openSettings').onclick = () => { $('testOut').textContent = ''; $('settings').showModal(); };
+$('testKey').onclick = async e => {
+  if (!prefs.key) { $('testOut').textContent = 'Paste a key first.'; return; }
+  const out = $('testOut'), model = modelChain()[0];
+  e.target.disabled = true; out.textContent = 'Checking…';
+  try {
+    const res = await fetch(API + encodeURIComponent(model), { headers: { 'x-goog-api-key': prefs.key }, signal: AbortSignal.timeout(15000) });
+    out.textContent = res.ok ? `Key accepted, and ${model} exists. Billing is only checked when you generate.` : (await readError(res)).message;
+  } catch { out.textContent = 'Could not reach Google. Check the connection.'; }
+  e.target.disabled = false;
+};
+
+/* ---------- Panels and the Back button ---------- */
+for (const d of document.querySelectorAll('dialog')) {
+  d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close(); });
+}
+window.foldDrawBack = () => {
+  const d = document.querySelector('dialog[open]');
+  if (d) d.close();
+  return !!d;
+};
+
+/* ---------- Autosave: the canvas survives Android closing the app in the background ---------- */
+let saveTimer = 0, loaded = false;
+function autosave() { if (!loaded) return; clearTimeout(saveTimer); saveTimer = setTimeout(saveCanvas, 1200); }
+async function saveCanvas() {
+  clearTimeout(saveTimer); saveTimer = 0;
+  try {
+    const art = blank ? null : await toBlob(layer, 'image/png');
+    await db('state', 'readwrite', o => o.put({ art, underlay: underlayBlob }, 'canvas'));
+  } catch (e) { console.warn('Autosave failed', e); }
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden && saveTimer) saveCanvas(); });
+
+(async () => {
+  setTool('brush'); setColor(prefs.color); readSliders(); showToggles(); showMode(); layout();
+  ANY_IMAGE.forEach(id => { $(id).disabled = true; });
+  $('undo').disabled = $('redo').disabled = true;
+  try {
+    const saved = await db('state', 'readonly', o => o.get('canvas'));
+    if (saved && saved.art && blank) {
+      const bmp = await createImageBitmap(saved.art); L.drawImage(bmp, 0, 0); bmp.close(); blank = false; compose(FULL);
+    }
+    if (saved && saved.underlay) await setUnderlay(saved.underlay);
+    shots = await db('shots', 'readonly', o => o.getAll());
+    showBatch();
+    const last = shots.filter(s => s.kind === 'ai').pop();
+    if (last && !result) { result = last; await showResult(); }
+  } catch (e) { toast('Earlier work could not be loaded: ' + e.message, 5000); }
+  loaded = true;
+})();
+</script>
+</body>
+</html>

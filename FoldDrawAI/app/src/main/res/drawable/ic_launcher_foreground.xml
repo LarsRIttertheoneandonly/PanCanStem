@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An opened foldable: a pencil stroke on the left half, an AI spark on the right. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="@color/pencil" android:strokeColor="@color/pencil"
+        android:strokeWidth="4" android:strokeLineJoin="round"
+        android:pathData="M32,36L51,41L51,77L32,72z" />
+    <path android:fillColor="@color/mint" android:strokeColor="@color/mint"
+        android:strokeWidth="4" android:strokeLineJoin="round"
+        android:pathData="M57,41L76,36L76,72L57,77z" />
+    <path android:strokeColor="@color/ink" android:strokeWidth="3.6"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M35.5,62C37,51 43,46 44.5,51C46,57 36.5,63 40,67C42.5,69.5 46,66.500 47.500,63.500" />
+    <path android:fillColor="@color/ink"
+        android:pathData="M66.500,45C67.300,52.200 69,54.400 74.500,56C69,57.600 67.300,59.800 66.500,67C65.700,59.800 64,57.600 58.500,56C64,54.400 65.700,52.200 66.500,45z" />
+</vector>

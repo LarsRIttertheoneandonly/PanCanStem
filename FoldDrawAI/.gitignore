@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+# Signing key: keep a private copy. Without it a new build cannot update an installed app.
+*.keystore
