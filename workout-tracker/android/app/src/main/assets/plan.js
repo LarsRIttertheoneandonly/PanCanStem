@@ -15,48 +15,49 @@
   // kb:     uses the kettlebell, so the log also stores its weight.
   // bb:     lifts the barbell, so the log also stores the weight on the bar.
   // pack:   done with a backpack, so the log also stores its weight.
-  // gear:   needs the pull-up bar ('bar'), the dip bars ('dip'), the barbell on the floor ('barbell')
+  // load:   which of the weights in LOADS is on the bar for it.
+  // gear:   needs the pull-up bar ('bar'), the dip bars ('dip'), a rack ('rack'), a bench ('bench')
   //         or something to hold on to, like a door frame ('door').
   // half:   what the voice says when half of the time is over.
-  // trains: the movements it counts for. Every strength workout has pull, push, knee and hip.
+  // trains: the muscle groups it is for, the main one first: legs, hips, chest, back, shoulders, arms, core.
   const EXERCISES = {
-    swing: { name: 'Kettlebell swings', unit: 'reps', kb: true, trains: ['hip'],
+    swing: { name: 'Kettlebell swings', unit: 'reps', kb: true, trains: ['hips'],
       cue: 'Push your hips back, then snap them forward. The bell floats up to chest height, your arms only guide it.',
       easy: 'Do kettlebell deadlifts instead.' },
-    deadlift: { name: 'Kettlebell deadlifts', unit: 'reps', kb: true, trains: ['hip'],
+    deadlift: { name: 'Kettlebell deadlifts', unit: 'reps', kb: true, trains: ['hips'],
       cue: 'Bell between your feet, back flat. Push the floor away and stand tall.',
       easy: 'Put the bell on a step so you reach down less.' },
-    sldl: { name: 'Single-leg deadlifts', unit: 'reps', kb: true, side: true, trains: ['hip'],
+    sldl: { name: 'Single-leg deadlifts', unit: 'reps', kb: true, side: true, trains: ['hips'],
       cue: 'Stand on one leg with a soft knee. Push your hips back with a flat back while the other leg floats behind you, then stand tall.',
       easy: 'Keep the toes of your back foot on the floor.' },
-    goblet: { name: 'Goblet squats', unit: 'reps', kb: true, trains: ['knee'],
+    goblet: { name: 'Goblet squats', unit: 'reps', kb: true, trains: ['legs'],
       cue: 'Hold the bell at your chest. Sit down between your knees, heels on the floor.',
       easy: 'Squat to a chair, or without the bell.' },
-    lunge: { name: 'Goblet reverse lunges', unit: 'reps', kb: true, side: true, trains: ['knee'],
+    lunge: { name: 'Goblet reverse lunges', unit: 'reps', kb: true, side: true, trains: ['legs'],
       cue: 'Step back, lower your knee to just above the floor, push up through the front heel.',
       easy: 'Leave the bell on the floor.' },
-    split: { name: 'Split squats', unit: 'reps', kb: true, side: true, trains: ['knee'],
+    split: { name: 'Split squats', unit: 'reps', kb: true, side: true, trains: ['legs'],
       cue: 'One foot in front, the other behind you on its toes. Bell at your chest, lower straight down until your back knee almost touches the floor.',
       easy: 'Leave the bell on the floor and hold a dip bar.' },
-    thruster: { name: 'Goblet thrusters', unit: 'reps', kb: true, trains: ['knee', 'push'],
+    thruster: { name: 'Goblet thrusters', unit: 'reps', kb: true, trains: ['legs', 'shoulders'],
       cue: 'Goblet squat, then drive up and press the bell overhead in one move.',
       easy: 'Pause at the top of the squat before you press.' },
-    row: { name: 'Kettlebell rows', unit: 'reps', kb: true, side: true, trains: ['pull'],
+    row: { name: 'Kettlebell rows', unit: 'reps', kb: true, side: true, trains: ['back', 'arms'],
       cue: 'Lean forward with a flat back. Pull the bell to your hip and pause for a moment.',
       easy: 'Rest your free hand on a chair or a dip bar.' },
-    press: { name: 'Kettlebell presses', unit: 'reps', kb: true, side: true, trains: ['push'],
+    press: { name: 'Kettlebell presses', unit: 'reps', kb: true, side: true, trains: ['shoulders', 'arms'],
       cue: 'Squeeze your glutes, press straight up, lower slowly.',
       easy: 'Press the bell with both hands.' },
-    cleanpress: { name: 'Clean and press', unit: 'reps', kb: true, side: true, trains: ['push', 'hip'],
+    cleanpress: { name: 'Clean and press', unit: 'reps', kb: true, side: true, trains: ['shoulders', 'hips'],
       cue: 'Bring the bell up close to your body, catch it softly at your shoulder, then press.',
       easy: 'Clean the bell and leave out the press.' },
     carry: { name: 'Suitcase carry', unit: 'sec', kb: true, half: 'Switch hands', trains: ['core'],
       cue: 'Walk tall with the bell in one hand and switch hands halfway. No room? March on the spot.',
       easy: 'Put the bell down between hands.' },
-    pullup: { name: 'Pull-ups', unit: 'reps', gear: 'bar', trains: ['pull'],
+    pullup: { name: 'Pull-ups', unit: 'reps', gear: 'bar', trains: ['back', 'arms'],
       cue: 'Start from a full hang, pull your chest to the bar, lower with control.',
       easy: 'Jump up, then take 3 to 5 seconds to lower yourself.' },
-    chinup: { name: 'Chin-ups', unit: 'reps', gear: 'bar', trains: ['pull'],
+    chinup: { name: 'Chin-ups', unit: 'reps', gear: 'bar', trains: ['back', 'arms'],
       cue: 'Palms facing you. Pull your chest to the bar, lower with control.',
       easy: 'Jump up, then take 3 to 5 seconds to lower yourself.' },
     kneeraise: { name: 'Hanging knee raises', unit: 'reps', gear: 'bar', trains: ['core'],
@@ -65,7 +66,7 @@
     hang: { name: 'Dead hang', unit: 'sec', gear: 'bar', trains: [], area: ['back'],
       cue: 'Hang from the bar with straight arms. Breathe and let your back get long.',
       easy: 'Keep your toes on the floor.' },
-    dip: { name: 'Dips', unit: 'reps', gear: 'dip', trains: ['push'],
+    dip: { name: 'Dips', unit: 'reps', gear: 'dip', trains: ['chest', 'arms'],
       cue: 'Shoulders down. Lower until your elbows reach 90 degrees, then press up.',
       easy: 'Keep your feet on the floor and help with your legs.' },
     tuck: { name: 'Tuck hold', unit: 'sec', gear: 'dip', trains: ['core'],
@@ -74,7 +75,7 @@
     kneedip: { name: 'Dip bar knee raises', unit: 'reps', gear: 'dip', trains: ['core'],
       cue: 'Straight arms on the dip bars, shoulders down. Pull your knees up to hip height and lower them slowly.',
       easy: 'Lift one knee at a time.' },
-    pushup: { name: 'Push-ups', unit: 'reps', trains: ['push'],
+    pushup: { name: 'Push-ups', unit: 'reps', trains: ['chest', 'arms'],
       cue: 'Body in one straight line, chest close to the floor.',
       easy: 'Put your hands on a chair or a bench.' },
     plank: { name: 'Plank', unit: 'sec', trains: ['core'],
@@ -91,89 +92,65 @@
       easy: 'March with high knees.' },
 
     // Bodyweight only
-    doorrow: { name: 'Door frame rows', unit: 'reps', side: true, gear: 'door', trains: ['pull'],
+    doorrow: { name: 'Door frame rows', unit: 'reps', side: true, gear: 'door', trains: ['back', 'arms'],
       cue: 'One hand on a door frame, post or tree, feet close to it. Lean back until your arm is straight, then pull your chest to your hand.',
       easy: 'Step back a little so that you stand more upright.' },
-    superman: { name: 'Superman pulls', unit: 'reps', trains: ['pull'],
-      cue: 'Lie on your stomach, arms stretched out, chest off the floor. Pull your elbows to your ribs, then reach out again.',
-      easy: 'Put your chest down after every rep.' },
-    pike: { name: 'Pike push-ups', unit: 'reps', trains: ['push'],
+    pike: { name: 'Pike push-ups', unit: 'reps', trains: ['shoulders', 'arms'],
       cue: 'Hands and feet on the floor, hips high like a tent. Lower your head to the floor between your hands, then press back up.',
       easy: 'Do normal push-ups.' },
-    airsquat: { name: 'Bodyweight squats', unit: 'reps', trains: ['knee'],
+    airsquat: { name: 'Bodyweight squats', unit: 'reps', trains: ['legs'],
       cue: 'Feet as wide as your shoulders. Sit down between your knees with your heels on the floor, then stand up tall.',
       easy: 'Squat to a chair.' },
-    bwlunge: { name: 'Reverse lunges', unit: 'reps', side: true, trains: ['knee'],
+    bwlunge: { name: 'Reverse lunges', unit: 'reps', side: true, trains: ['legs'],
       cue: 'Step back, lower your knee to just above the floor, push up through the front heel.',
       easy: 'Hold on to a wall or a chair.' },
-    bwsplit: { name: 'Bodyweight split squats', unit: 'reps', side: true, trains: ['knee'],
+    bwsplit: { name: 'Bodyweight split squats', unit: 'reps', side: true, trains: ['legs'],
       cue: 'One foot in front, one behind on its toes. Lower your back knee to just above the floor. Harder: back foot on a chair.',
       easy: 'Hold on to a wall or a chair.' },
-    jumpsquat: { name: 'Jump squats', unit: 'reps', trains: ['knee'],
+    jumpsquat: { name: 'Jump squats', unit: 'reps', trains: ['legs'],
       cue: 'Squat down, jump up, land softly and go straight into the next one.',
       easy: 'Rise onto your toes instead of jumping.' },
     skater: { name: 'Skater jumps', unit: 'reps', side: true, trains: [],
       cue: 'Jump sideways from one leg to the other. Land softly on a bent knee and swing your arms.',
       easy: 'Step to the side instead of jumping.' },
-    bridge: { name: 'Single-leg bridges', unit: 'reps', side: true, trains: ['hip'],
-      cue: 'Lie on your back, one foot on the floor, the other leg up. Push your hips up until your body is straight, then lower them slowly.',
-      easy: 'Keep both feet on the floor.' },
-    walkout: { name: 'Bridge walkouts', unit: 'reps', trains: ['hip'],
-      cue: 'Lie on your back, feet on the floor, hips up. Walk your heels out in small steps until your legs are almost straight, then walk back.',
-      easy: 'Only walk out halfway.' },
-    reacher: { name: 'Single-leg reaches', unit: 'reps', side: true, trains: ['hip'],
-      cue: 'Stand on one leg with a soft knee. Push your hips back and reach for the floor with a flat back, then stand tall.',
-      easy: 'Keep the toes of your back foot on the floor.' },
     sideplank: { name: 'Side plank', unit: 'sec', half: 'Switch sides', trains: ['core'],
       cue: 'Elbow under your shoulder, body in one straight line. Switch sides halfway.',
       easy: 'Rest your lower knee on the floor.' },
-    hollow: { name: 'Hollow hold', unit: 'sec', trains: ['core'],
-      cue: 'Lie on your back and press it into the floor. Lift your shoulders and your legs, and hold.',
-      easy: 'Bend your knees.' },
-    legraise: { name: 'Leg raises', unit: 'reps', trains: ['core'],
-      cue: 'Lie on your back with your hands under your hips. Lift your straight legs, then lower them slowly without arching your back.',
-      easy: 'Bend your knees.' },
+    revplank: { name: 'Reverse plank', unit: 'sec', trains: ['core', 'hips'],
+      cue: 'Sit with straight legs and your hands on the floor behind you. Push your hips up until your body is one straight line, and look up.',
+      easy: 'Rest on your forearms, or bend your knees.' },
+    taps: { name: 'Plank shoulder taps', unit: 'reps', side: true, trains: ['shoulders', 'core'],
+      cue: 'Push-up position, feet wide. Tap your shoulder with the other hand, then switch hands. Keep your hips still.',
+      easy: 'Rest your knees on the floor.' },
+    updown: { name: 'Plank up-downs', unit: 'reps', trains: ['arms', 'core'],
+      cue: 'Start in a plank on your elbows. Push up onto your hands, one arm after the other, then go back down. Start with the other arm each time.',
+      easy: 'Rest your knees on the floor.' },
+    jacks: { name: 'Plank jacks', unit: 'sec', trains: [],
+      cue: 'Push-up position. Jump your feet apart and back together without lifting your hips.',
+      easy: 'Step your feet out one after the other.' },
+    doorcurl: { name: 'Door frame curls', unit: 'reps', side: true, gear: 'door', trains: ['arms'],
+      cue: 'One hand on a door frame or post at chest height, palm facing you. Lean back until your arm is straight, then curl your body up to your hand.',
+      easy: 'Step back a little so that you stand more upright.' },
     box: { name: 'Shadow boxing', unit: 'sec', trains: [],
       cue: 'Fists up, light on your feet. Punch straight ahead, left and right, and turn your hips into every punch.',
       easy: 'Stay on the spot and punch slower.' },
 
-    // Barbell. Nothing here needs a rack or a bench.
-    bbdead: { name: 'Barbell deadlifts', unit: 'reps', bb: true, trains: ['hip'],
-      cue: 'Bar over the middle of your feet, back flat. Push the floor away and stand tall. Keep the bar close to your legs on the way down.',
-      easy: 'Put the plates on something solid so that you start higher.' },
-    rdl: { name: 'Romanian deadlifts', unit: 'reps', bb: true, trains: ['hip'],
-      cue: 'Bar at your hips, soft knees. Push your hips back and slide the bar down your thighs until your hamstrings pull, then stand up.',
-      easy: 'Only go down to your knees.' },
-    bbrow: { name: 'Barbell rows', unit: 'reps', bb: true, trains: ['pull'],
-      cue: 'Lean forward with a flat back. Pull the bar to your belly button, lower it with control.',
-      easy: 'Put the bar down after every rep.' },
-    bbpress: { name: 'Overhead presses', unit: 'reps', bb: true, trains: ['push'],
-      cue: 'Bar at your shoulders, squeeze your glutes and your stomach. Press straight up, then lower it slowly to your shoulders.',
-      easy: 'Dip your knees a little to get the bar moving.' },
-    pushpress: { name: 'Push presses', unit: 'reps', bb: true, trains: ['push'],
-      cue: 'Bar at your shoulders. Dip your knees a little, drive up and press the bar overhead in one move.',
-      easy: 'Do fewer reps and lower the bar slowly.' },
-    frontsquat: { name: 'Front squats', unit: 'reps', bb: true, trains: ['knee'],
-      cue: 'Bring the bar up to your shoulders, elbows high. Sit down between your knees with your heels on the floor, then stand up tall.',
-      easy: 'Cross your arms on the bar, or hold it in the crooks of your elbows.' },
-    bblunge: { name: 'Barbell reverse lunges', unit: 'reps', bb: true, side: true, trains: ['knee'],
-      cue: 'Bar at your shoulders like in a front squat. Step back, lower your knee to just above the floor, push up through the front heel.',
-      easy: 'Do them without the bar.' },
-    bbthruster: { name: 'Barbell thrusters', unit: 'reps', bb: true, trains: ['knee', 'push'],
-      cue: 'Front squat, then drive up and press the bar overhead in one move.',
-      easy: 'Pause at the top of the squat before you press.' },
-    hangclean: { name: 'Hang cleans', unit: 'reps', bb: true, trains: ['hip'],
-      cue: 'Bar at your thighs, back flat. Snap your hips forward, keep the bar close and catch it at your shoulders with high elbows.',
-      easy: 'Do Romanian deadlifts instead.' },
-    highpull: { name: 'High pulls', unit: 'reps', bb: true, trains: ['hip'],
-      cue: 'Bar just above your knees, back flat. Snap your hips forward and pull the bar up to your chest, elbows high.',
-      easy: 'Do Romanian deadlifts instead.' },
-    rollout: { name: 'Barbell rollouts', unit: 'reps', gear: 'barbell', trains: ['core'],
-      cue: 'Kneel down with your hands on the bar. Roll it forward with a tight stomach as far as your back stays flat, then pull it back.',
-      easy: 'Do a plank instead.' },
-    overbar: { name: 'Burpees over the bar', unit: 'reps', gear: 'barbell', trains: [],
-      cue: 'Do a burpee next to the bar, jump over it with both feet and start again on the other side.',
-      easy: 'Step back and in, and step over the bar.' },
+    // Barbell: the golden six of old-school bodybuilding. The sixth one is the chin-up from above.
+    bbsquat: { name: 'Barbell squats', unit: 'reps', bb: true, load: 'squat', gear: 'rack', trains: ['legs'],
+      cue: 'Bar on your upper back, feet as wide as your shoulders. Sit down between your knees with your heels on the floor, then stand up tall.',
+      easy: 'Take less weight and only go as low as your back stays flat.' },
+    bench: { name: 'Bench presses', unit: 'reps', bb: true, load: 'bench', gear: 'bench', trains: ['chest', 'arms'],
+      cue: 'Hands wider than your shoulders, feet flat on the floor. Lower the bar to your chest, then press it up. Alone? Stop while you could still do two more.',
+      easy: 'Take less weight, or do push-ups.' },
+    bnpress: { name: 'Behind-the-neck presses', unit: 'reps', bb: true, load: 'curl', trains: ['shoulders', 'arms'],
+      cue: 'Bar on your upper back, hands wide, stomach tight. Press it straight up, then lower it slowly to the height of your ears.',
+      easy: 'Press from the front of your shoulders. That is also better if they are stiff.' },
+    curl: { name: 'Barbell curls', unit: 'reps', bb: true, load: 'curl', trains: ['arms'],
+      cue: 'Stand tall with your palms facing forward and your elbows at your sides. Lift the bar to your chest without swinging, then lower it slowly.',
+      easy: 'Do fewer reps, but keep your elbows still.' },
+    situp: { name: 'Sit-ups', unit: 'reps', trains: ['core'],
+      cue: 'Lie on your back with bent knees and your feet on the floor. Roll up until your chest is at your knees, then roll back down slowly.',
+      easy: 'Only lift your head and shoulders.' },
 
     // Outside. The app measures the time and asks for the distance.
     ruck: { name: 'Backpack walks', unit: 'min', pack: true },
@@ -185,6 +162,7 @@
   // Warm-ups and stretches. These are guided but not written to the log.
   // side: one step for the left and one for the right. {s} is this side, {o} the other one.
   // area: the muscles a stretch is for.
+  // gear: as above, or 'barbell' when the bar or a plate helps with a stretch.
   // The first cue is for the kettlebell and the bars. `free` replaces it in the other two sets,
   // `barbell` only there. A move without them never needs anything.
   const MOVES = {
@@ -194,13 +172,11 @@
     squat: { name: 'Slow squats', cue: 'No weight. Sit down slowly with your heels on the floor.' },
     halo: { name: 'Halos', kb: true, cue: 'Circle the bell slowly around your head. Change direction halfway.' },
     scap: { name: 'Shoulder blade pulls', gear: 'bar', cue: 'Hang with straight arms. Pull your shoulder blades down, then relax.' },
-    light: { name: 'Easy deadlifts', kb: true, cue: 'Bell between your feet, flat back, stand tall. No rush.',
-      barbell: { bb: true, cue: 'Bar over the middle of your feet, flat back, stand tall. No rush.' } },
+    light: { name: 'Easy deadlifts', kb: true, cue: 'Bell between your feet, flat back, stand tall. No rush.' },
     inch: { name: 'Inchworms', cue: 'Walk your hands out to a push-up position and back again.' },
     reach: { name: 'Lunge and reach', cue: 'Long step forward, reach up with both arms. Switch legs each time.' },
     circles: { name: 'Hip circles', cue: 'Hands on your hips, draw big slow circles. Change direction halfway.' },
     scappush: { name: 'Shoulder blade push-ups', cue: 'Push-up position, straight arms. Let your chest sink between your shoulder blades, then push the floor away.' },
-    bridges: { name: 'Easy bridges', cue: 'On your back, both feet on the floor. Lift your hips slowly and lower them again.' },
     catcow: { name: 'Cat and cow', cue: 'On hands and knees, round your back, then let it sink. Move with your breath.' },
 
     squathold: { name: 'Deep squat hold', kb: true, area: ['inner thighs'],
@@ -296,12 +272,15 @@
   const hard = better => `The last two reps of a set should be hard but clean. If they are easy, ${better} or take the next level.`;
   const TYPES = {
     strength: { name: 'Strength', long: 'Full-body strength',
-      warm: { bell: ['march', 'arms', 'squat', 'halo', 'scap', 'light'], body: ['march', 'arms', 'squat', 'reach', 'scappush', 'bridges'],
-        barbell: ['march', 'arms', 'squat', 'inch', 'hinge', 'light'] },
-      note: { bell: hard('take a heavier bell'), body: hard('go slower'), barbell: hard('add 2.5 kg') } },
+      warm: { bell: ['march', 'arms', 'squat', 'halo', 'scap', 'light'], body: ['march', 'arms', 'squat', 'reach', 'scappush', 'inch'],
+        barbell: ['march', 'arms', 'squat', 'reach', 'scappush', 'inch'] },
+      note: { bell: hard('take a heavier bell'), body: hard('go slower'),
+        barbell: 'Pick weights that leave you two clean reps in reserve. When every set goes well, add 2.5 kg next time.' },
+      // What to do in a place that has a barbell, but not everything around it.
+      without: 'No bench? Press from the floor. No rack? Squat with the bar in front of your shoulders. No pull-up bar? Row the barbell.' },
     endurance: { name: 'Endurance', long: 'Endurance',
       warm: { bell: ['march', 'hinge', 'squat', 'halo', 'inch', 'light'], body: ['march', 'hinge', 'squat', 'arms', 'inch', 'reach'],
-        barbell: ['march', 'hinge', 'squat', 'arms', 'inch', 'light'] },
+        barbell: ['march', 'hinge', 'squat', 'arms', 'inch', 'scappush'] },
       note: 'Work so hard that you can only say a few words. Slow down before your form gets sloppy.',
       steady: 'A steady day. Keep moving at a pace at which you can still talk in short sentences.',
       walk: 'Walk fast enough to breathe deeper, but slow enough to talk.' },
@@ -312,12 +291,14 @@
   };
   const noteFor = wk => { const t = TYPES[wk.type]; return wk.walk ? t.walk : wk.steady ? t.steady : t.note[wk.set] || t.note; };
 
-  // Changing plates takes too long in 20 minutes, so a barbell workout uses one weight from start to finish.
+  // The weights that can be on the bar. On an endurance day one light weight stays on from start to finish.
   const LOADS = {
-    light: { kg: 20, hint: 'a light weight that you could press overhead 15 times' },
-    press: { kg: 30, hint: 'a weight that you can press overhead about 8 times' },
-    row: { kg: 40, hint: 'a weight that you can row about 10 times' },
+    squat: { name: 'Squats', kg: 40 },
+    bench: { name: 'Bench presses', kg: 30 },
+    curl: { name: 'Presses and curls', kg: 20, hint: 'One weight for both. Take the lighter one.' },
+    light: { name: 'Barbell', kg: 20 },
   };
+  const PLATES = 45; // seconds to change the plates
   const WARM_SECS = 30;
   const COOL_SECS = 60;
 
@@ -338,12 +319,31 @@
   const rest = secs => ({ type: 'rest', secs });
   const each = list => list.map(it => [it]); // one exercise per station
 
+  // Strength with bodyweight or the barbell: the six muscle groups of the golden six in three parts, two at a time.
+  // `block` turns the exercises of one part into a block. Only one barbell is needed: it has one weight per part
+  // and there is time between the parts to change the plates.
+  const sixIn = block => list => list.flatMap((items, n) => {
+    const xs = items.flat().map(it => EXERCISES[it.x]), { load } = xs.find(x => x.load) || {};
+    const name = [...new Set(xs.map(x => x.trains[0]))].join(' and ');
+    const part = { ...block(items), name: name[0].toUpperCase() + name.slice(1), load };
+    return n && load ? [{ type: 'rest', secs: PLATES, load }, part] : [part];
+  });
+  const sixes = (body, barbell) => ({ body: sixIn(body), barbell: sixIn(barbell) });
+  const pairs = (secs, rounds) => pair => every(secs, rounds, [pair]);
+  const rounds = secs => list => every(secs, 1, list, 'Round');
+
   // A workout is written once, with its stations for every equipment set. `plan` turns the stations into
   // the main part, which is always exactly 15 minutes: 3 min warm-up + 15 min main + 2 min cool-down = 20 min.
+  // about: a line for the list of workouts, where the exercises alone would not show the difference.
   const idIn = (base, set) => (set === 'bell' ? base : `${base}-${set}`);
-  const w = (base, type, name, cool, plan, stations, { steady, load } = {}) => Object.keys(SETS).map(set => ({
-    id: idIn(base, set), base, set, type, name: name[set] || name, cool, main: plan(stations[set]), steady,
-    load: set === 'barbell' ? load || { strength: 'press', endurance: 'light' }[type] : undefined }));
+  const w = (base, type, name, cool, plan, stations, { steady, about } = {}) => Object.keys(SETS).map(set => {
+    const main = (plan[set] || plan)(stations[set]);
+    // The weights in the order in which they are needed.
+    const loads = set !== 'barbell' || type === 'stretch' ? [] : type === 'endurance' ? ['light'] : main.filter(b => b.name).map(b => b.load);
+    return { id: idIn(base, set), base, set, type, name: name[set] || name, cool, main, steady, loads, about: set === 'barbell' ? about : undefined };
+  });
+  // Which weight an exercise uses in a workout. With only one weight, all of them use that one.
+  const loadOf = (wk, x) => EXERCISES[x].load && (wk.loads.length > 1 ? EXERCISES[x].load : wk.loads[0]);
   // Without a pull-up bar, the hang becomes a stretch on the floor.
   const stretch = (base, name, list) => {
     const floor = list.map(h => (h.x === 'hang' ? 'puppy' : h));
@@ -352,81 +352,95 @@
   const HANG = i('hang', 20, 30, 45);
 
   const WORKOUTS = [
-    w('s1', 'strength', 'The Big Four', ['hipflex'], x => [every(180, 5, [x])], {
-      bell: [i('pullup', 2, 4, 6), i('goblet', 6, 8, 10, 'Lower for 3 seconds'), i('dip', 4, 6, 10), i('swing', 10, 12, 15)],
-      body: [i('doorrow', 5, 7, 8), i('airsquat', 6, 8, 10, 'Lower for 3 seconds'), i('pushup', 6, 10, 15), i('walkout', 3, 4, 5)],
-      barbell: [i('bbrow', 8, 10, 12), i('frontsquat', 5, 7, 8), i('bbpress', 4, 6, 8), i('rdl', 8, 10, 12)] }),
-    w('s2', 'strength', { bell: 'One Side at a Time', body: 'One Side at a Time', barbell: 'Barbell Basics' }, ['chest'], x => [onoff(40, 20, 3, each(x))], {
-      bell: [i('row', 5, 7, 8), i('split', 4, 5, 6), i('press', 4, 5, 6), i('sldl', 4, 5, 6), i('tuck', 15, 20, 30)],
-      body: [i('doorrow', 6, 8, 9), i('bwsplit', 5, 7, 8), i('pike', 5, 8, 12), i('reacher', 5, 6, 7), i('sideplank', 30, 40, 40)],
-      barbell: [i('bbrow', 8, 11, 14), i('bblunge', 4, 5, 6), i('bbpress', 5, 7, 9), i('rdl', 8, 10, 12), i('rollout', 5, 7, 9)] }),
-    w('s3', 'strength', 'Slow and Strong', ['hipflex'], x => [every(60, 3, each(x))], {
-      bell: [i('chinup', 2, 3, 4, 'Lower for 5 seconds'), i('goblet', 5, 7, 8, 'Pause for 2 seconds at the bottom'), i('dip', 3, 5, 7, 'Lower for 3 seconds'),
-        i('sldl', 4, 5, 6), i('kneeraise', 5, 8, 10)],
-      body: [i('doorrow', 3, 4, 5, 'Lower for 3 seconds'), i('bwsplit', 3, 4, 5, 'Lower for 3 seconds'), i('pushup', 4, 6, 8, 'Lower for 5 seconds'),
-        i('walkout', 4, 6, 8), i('hollow', 20, 30, 40)],
-      barbell: [i('bbrow', 5, 7, 9, 'Pause for 2 seconds at the top'), i('frontsquat', 4, 6, 8, 'Pause for 2 seconds at the bottom'),
-        i('pushup', 5, 8, 12, 'Lower for 3 seconds'), i('rdl', 5, 7, 9, 'Lower for 3 seconds'), i('rollout', 5, 7, 9)] }, { load: 'row' }),
-    w('s4', 'strength', { bell: 'Kettlebell Complex', body: 'Bodyweight Complex', barbell: 'Barbell Complex' }, ['chest'], x => [every(180, 5, [x])], {
-      bell: [i('cleanpress', 3, 4, 5), i('lunge', 4, 5, 6), i('pullup', 2, 3, 5), i('swing', 10, 12, 15)],
-      body: [i('pike', 5, 7, 10), i('bwlunge', 5, 7, 9), i('doorrow', 5, 7, 8), i('walkout', 3, 4, 5)],
-      barbell: [i('rdl', 5, 6, 8, 'Keep the bar in your hands until the list is done'), i('bbrow', 5, 6, 8), i('hangclean', 5, 6, 8), i('frontsquat', 5, 6, 8), i('pushpress', 5, 6, 8)] }),
-    // Up and down again: rounds 4 and 5 are rounds 2 and 1.
-    w('s5', 'strength', 'The Pyramid', ['hipflex'], ([a, b, c]) => [every(180, 1, [a, b, c, b, a], 'Round')], {
-      bell: [[i('pullup', 1, 3, 4), i('dip', 3, 5, 8), i('goblet', 5, 6, 8), i('swing', 10, 10, 12)],
-        [i('pullup', 2, 4, 6), i('dip', 4, 7, 10), i('goblet', 6, 8, 10), i('swing', 10, 12, 15)],
-        [i('pullup', 3, 5, 8), i('dip', 5, 9, 13), i('goblet', 8, 10, 12), i('swing', 12, 15, 20)]],
-      body: [[i('doorrow', 3, 5, 6), i('pushup', 4, 7, 10), i('airsquat', 8, 10, 12), i('bridge', 3, 4, 5)],
-        [i('doorrow', 4, 6, 7), i('pushup', 6, 9, 13), i('airsquat', 10, 12, 15), i('bridge', 4, 5, 6)],
-        [i('doorrow', 5, 7, 8), i('pushup', 8, 12, 16), i('airsquat', 12, 15, 18), i('bridge', 5, 6, 7)]],
-      barbell: [[i('bbrow', 5, 6, 8), i('bbpress', 3, 4, 5), i('frontsquat', 4, 5, 6), i('rdl', 6, 8, 8)],
-        [i('bbrow', 6, 8, 10), i('bbpress', 4, 5, 6), i('frontsquat', 5, 6, 8), i('rdl', 8, 10, 10)],
-        [i('bbrow', 8, 10, 12), i('bbpress', 5, 7, 8), i('frontsquat', 6, 8, 10), i('rdl', 8, 12, 12)]] }),
-    w('s6', 'strength', { bell: 'Thrust and Pull', body: 'Push and Pull', barbell: 'Thrust and Pull' }, ['chest'], x => [onoff(40, 20, 3, each(x))], {
-      bell: [i('chinup', 2, 4, 7), i('thruster', 5, 7, 9), i('dip', 5, 8, 12), i('swing', 14, 18, 22), i('carry', 40, 40, 40)],
-      body: [i('doorrow', 6, 8, 9), i('jumpsquat', 10, 14, 18), i('pushup', 8, 12, 18), i('walkout', 4, 6, 7), i('legraise', 8, 10, 14)],
-      barbell: [i('bbrow', 8, 11, 14), i('bbthruster', 5, 7, 9), i('pushup', 8, 12, 18), i('highpull', 8, 11, 14), i('plank', 30, 40, 40)] }),
+    w('s1', 'strength', { bell: 'The Big Four', body: 'The Basic Six', barbell: 'The Golden Six' }, ['hipflex'],
+      { bell: x => [every(180, 5, [x])], ...sixes(pairs(100, 3), pairs(90, 3)) }, {
+        bell: [i('pullup', 2, 4, 6), i('goblet', 6, 8, 10, 'Lower for 3 seconds'), i('dip', 4, 6, 10), i('swing', 10, 12, 15)],
+        body: [[i('airsquat', 12, 16, 20), i('plank', 20, 30, 35)], [i('pushup', 6, 10, 15), i('doorrow', 6, 8, 10)], [i('pike', 5, 8, 12), i('updown', 5, 8, 12)]],
+        barbell: [[i('bbsquat', 8, 10, 12), i('situp', 8, 12, 14)], [i('bench', 8, 10, 12), i('chinup', 3, 5, 8)], [i('bnpress', 8, 10, 12), i('curl', 8, 10, 12)]] },
+      { about: 'The classic: three rounds of every pair' }),
+    w('s2', 'strength', { bell: 'One Side at a Time', body: 'One Side at a Time', barbell: 'Golden Six Intervals' }, ['chest'],
+      { bell: x => [onoff(40, 20, 3, each(x))], ...sixes(x => onoff(35, 15, 3, each(x)), x => onoff(30, 15, 3, each(x))) }, {
+        bell: [i('row', 5, 7, 8), i('split', 4, 5, 6), i('press', 4, 5, 6), i('sldl', 4, 5, 6), i('tuck', 15, 20, 30)],
+        body: [[i('bwsplit', 5, 6, 7), i('sideplank', 20, 30, 30)], [i('pushup', 7, 11, 16), i('doorrow', 5, 6, 7)], [i('taps', 10, 12, 15), i('doorcurl', 5, 6, 7)]],
+        barbell: [[i('bbsquat', 6, 8, 10), i('situp', 8, 11, 13)], [i('bench', 7, 9, 11), i('chinup', 3, 5, 8)], [i('bnpress', 7, 9, 11), i('curl', 7, 9, 11)]] },
+      { about: '30 seconds of work, 15 seconds of rest' }),
+    w('s3', 'strength', { bell: 'Slow and Strong', body: 'Slow and Strong', barbell: 'Slow Golden Six' }, ['hipflex'],
+      { bell: x => [every(60, 3, each(x))], ...sixes(pairs(100, 3), pairs(90, 3)) }, {
+        bell: [i('chinup', 2, 3, 4, 'Lower for 5 seconds'), i('goblet', 5, 7, 8, 'Pause for 2 seconds at the bottom'), i('dip', 3, 5, 7, 'Lower for 3 seconds'),
+          i('sldl', 4, 5, 6), i('kneeraise', 5, 8, 10)],
+        body: [[i('bwsplit', 3, 4, 5, 'Lower for 3 seconds'), i('revplank', 20, 25, 30)], [i('pushup', 4, 6, 8, 'Lower for 3 seconds'), i('doorrow', 3, 4, 5, 'Lower for 3 seconds')],
+          [i('pike', 4, 5, 7, 'Lower for 3 seconds'), i('updown', 4, 7, 10)]],
+        barbell: [[i('bbsquat', 4, 5, 6, 'Lower for 3 seconds'), i('situp', 5, 6, 8, 'Lower for 3 seconds')], [i('bench', 5, 6, 8, 'Lower for 3 seconds'), i('chinup', 2, 3, 5, 'Lower for 3 seconds')],
+          [i('bnpress', 5, 6, 7, 'Lower for 3 seconds'), i('curl', 5, 6, 7, 'Lower for 3 seconds')]] },
+      { about: 'Fewer reps, and you lower each one for 3 seconds' }),
+    w('s4', 'strength', { bell: 'Kettlebell Complex', body: 'Top to Bottom', barbell: 'Golden Six in Reverse' }, ['chest'],
+      { bell: x => [every(180, 5, [x])], ...sixes(pairs(75, 4), pairs(90, 3)) }, {
+        bell: [i('cleanpress', 3, 4, 5), i('lunge', 4, 5, 6), i('pullup', 2, 3, 5), i('swing', 10, 12, 15)],
+        body: [[i('taps', 8, 10, 12), i('doorcurl', 4, 5, 6)], [i('pushup', 6, 9, 13), i('sideplank', 20, 30, 30)], [i('bwlunge', 4, 5, 6), i('doorrow', 4, 5, 6)]],
+        barbell: [[i('bnpress', 8, 10, 12), i('curl', 8, 10, 12)], [i('bench', 8, 10, 12), i('situp', 8, 12, 15)], [i('bbsquat', 8, 10, 12), i('chinup', 3, 5, 8)]] },
+      { about: 'Presses and curls first, squats last' }),
+    // Kettlebell: up and down again, so rounds 4 and 5 are rounds 2 and 1. The others: fewer reps in every round.
+    w('s5', 'strength', { bell: 'The Pyramid', body: 'The Countdown', barbell: 'Golden Six Countdown' }, ['hipflex'],
+      { bell: ([a, b, c]) => [every(180, 1, [a, b, c, b, a], 'Round')], ...sixes(rounds(100), rounds(90)) }, {
+        bell: [[i('pullup', 1, 3, 4), i('dip', 3, 5, 8), i('goblet', 5, 6, 8), i('swing', 10, 10, 12)],
+          [i('pullup', 2, 4, 6), i('dip', 4, 7, 10), i('goblet', 6, 8, 10), i('swing', 10, 12, 15)],
+          [i('pullup', 3, 5, 8), i('dip', 5, 9, 13), i('goblet', 8, 10, 12), i('swing', 12, 15, 20)]],
+        body: [[[i('airsquat', 14, 18, 22), i('plank', 20, 30, 30)], [i('airsquat', 12, 15, 18), i('plank', 25, 35, 35)], [i('airsquat', 10, 12, 15), i('plank', 30, 40, 45)]],
+          [[i('pushup', 8, 12, 18), i('doorrow', 6, 8, 9)], [i('pushup', 6, 10, 15), i('doorrow', 5, 7, 8)], [i('pushup', 5, 8, 12), i('doorrow', 4, 6, 7)]],
+          [[i('pike', 6, 10, 14), i('updown', 6, 8, 11)], [i('pike', 5, 8, 12), i('updown', 5, 7, 9)], [i('pike', 4, 6, 10), i('updown', 4, 6, 8)]]],
+        barbell: [[[i('bbsquat', 10, 12, 14), i('situp', 8, 10, 11)], [i('bbsquat', 8, 10, 12), i('situp', 8, 10, 12)], [i('bbsquat', 6, 8, 10), i('situp', 8, 10, 13)]],
+          [[i('bench', 10, 12, 14), i('chinup', 4, 6, 9)], [i('bench', 8, 10, 12), i('chinup', 3, 5, 8)], [i('bench', 6, 8, 10), i('chinup', 2, 4, 7)]],
+          [[i('bnpress', 10, 12, 13), i('curl', 10, 12, 12)], [i('bnpress', 8, 10, 12), i('curl', 8, 10, 11)], [i('bnpress', 6, 8, 10), i('curl', 6, 8, 10)]]] },
+      { about: 'Fewer reps in every round' }),
+    w('s6', 'strength', { bell: 'Thrust and Pull', body: 'Push and Pull', barbell: 'Golden Six with Pauses' }, ['chest'],
+      { bell: x => [onoff(40, 20, 3, each(x))], ...sixes(pairs(75, 4), pairs(90, 3)) }, {
+        bell: [i('chinup', 2, 4, 7), i('thruster', 5, 7, 9), i('dip', 5, 8, 12), i('swing', 14, 18, 22), i('carry', 40, 40, 40)],
+        body: [[i('jumpsquat', 8, 11, 15), i('plank', 20, 25, 25)], [i('pushup', 6, 9, 13), i('doorrow', 4, 5, 6)], [i('taps', 8, 10, 12), i('doorcurl', 4, 5, 6)]],
+        barbell: [[i('bbsquat', 4, 5, 6, 'Pause for 2 seconds at the bottom'), i('situp', 5, 6, 8, 'Pause for 2 seconds at the top')],
+          [i('bench', 5, 6, 7, 'Pause for 2 seconds at the bottom'), i('chinup', 2, 3, 5, 'Pause for 2 seconds at the top')],
+          [i('bnpress', 5, 6, 7, 'Pause for 2 seconds at the top'), i('curl', 5, 6, 7, 'Pause for 2 seconds at the top')]] },
+      { about: 'Fewer reps, with a 2 second pause in each one' }),
 
     // Endurance: long intervals
     w('e1', 'endurance', 'Two-Minute Engine', ['calf'], x => [flow(30, 60, 5, each(x))], {
       bell: [i('swing', 10, 12, 15), i('climber', 25, 25, 25), i('thruster', 4, 6, 7), i('kneedip', 6, 9, 12)],
-      body: [i('jumpsquat', 7, 10, 13), i('climber', 25, 25, 25), i('burpee', 3, 4, 5), i('run', 25, 25, 25)],
-      barbell: [i('highpull', 7, 9, 11), i('climber', 25, 25, 25), i('bbthruster', 4, 6, 7), i('overbar', 2, 3, 4)] }),
+      body: [i('jumpsquat', 7, 10, 13), i('jacks', 25, 25, 25), i('burpee', 3, 4, 5), i('run', 25, 25, 25)],
+      barbell: [i('bbsquat', 6, 7, 8), i('climber', 25, 25, 25), i('bnpress', 6, 8, 10), i('burpee', 3, 4, 5)] }),
     w('e4', 'endurance', 'Four-Minute Climb', ['calf'], x => [flow(40, 60, 3, each(x))], {
       bell: [i('swing', 14, 18, 21), i('run', 35, 35, 35), i('goblet', 8, 10, 13), i('kneedip', 8, 11, 15), i('burpee', 4, 6, 8), i('climber', 35, 35, 35)],
-      body: [i('airsquat', 12, 15, 18), i('run', 35, 35, 35), i('skater', 8, 12, 16), i('climber', 35, 35, 35), i('burpee', 4, 6, 8), i('box', 35, 35, 35)],
-      barbell: [i('highpull', 10, 13, 16), i('run', 35, 35, 35), i('bblunge', 4, 5, 6), i('climber', 35, 35, 35), i('bbrow', 10, 13, 16), i('overbar', 3, 5, 6)] }),
+      body: [i('airsquat', 12, 15, 18), i('run', 35, 35, 35), i('taps', 10, 13, 16), i('skater', 8, 12, 16), i('climber', 35, 35, 35), i('burpee', 4, 6, 8)],
+      barbell: [i('bbsquat', 8, 10, 12), i('run', 35, 35, 35), i('situp', 10, 13, 16), i('bnpress', 8, 10, 12), i('curl', 8, 10, 12), i('climber', 35, 35, 35)] }),
     w('e7', 'endurance', 'Three-Minute Waves', ['calf'], x => [flow(45, 45, 4, each(x))], {
       bell: [i('swing', 16, 20, 24), i('run', 40, 40, 40), i('lunge', 5, 6, 7), i('kneeraise', 6, 10, 14)],
       body: [i('skater', 10, 14, 18), i('run', 40, 40, 40), i('bwlunge', 6, 8, 9), i('climber', 40, 40, 40)],
-      barbell: [i('bbdead', 8, 11, 13), i('run', 40, 40, 40), i('bbthruster', 6, 9, 11), i('climber', 40, 40, 40)] }),
+      barbell: [i('bbsquat', 9, 11, 13), i('run', 40, 40, 40), i('bnpress', 9, 12, 15), i('climber', 40, 40, 40)] }),
     // Endurance: short intervals
     w('e2', 'endurance', 'Fifteen Fifteen', ['hamstring'], x => [onoff(15, 15, 6, each(x))], {
       bell: [i('swing', 6, 8, 9), i('burpee', 2, 2, 3), i('swing', 6, 8, 9), i('kneedip', 4, 5, 7), i('swing', 6, 8, 9)],
-      body: [i('jumpsquat', 5, 6, 7), i('burpee', 2, 2, 3), i('skater', 4, 5, 6), i('climber', 15, 15, 15), i('jumpsquat', 5, 6, 7)],
-      barbell: [i('highpull', 4, 5, 6), i('overbar', 2, 2, 2), i('highpull', 4, 5, 6), i('climber', 15, 15, 15), i('bbthruster', 2, 3, 4)] }),
+      body: [i('jumpsquat', 5, 6, 7), i('burpee', 2, 2, 3), i('skater', 4, 5, 6), i('climber', 15, 15, 15), i('jacks', 15, 15, 15)],
+      barbell: [i('bbsquat', 3, 4, 5), i('burpee', 2, 2, 3), i('bnpress', 3, 4, 5), i('climber', 15, 15, 15), i('situp', 4, 5, 6)] }),
     w('e5', 'endurance', 'Tabata Trio', ['hamstring'], ([a, b, c, d]) => [
       onoff(20, 10, 8, [[a]]), rest(60), onoff(20, 10, 4, [[b], [c]]), rest(60), onoff(20, 10, 8, [[d]]), rest(60)], {
       bell: [i('swing', 8, 10, 12), i('burpee', 2, 3, 4), i('kneeraise', 4, 6, 8), i('thruster', 3, 4, 5)],
       body: [i('jumpsquat', 7, 8, 10), i('burpee', 2, 3, 4), i('climber', 20, 20, 20), i('skater', 6, 7, 9)],
-      barbell: [i('highpull', 6, 7, 9), i('overbar', 2, 3, 3), i('climber', 20, 20, 20), i('bbthruster', 3, 4, 5)] }),
+      barbell: [i('bbsquat', 4, 5, 6), i('burpee', 2, 3, 4), i('situp', 5, 7, 8), i('bnpress', 3, 4, 5)] }),
     w('e8', 'endurance', 'Every Minute', ['hamstring'], x => [every(60, 3, each(x))], {
       bell: [i('swing', 15, 20, 25), i('burpee', 5, 7, 10), i('kneeraise', 6, 10, 14), i('thruster', 6, 9, 12), i('climber', 40, 40, 40)],
       body: [i('airsquat', 15, 20, 25), i('burpee', 5, 7, 10), i('skater', 12, 16, 20), i('pushup', 8, 12, 18), i('climber', 40, 40, 40)],
-      barbell: [i('bbdead', 8, 12, 15), i('overbar', 4, 6, 8), i('pushpress', 6, 9, 12), i('bblunge', 5, 6, 8), i('climber', 40, 40, 40)] }),
+      barbell: [i('bbsquat', 10, 13, 16), i('burpee', 5, 7, 10), i('bnpress', 8, 11, 14), i('situp', 12, 16, 20), i('run', 40, 40, 40)] }),
     // Endurance: steady, for a Sunday without time for a walk
     w('e3', 'endurance', { bell: 'Swing and March', body: 'Squat and March', barbell: 'Lift and March' }, ['quad'], x => [moving(60, 3, each(x))], {
       bell: [i('swing', 10, 12, 15), i('kneedip', 6, 8, 12), i('goblet', 6, 8, 10), i('carry', 40, 45, 45), i('pushup', 5, 8, 12)],
       body: [i('airsquat', 10, 13, 16), i('plank', 30, 40, 45), i('bwlunge', 5, 7, 8), i('box', 40, 45, 45), i('pushup', 5, 8, 12)],
-      barbell: [i('bbdead', 6, 8, 10), i('pushup', 5, 8, 12), i('bbrow', 6, 8, 10), i('plank', 30, 40, 45), i('bblunge', 4, 5, 6)] }, { steady: true }),
+      barbell: [i('bbsquat', 6, 8, 10), i('chinup', 2, 3, 5), i('bnpress', 5, 7, 9), i('curl', 6, 8, 10), i('situp', 8, 12, 15)] }, { steady: true }),
     w('e6', 'endurance', 'No Stopping', ['quad'], x => [flow(45, 0, 5, each(x))], {
       bell: [i('carry', 40, 40, 40), i('swing', 10, 12, 15), i('run', 40, 40, 40, 'Easy pace, or just march'), i('kneedip', 6, 8, 12)],
-      body: [i('box', 40, 40, 40), i('airsquat', 10, 13, 16), i('run', 40, 40, 40, 'Easy pace, or just march'), i('bwlunge', 5, 6, 8)],
-      barbell: [i('rdl', 6, 8, 10), i('run', 40, 40, 40, 'Easy pace, or just march'), i('bbrow', 8, 10, 13), i('box', 40, 40, 40)] }, { steady: true }),
+      body: [i('box', 40, 40, 40), i('airsquat', 10, 13, 16), i('run', 40, 40, 40, 'Easy pace, or just march'), i('taps', 10, 13, 16)],
+      barbell: [i('bbsquat', 6, 8, 10), i('run', 40, 40, 40, 'Easy pace, or just march'), i('curl', 8, 10, 13), i('box', 40, 40, 40)] }, { steady: true }),
     w('e9', 'endurance', 'Long and Light', ['quad'], x => [amrap(15, x)], {
       bell: [i('swing', 8, 10, 12), i('goblet', 4, 6, 8), i('pushup', 3, 5, 8), i('kneeraise', 3, 5, 8), i('carry', 30, 30, 40)],
-      body: [i('airsquat', 8, 10, 15), i('pushup', 4, 6, 10), i('bwlunge', 4, 5, 6), i('superman', 5, 8, 10), i('plank', 20, 30, 30)],
-      barbell: [i('bbdead', 5, 6, 8), i('bbpress', 3, 4, 6), i('bbrow', 5, 6, 8), i('bblunge', 3, 4, 5), i('plank', 20, 30, 30)] }, { steady: true }),
+      body: [i('airsquat', 8, 10, 15), i('pushup', 4, 6, 10), i('bwlunge', 4, 5, 6), i('situp', 5, 8, 10), i('plank', 20, 30, 30)],
+      barbell: [i('bbsquat', 5, 6, 8), i('bnpress', 3, 4, 6), i('curl', 4, 6, 8), i('situp', 6, 8, 12), i('run', 30, 30, 40)] }, { steady: true }),
 
     stretch('f1', 'Head to Toe', ['squathold', 'hipflex', 'hamstring', 'calf', 'chest', HANG, 'figure4']),
     stretch('f2', 'Open Hips', ['quad', 'sidelunge', 'backbar', 'chest', 'ankle', 'ninety', 'frog']),
@@ -522,7 +536,11 @@
     const at = items => items.map(it => ({ x: it.x, n: it.n[lvl], note: it.note }));
     const out = TYPES[wk.type].warm[wk.set].flatMap(m => guided('warm', WARM_SECS, m, wk.set));
     for (const b of wk.main) {
-      if (b.type === 'rest') out.push({ kind: 'rest', secs: b.secs });
+      if (b.type === 'rest') {
+        // Changing the plates starts in the rest after the last set.
+        const last = out[out.length - 1], before = b.load && last.kind === 'rest' ? out.pop().secs : 0;
+        out.push({ kind: 'rest', secs: before + b.secs, ...(b.load && { load: b.load }) });
+      }
       else if (b.type === 'amrap') out.push({ kind: 'work', secs: b.secs, items: at(b.items), amrap: true });
       else if (b.type === 'hold') {
         for (const h of b.list) {
@@ -536,6 +554,7 @@
             if (b.type === 'every') step.selfRest = true;
             if (b.type === 'flow') step.flow = true;
             if (b.march) step.march = true;
+            if (b.name) step.part = b.name;
             out.push(step);
             if (b.type === 'onoff') out.push({ kind: 'rest', secs: b.rest });
           });
@@ -615,7 +634,7 @@
   // The same with warm-up and cool-down, to see what has to be ready before the start.
   const needs = wk => [...contents(wk), ...[...TYPES[wk.type].warm[wk.set], ...wk.cool].map(m => move(m, wk.set))];
 
-  const api = { SETS, EXERCISES, MOVES, AREAS, TYPES, LOADS, WEEKS, SHORT, WORKOUTS, WALKS, LEVELS, byId, idIn, listFor, typeOf, typeAt, noteFor,
+  const api = { SETS, EXERCISES, MOVES, AREAS, TYPES, LOADS, WEEKS, SHORT, WORKOUTS, WALKS, LEVELS, byId, idIn, loadOf, listFor, typeOf, typeAt, noteFor,
     dayKey, fromKey, weekday, addDays, monday, weekNo, planFor, walkFor, indoorFor, putOn, swapTo, move, steps, label, sided, logged, totals, amount, spoken,
     blockText, secsOf, partsOf, exercisesIn, contents, needs };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Plan = api;

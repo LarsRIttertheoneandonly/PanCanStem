@@ -6,6 +6,8 @@ A workout app for Android (made for a Galaxy Z Fold7, works on any phone with An
   21 workouts in a three-week rotation, three levels, timer and voice.
 - Knows three sets of equipment, to pick from depending on where you are: only bodyweight, kettlebell with
   pull-up bar and dip bars, or a barbell. Every workout has a version for each of them.
+  With the barbell, every strength day is the golden six. Bodyweight trains the same muscle groups with planks,
+  push-ups, squats and door frame rows.
 - Adds walks and hikes with a backpack to the endurance days. They keep time while the phone is locked and
   tell you when to turn around.
 - Shows how strength, endurance and stretching balance out week by week.
@@ -24,8 +26,7 @@ A workout app for Android (made for a Galaxy Z Fold7, works on any phone with An
 Why this mix:
 
 - **Strength twice.** Training every major muscle group [at least twice a week](https://acsm.org/resistance-training-guidelines-update-2026/)
-  matters more than the details. Both days train pull, push, knee and hip, together 8 or more sets each,
-  with every equipment set.
+  matters more than the details. With every equipment set, both days train the whole body.
 - **Endurance three times.** The guideline is [75 minutes of hard or 150 minutes of moderate cardio a week](https://pubmed.ncbi.nlm.nih.gov/21694556/),
   or a mix. The walks take turns: 45 minutes with a backpack, 90 minutes, 2 hours in the hills. That is 85 minutes a week
   on average, which fills up what the two short hard sessions leave open. On any endurance day you can switch between
@@ -35,8 +36,21 @@ Why this mix:
 - **One type per day.** In a [24-week study](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4587735/), strength and endurance on
   separate days raised endurance more than both in one session.
 
-The barbell workouts need no rack and no bench. Changing plates takes too long in 20 minutes, so each one uses a single
-weight, which you set on the card.
+## The golden six
+
+The barbell strength days are the [golden six](https://liftvault.com/programs/bodybuilding/arnold-schwarzenegger-workout-routine-golden-six/),
+Arnold Schwarzenegger's full-body routine, in a version that fits into 20 minutes: three sets each, two exercises in turn.
+Bodyweight follows the same three parts:
+
+| Part | Barbell | Bodyweight |
+| --- | --- | --- |
+| Legs and core | Squats, sit-ups | Squats or lunges, planks |
+| Chest and back | Bench presses, chin-ups | Push-ups, door frame rows |
+| Shoulders and arms | Behind-the-neck presses, curls | Pike push-ups or plank shoulder taps, plank up-downs or door frame curls |
+
+Every part has its own weight, and there are 45 seconds between the parts to change the plates. The six workouts differ in
+the reps, the speed and the order. On endurance days the same lifts are done with one light weight, together with running on
+the spot, burpees and mountain climbers.
 
 Days without an alarm are optional: they never count as missed. `tests/plan.test.js` checks all of these rules, so change the plan freely.
 

@@ -120,7 +120,7 @@ label.field input, label.field select { font-weight: 400; font-size: 1rem; width
 .panel .chips li, .calm .chips li { background: var(--bg); }
 .block { display: grid; gap: 4px; }
 .block + .block { border-top: 1px solid var(--line); padding-top: 12px; }
-.block p { color: var(--muted); font-size: .9375rem; }
+.block > p { color: var(--muted); font-size: .9375rem; }
 .moves { display: grid; }
 .moves button { width: 100%; display: grid; grid-template-columns: 5.25rem 1fr 20px; gap: 10px; align-items: baseline; padding: 9px 0; }
 .moves li + li { border-top: 1px solid var(--line); }
@@ -129,6 +129,7 @@ label.field input, label.field select { font-weight: 400; font-size: 1rem; width
 .moves svg { width: 18px; height: 18px; color: var(--muted); align-self: center; }
 .rounds li { display: grid; grid-template-columns: 5.25rem 1fr; gap: 10px; padding: 6px 0; }
 .rounds li b { font-weight: 600; color: var(--muted); }
+.plates { border-top: 1px solid var(--line); padding-top: 12px; }
 .phase { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: .9375rem; }
 .week button { width: 100%; display: grid; grid-template-columns: 2.5rem 24px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; }
 .week li + li { border-top: 1px solid var(--line); }

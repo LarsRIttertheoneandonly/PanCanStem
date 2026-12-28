@@ -34,6 +34,7 @@ const ICON = {
   dip: '<path d="M2 8h8M14 8h8M4 8v12M20 8v12M8 8v12M16 8v12"/>',
   body: '<circle cx="12" cy="4.800" r="2.300"/><path d="M4 9.500h16M12 9.500V15M12 15l-3.500 6M12 15l3.500 6"/>',
   barbell: '<path d="M1.500 12h21M6.500 6v12M17.500 6v12M3.800 8.500v7M20.200 8.500v7"/>',
+  rack: '<path d="M6.500 21V3.500M17.500 21V3.500M2.500 7h19M6.500 14.500h11"/>',
   door: '<path d="M3.500 21h17M6 21V3.500h12V21M14.500 12v1"/>',
   pack: '<path d="M6 20.500V11a6 6 0 0 1 12 0v9.500zM9.500 5V4A1.500 1.500 0 0 1 11 2.500h2A1.500 1.500 0 0 1 14.500 4v1M9 20.500v-6h6v6M10 10h4"/>',
   outside: '<path d="m2 19.500 7-12 4.500 7.500 2.500-4 6 8.500z"/><circle cx="17.500" cy="5.500" r="1.800"/>',
@@ -99,7 +100,7 @@ const sound = () => db.kv.sound || 'voice';
 const alarms = () => db.kv.alarms || { on: false, days: [0, 1, 2, 3, 4, 5, 6].map(d => ({ on: d < 5, t: ALARM_DEFAULT })) };
 // The equipment set that was chosen last, and the weights and times that go with it.
 const gear = () => (P.SETS[db.kv.gear] ? db.kv.gear : 'bell');
-const barKg = w => (db.kv.bar || {})[w.load] ?? P.LOADS[w.load].kg;
+const barKg = load => (db.kv.bar || {})[load] ?? P.LOADS[load].kg;
 const trip = w => ({ mins: w.mins, kg: w.kg, ...(db.kv.trips || {})[w.id] });
 const planOn = d => P.planFor(d, db.kv.swaps, gear());
 const sessionsOn = key => db.session.filter(s => s.day === key);
@@ -115,11 +116,12 @@ function exerciseFor(x) {
   return { ex, op: put('exercise', ex) };
 }
 // The weight to suggest when something is logged by hand: for barbell and backpack the one from last time.
+// That also works for barbell exercises that are no longer part of a workout.
 function kgFor(ex) {
   const lib = P.EXERCISES[ex.lib] || {}, old = entriesOf(ex.id).filter(e => e.kg).sort((a, b) => b.ts - a.ts)[0];
   if (lib.kb) return bell();
-  if (lib.pack) return old ? old.kg : trip(P.WALKS.find(w => w.walk === ex.lib)).kg;
-  return lib.bb ? (old ? old.kg : P.LOADS.press.kg) : 0;
+  if (old) return old.kg;
+  return lib.pack ? trip(P.WALKS.find(w => w.walk === ex.lib)).kg : lib.bb ? barKg(lib.load) : 0;
 }
 function addEntry(ex, n, kg) {
   const e = { id: uid(), ex: ex.id, n, ts: Date.now(), day: todayKey() };
@@ -204,10 +206,11 @@ const packText = w => { const { kg } = trip(w); return kg ? `${num(kg)} kg backp
 function chips(w) {
   const xs = w.walk ? [] : P.needs(w), out = w.walk ? [icon('pack') + packText(w)] : [], has = g => xs.some(x => x.gear === g);
   if (xs.some(x => x.kb)) out.push(`${bellIcon(bell())}${bell()} kg`);
+  if (w.loads && w.loads.length > 1) out.push(`${icon('barbell')}Barbell`, `${icon('rack')}Bench and rack`);
+  else if (w.loads && w.loads.length) out.push(`${icon('barbell')}${num(barKg(w.loads[0]))} kg barbell`);
+  else if (has('barbell')) out.push(`${icon('barbell')}Barbell`);
   if (has('bar')) out.push(`${icon('bar')}Pull-up bar`);
   if (has('dip')) out.push(`${icon('dip')}Dip bars`);
-  if (w.load) out.push(`${icon('barbell')}${num(barKg(w))} kg barbell`);
-  else if (has('barbell')) out.push(`${icon('barbell')}Barbell`);
   if (has('door')) out.push(`${icon('door')}Door frame or post`);
   if (!out.length) out.push(`${icon('body')}No equipment`);
   return `<ul class="chips" aria-label="You need">${out.map(c => `<li>${c}</li>`).join('')}</ul>`;
@@ -219,8 +222,8 @@ function gearSwitch(w) {
 }
 // A number with a minus and a plus button. All three end up in the action `then`.
 const stepper = (then, v, by, label, data) => `<div class="stepper"><button data-do="step" data-n="-${by}" aria-label="Less: ${label}">${icon('minus')}</button><input type="number" inputmode="decimal" min="0" step="any" data-chg="${then}" ${data} value="${v}" aria-label="${label}"><button data-do="step" data-n="${by}" aria-label="More: ${label}">${icon('plus')}</button></div>`;
-const setting = (name, unit, small, control) => `<div class="setting"><p>${name} <small>${unit}</small></p>${control}<small>${small}</small></div>`;
-const barSetting = (w, small) => setting('Barbell', 'in kg', small, stepper('bar', barKg(w), 2.5, 'Weight on the bar in kg', `data-load="${w.load}"`));
+const setting = (name, unit, small, control) => `<div class="setting"><p>${name}${unit ? ` <small>${unit}</small>` : ''}</p>${control}${small ? `<small>${small}</small>` : ''}</div>`;
+const barSetting = (load, name, unit, small) => setting(name, unit, small, stepper('bar', barKg(load), 2.5, `${P.LOADS[load].name}: weight in kg`, `data-load="${load}"`));
 
 function walkBody(w, day) {
   const s = trip(w), set = k => `data-w="${w.id}" data-k="${k}"`;
@@ -231,19 +234,23 @@ function walkBody(w, day) {
 }
 function workoutBody(w, day) {
   if (w.walk) return walkBody(w, day);
-  const lvl = level(), stretching = w.type === 'stretch';
+  const lvl = level(), stretching = w.type === 'stretch', six = w.loads.length > 1;
   const at = it => ({ ...it, n: it.n[lvl] });
   const row = (kind, id, amount, name, small) => `<li><button data-do="how" data-${kind}="${id}"><b>${amount}</b><span>${name}${small ? `<small>${small}</small>` : ''}</span>${icon('go')}</button></li>`;
   // A stretch is only a key, an exercise is an item with numbers.
   const line = h => (h.x ? row('x', h.x, P.amount(at(h)), P.EXERCISES[h.x].name, h.note) : row('m', h, '1 min', P.MOVES[h].name, P.MOVES[h].side ? 'each side' : ''));
-  const blocks = w.main.filter(b => b.type !== 'rest').map(b => {
+  const blocks = w.main.map((b, n) => {
+    if (b.type === 'rest') return b.load ? `<p class="phase plates"><span>Change the plates</span><span>${b.secs} s</span></p>` : '';
     const text = P.blockText(b);
     const list = b.labels
       ? `<ul class="rounds">${b.stations.map((st, n) => `<li><b>${b.labels} ${n + 1}</b><span>${st.map(it => target(at(it))).join(', ')}</span></li>`).join('')}</ul>`
       : `<ul class="moves">${P.partsOf(b).map(line).join('')}</ul>`;
-    return `<div class="block"><h3>${text.title}</h3><p>${text.how}</p>${list}</div>`;
+    if (!b.name) return `<div class="block"><h3>${text.title}</h3><p>${text.how}</p>${list}</div>`;
+    // Parts of a workout all work the same way, so only the first one explains it.
+    return `<div class="block"><h3>${b.name}</h3><p>${text.title}${n ? '' : `. ${text.how}`}</p>${b.load ? barSetting(b.load, 'Bar and plates', 'in kg', P.LOADS[b.load].hint) : ''}${list}</div>`;
   });
-  return `<p class="note">${P.noteFor(w)}</p>${w.load ? barSetting(w, `Bar and plates together. Take ${P.LOADS[w.load].hint}. It stays on for the whole workout.`) : ''}
+  return `<p class="note">${P.noteFor(w)}</p>${six ? `<p class="sub">${P.TYPES[w.type].without}</p>` : ''}
+    ${w.loads.length && !six ? barSetting(w.loads[0], 'Bar and plates', 'in kg', 'Take a light weight that you could press overhead 15 times. It stays on for the whole workout.') : ''}
     ${stretching ? '' : `<div class="seg" role="group" aria-label="Level">${P.LEVELS.map((l, n) => `<button data-do="level" data-n="${n}" aria-pressed="${n === lvl}">${l}</button>`).join('')}</div>`}
     <p class="phase"><span>First: warm-up</span><span>3 min</span></p>
     ${blocks.join('')}
@@ -447,7 +454,7 @@ const SHEETS = {
     const order = cur ? [cur.type, ...TYPES.filter(t => t !== cur.type)] : TYPES;
     return [day ? `Swap ${dayName(P.fromKey(day))}` : 'Pick a workout', `${day ? '<p class="sub">If you pick a workout that is planned for another day this week, the two days trade places.</p>' : ''}${gearSwitch()}
       ${order.map(t => `<div><h3 class="ahead">${typeIcon(t)}${P.TYPES[t].long}</h3><ul class="pick">${P.listFor(gear()).filter(w => w.type === t && !(cur && w.id === cur.id)).map(w =>
-        `<li><button data-do="${day ? 'swap' : 'peek'}" data-w="${w.id}" ${day ? `data-day="${day}"` : ''}><strong>${esc(w.name)}</strong><small>${w.walk ? `${howLong(w)}, ${packText(w).toLowerCase()}` : P.contents(w).map(x => x.name).join(', ')}${where[w.base] ? `. <b>${where[w.base]}</b>` : ''}</small></button></li>`).join('')}</ul></div>`).join('')}`];
+        `<li><button data-do="${day ? 'swap' : 'peek'}" data-w="${w.id}" ${day ? `data-day="${day}"` : ''}><strong>${esc(w.name)}</strong><small>${w.walk ? `${howLong(w)}, ${packText(w).toLowerCase()}` : w.about || P.contents(w).map(x => x.name).join(', ')}${where[w.base] ? `. <b>${where[w.base]}</b>` : ''}</small></button></li>`).join('')}</ul></div>`).join('')}`];
   },
   exercise({ id }) {
     const x = exercise(id), m = dayTotals(id), list = entriesOf(id).sort((a, b) => b.ts - a.ts), r = ui.range, now = new Date();
@@ -467,10 +474,10 @@ const SHEETS = {
       ${x.hidden ? '' : '<p class="sub">Removing keeps everything you have logged.</p>'}`];
   },
   amount({ id }) {
-    const x = exercise(id), lib = P.EXERCISES[x.lib];
+    const x = exercise(id), lib = P.EXERCISES[x.lib] || {}, kg = kgFor(x);
     return [`Log ${x.name}`, `<form class="stack" data-submit="amount" data-id="${id}"><label class="field">Amount in ${esc(x.unit)}<input type="number" id="amt" inputmode="decimal" min="0.01" max="100000" step="any" required></label>
-      ${lib && lib.kb ? `<label class="field">Kettlebell weight<select id="amtKg">${KGS.map(k => `<option value="${k}" ${k === bell() ? 'selected' : ''}>${k} kg</option>`).join('')}</select></label>` : ''}
-      ${lib && (lib.bb || lib.pack) ? `<label class="field">${lib.bb ? 'Weight on the bar' : 'Backpack'} in kg<input type="number" id="amtKg" inputmode="decimal" min="0" max="500" step="any" value="${kgFor(x)}"></label>` : ''}
+      ${lib.kb ? `<label class="field">Kettlebell weight<select id="amtKg">${KGS.map(k => `<option value="${k}" ${k === kg ? 'selected' : ''}>${k} kg</option>`).join('')}</select></label>`
+    : kg || lib.bb || lib.pack ? `<label class="field">${lib.pack ? 'Backpack' : 'Bar and plates'} in kg<input type="number" id="amtKg" inputmode="decimal" min="0" max="500" step="any" value="${kg}"></label>` : ''}
       <button class="btn primary">Save</button></form>`];
   },
   add() {
@@ -707,7 +714,7 @@ function startWorkout(wid, pick) {
   if (db.kv.walk || (db.kv.active && db.kv.active.pos > 180)) { ui.sheet = null; ui.tab = 'today'; render(); $('#view').scrollTop = 0; toast(db.kv.walk ? 'Finish your walk first' : 'Continue or save your open workout first'); return; }
   if (w.walk) { startWalk(w); return; }
   // Loading a barbell takes longer than the countdown, so that one waits for the play button.
-  beginRun({ wid, lvl: level(), day: todayKey(), pos: -READY, act: 0, rounds: {}, skipped: {}, on: !w.load, pick });
+  beginRun({ wid, lvl: level(), day: todayKey(), pos: -READY, act: 0, rounds: {}, skipped: {}, on: !w.loads.length, pick });
 }
 function loadRun(s) {
   const w = P.byId[s.wid];
@@ -784,8 +791,8 @@ function cues() {
   // Say what comes next while there is still time to get ready for it.
   if (st && !run.said && ((st.selfRest && st.secs >= 60 && s <= 10) || (st.flow && s <= 6))) {
     run.said = true;
-    const n = upNext(), pause = (run.list[run.idx + 1] || {}).kind === 'rest';
-    if (n) say(pause ? 'Then rest' : `Next: ${n}`);
+    const n = upNext(), then = run.list[run.idx + 1] || {};
+    if (n) say(then.load ? 'Then change the plates' : then.kind === 'rest' ? 'Then rest' : `Next: ${n}`);
   }
 }
 // A stretch is explained once. The second side only needs its name.
@@ -802,7 +809,7 @@ function announce() {
   if (!st) say(`Get ready. ${P.label(run.list[0]).name}.`);
   else if (st.kind === 'place') say(intro(run.list[run.idx + 1]));
   else if (st.kind === 'hold') say(st.items ? 'Go' : 'Hold');
-  else if (st.kind === 'rest') { const n = upNext(); say(n ? `Rest. Next: ${n}` : 'Rest'); }
+  else if (st.kind === 'rest') { const n = upNext(); say((st.load ? `Change the bar to ${num(barKg(st.load))} kilos` : 'Rest') + (n ? `. Next: ${n}` : '')); }
   else if (st.amrap) say(`As many rounds as you can. ${intro(st)}`);
   else say(intro(st));
 }
@@ -833,17 +840,22 @@ function renderPlayer() {
   // While getting into position the screen already shows the stretch that follows.
   const show = st && st.kind === 'place' ? run.list[run.idx + 1] : st;
   let phase = '', what, cue = '';
-  const waits = !st && !run.on && run.w.load; // for the barbell to be loaded
-  if (waits) { phase = 'Get ready'; what = [`Load the bar: ${num(barKg(run.w))} kg`]; cue = 'The weight stays on for the whole workout. Tap play when you are ready.'; }
+  const { loads } = run.w, kg = load => `${num(barKg(load))} kg`, waits = !st && !run.on && loads.length; // for the barbell to be loaded
+  if (waits) {
+    phase = 'Get ready'; what = [`Load the bar: ${kg(loads[0])}`];
+    cue = `${loads.length > 1 ? `Keep the plates for ${loads.slice(1).map(kg).join(' and ')} close.` : 'The weight stays on for the whole workout.'} Tap play when you are ready.`;
+  }
   else if (!st) { phase = 'Get ready'; what = [esc(P.label(run.list[0]).name)]; cue = 'The warm-up starts in a moment.'; }
+  else if (st.load) { phase = 'Change the plates'; what = [`Load the bar: ${kg(st.load)}`]; }
   else if (st.kind === 'rest') what = ['Rest'];
   else {
     phase = { warm: 'Warm-up', cool: 'Cool-down', place: 'Get into position', hold: 'Hold' }[st.kind]
-      || (st.amrap ? 'As many rounds as you can' : st.rounds > 1 ? `Round ${st.round} of ${st.rounds}` : 'Work');
+      || (st.amrap ? 'As many rounds as you can' : st.rounds > 1 ? `${st.part ? `${st.part}, round` : 'Round'} ${st.round} of ${st.rounds}` : 'Work');
     if (show.move) { const l = P.label(show); what = [esc(l.name)]; cue = l.cue; }
     else {
+      const on = show.items.map(it => P.loadOf(run.w, it.x)).find(Boolean);
       what = show.items.map(it => esc(target(it)) + (it.note ? `<small>${it.note}</small>` : ''));
-      cue = st.march ? 'Then march on the spot until the time is up.' : show.items.length === 1 ? P.EXERCISES[show.items[0].x].cue : st.amrap ? '' : 'Rest when you are done.';
+      cue = st.march ? 'Then march on the spot until the time is up.' : show.items.length === 1 ? P.EXERCISES[show.items[0].x].cue : st.amrap ? '' : `${on ? `${kg(on)} on the bar. ` : ''}Rest when you are done.`;
     }
   }
   const next = upNext(true), resting = st && st.kind === 'rest';
@@ -885,7 +897,7 @@ function renderFinish() {
   const xs = P.exercisesIn(fin.w), am = fin.list.map((s, i) => (s.amrap ? i : -1)).filter(i => i >= 0);
   $('#finish').innerHTML = `<div class="fin"><div><h1>${fin.whole ? 'Workout done' : 'Stopped early'}</h1><p class="sub">${esc(fin.w.name)}, ${mins(fin)}</p></div>
     ${am.length ? `<section class="card"><h3>Rounds</h3><ul>${am.map((i, n) => `<li><span>${am.length > 1 ? (n ? 'Second part' : 'First part') : 'Rounds done'}</span><div class="stepper"><button data-do="f-round" data-i="${i}" data-n="-1" aria-label="One round less">${icon('minus')}</button><input value="${fin.rounds[i] || 0}" readonly aria-label="Rounds"><button data-do="f-round" data-i="${i}" data-n="1" aria-label="One round more">${icon('plus')}</button></div></li>`).join('')}</ul></section>` : ''}
-    ${fin.w.load ? `<section class="card">${barSetting(fin.w, 'Change it if you used another weight.')}</section>` : ''}
+    ${fin.w.loads.length ? `<section class="card"><h3>Bar and plates in kg</h3><p class="sub">Change it if you used another weight.</p>${fin.w.loads.map(k => barSetting(k, P.LOADS[k].name)).join('')}</section>` : ''}
     ${xs.length ? `<section class="card"><h3>What you did</h3><p class="sub">Change a number if you did more or less.</p><ul>${xs.map(x => {
       const e = P.EXERCISES[x], v = fin.sums[x] || 0, by = e.unit === 'sec' ? 5 : 1;
       return `<li><span>${e.name}${e.unit === 'sec' ? ' <small>seconds</small>' : e.side ? ' <small>both sides</small>' : ''}</span><div class="stepper"><button data-do="f-step" data-x="${x}" data-n="-${by}" aria-label="Less">${icon('minus')}</button><input type="number" inputmode="numeric" min="0" id="f-${x}" data-chg="f-set" data-x="${x}" value="${v}" aria-label="${e.name}"><button data-do="f-step" data-x="${x}" data-n="${by}" aria-label="More">${icon('plus')}</button></div></li>`;
@@ -902,7 +914,7 @@ function saveFinish() {
     if (op) ops.push(op);
     const e = { id: uid(), ex: ex.id, n, ts, day: fin.day, ses: sid };
     if (P.EXERCISES[x].kb) e.kg = bell();
-    if (P.EXERCISES[x].bb) e.kg = barKg(fin.w);
+    if (P.EXERCISES[x].bb) e.kg = barKg(P.loadOf(fin.w, x));
     ops.push(put('entry', e));
   }
   ops.push(kv('active'));

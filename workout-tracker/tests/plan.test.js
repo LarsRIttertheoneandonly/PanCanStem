@@ -37,8 +37,8 @@ test('the reps fit into the time of their step, and strength leaves time to reco
   // Seconds per rep at a brisk but clean pace, plus time to switch exercise.
   const pace = { swing: 1.65, sldl: 3, goblet: 2.7, lunge: 2.6, split: 2.8, thruster: 3.4, row: 2, press: 2.7, cleanpress: 4.4,
     pullup: 3, chinup: 3, kneeraise: 2, kneedip: 2, dip: 2.4, pushup: 1.9, burpee: 4.5,
-    doorrow: 2.2, superman: 2.2, pike: 2.4, airsquat: 1.9, bwlunge: 2.2, bwsplit: 2.2, jumpsquat: 1.8, skater: 1.1, bridge: 1.9, walkout: 5, reacher: 2.6, legraise: 2.6,
-    bbdead: 3, rdl: 3, bbrow: 2.1, bbpress: 2.6, pushpress: 2.4, frontsquat: 3, bblunge: 2.8, bbthruster: 3.6, hangclean: 3, highpull: 2.2, rollout: 4, overbar: 5.5 };
+    doorrow: 2.2, doorcurl: 2.2, pike: 2.4, airsquat: 1.9, bwlunge: 2.2, bwsplit: 2.2, jumpsquat: 1.8, skater: 1.1, taps: 1.1, updown: 3.5, situp: 2.2,
+    bbsquat: 3, bench: 2.6, bnpress: 2.6, curl: 2.6 };
   const slower = { 'Lower for 3 seconds': 2, 'Lower for 5 seconds': 4, 'Pause for 2 seconds at the bottom': 2, 'Pause for 2 seconds at the top': 2 };
   const tight = new Set();
   for (const w of P.WORKOUTS) for (const lvl of LVLS) for (const s of P.steps(w, lvl)) {
@@ -62,17 +62,41 @@ test('every workout needs only what its equipment set has', () => {
       assert.ok(!need.some(x => x.bb) && !has(need, 'barbell') && !has(need, 'door'), w.id);
       continue;
     }
-    assert.ok(!need.some(x => x.kb) && !has(need, 'bar') && !has(need, 'dip'), w.id);
+    assert.ok(!need.some(x => x.kb) && !has(need, 'dip'), w.id);
     assert.doesNotMatch(words, /kettlebell|\bbells?\b|dip bar|pull-up bar|parallel bar/i, w.id);
     if (w.set === 'barbell') {
       assert.ok(main.some(x => x.bb) || w.type === 'stretch', `${w.id} barbell`);
-      assert.equal(!!w.load, w.type !== 'stretch', `${w.id} says how heavy the bar should be`);
-      assert.ok(!has(need, 'door'), w.id);
+      assert.deepEqual(w.loads.length, { strength: 3, endurance: 1, stretch: 0 }[w.type], `${w.id} says how heavy the bar should be`);
+      assert.ok(!has(need, 'door') && (w.type === 'strength' || !has(need, 'bench')), w.id);
     } else {
-      assert.ok(!need.some(x => x.bb) && !has(need, 'barbell'), w.id);
+      assert.ok(!need.some(x => x.bb) && !has(need, 'barbell') && !has(need, 'bar') && !w.loads.length, w.id);
       assert.doesNotMatch(words, /\bthe bar\b|barbell|\bplate/i, w.id);
     }
   }
+});
+
+const GOLDEN = ['bbsquat', 'bench', 'chinup', 'bnpress', 'curl', 'situp'];
+test('barbell: every strength day is the whole golden six, and nothing else is lifted on the other days', () => {
+  for (const w of P.WORKOUTS.filter(x => x.set === 'barbell' && x.type !== 'stretch')) {
+    const xs = P.exercisesIn(w);
+    if (w.type === 'strength') assert.deepEqual([...xs].sort(), [...GOLDEN].sort(), w.id);
+    assert.ok(xs.every(x => GOLDEN.includes(x) || !P.EXERCISES[x].bb), `${w.id}: ${xs}`);
+    assert.ok(xs.filter(x => GOLDEN.includes(x)).length >= 2, w.id);
+  }
+});
+
+test('barbell: the weight only changes between two parts, with enough time for the plates', () => {
+  for (const w of P.WORKOUTS.filter(x => x.set === 'barbell' && x.type === 'strength')) {
+    let on = w.loads[0];
+    const seen = [on];
+    for (const s of P.steps(w, 1)) {
+      if (s.load) { assert.ok(s.kind === 'rest' && s.secs >= 45 && s.load !== on, w.id); on = s.load; seen.push(on); }
+      for (const it of s.items || []) if (P.EXERCISES[it.x].bb) assert.equal(P.loadOf(w, it.x), on, `${w.id} ${it.x}`);
+    }
+    assert.deepEqual(seen, w.loads);
+    assert.ok(w.loads.every(k => P.LOADS[k].kg > 0));
+  }
+  assert.deepEqual(GOLDEN.map(x => P.loadOf(P.byId['e4-barbell'], x)), ['light', 'light', undefined, 'light', 'light', undefined]);
 });
 
 test('the week: strength, endurance and stretching in turn, seven different workouts, nothing repeats for three weeks', () => {
@@ -90,17 +114,33 @@ test('the week: strength, endurance and stretching in turn, seven different work
   }
 });
 
-test('strength: each workout trains the whole body, and every movement gets 8 or more sets a week', () => {
-  for (const set of SETS) for (const week of weeks(set)) {
+test('strength: each workout trains the whole body, every group on both days', () => {
+  // Sets per muscle group. `main` counts only the group an exercise is meant for.
+  const setsIn = (ws, main) => {
     const sets = {};
-    for (const w of week.filter(x => x.type === 'strength')) {
-      const today = new Set();
-      for (const s of P.steps(w, 1)) for (const it of s.items || []) for (const t of P.EXERCISES[it.x].trains) { sets[t] = (sets[t] || 0) + 1; today.add(t); }
-      for (const t of ['pull', 'push', 'knee', 'hip']) assert.ok(today.has(t), `${w.id} has ${t}`);
+    for (const w of ws) for (const s of P.steps(w, 1)) for (const it of s.items || []) for (const t of P.EXERCISES[it.x].trains.slice(0, main ? 1 : 9)) sets[t] = (sets[t] || 0) + 1;
+    return sets;
+  };
+  for (const set of SETS) for (const week of weeks(set)) {
+    const days = week.filter(x => x.type === 'strength');
+    if (set === 'bell') {
+      for (const w of days) { const s = setsIn([w]); assert.ok(s.back && s.legs && s.hips && (s.chest || s.shoulders), w.id); }
+      const s = setsIn(days, true);
+      assert.ok(s.back >= 8 && s.legs >= 8 && s.hips >= 8 && (s.chest || 0) + (s.shoulders || 0) >= 8 && s.core >= 3, `${days[0].id} ${JSON.stringify(s)}`);
+    } else {
+      for (const w of days) for (const g of ['legs', 'core', 'chest', 'back', 'shoulders', 'arms']) assert.ok(setsIn([w], true)[g] >= 3, `${w.id}, ${g}`);
     }
-    for (const t of ['pull', 'push', 'knee', 'hip']) assert.ok(sets[t] >= 8, `${week[0].id}, ${t}: ${sets[t]} sets`);
-    assert.ok(sets.core >= 3, `${week[0].id}, core: ${sets.core} sets`);
   }
+});
+
+test('bodyweight trains the same groups in the same order as the golden six, with planks', () => {
+  for (const base of ['s1', 's2', 's3', 's4', 's5', 's6']) {
+    const [body, bar] = ['body', 'barbell'].map(set => P.byId[P.idIn(base, set)]), names = w => w.main.filter(b => b.name).map(b => b.name);
+    assert.deepEqual(names(body), names(bar), base);
+    assert.ok(P.contents(body).filter(x => /plank/i.test(x.name)).length >= 2, base);
+  }
+  assert.deepEqual(P.byId['s1-body'].main.map(b => b.name), ['Legs and core', 'Chest and back', 'Shoulders and arms']);
+  assert.doesNotMatch(P.WORKOUTS.filter(w => w.set === 'body').flatMap(P.needs).map(x => x.name).join(), /bridge|superman|hollow/i);
 });
 
 test('endurance: long intervals on Tuesday, short ones on Friday, no hard stop on Sunday', () => {

@@ -203,11 +203,11 @@ test('screens', { concurrency: 6 }, async t => {
       assert.deepEqual(await page.locator('.gear button').allInnerTexts(), ['Bodyweight', 'Kettlebell + bars', 'Barbell'], 'no walk on a strength day');
       await page.click('[data-g=body]');
       assert.match(await text(page, '.hero .chips'), /^Door frame or post$/);
-      assert.match(await text(page, '.moves'), /Door frame rows/);
+      assert.match(await text(page, '#view'), /Door frame rows/);
       assert.equal((await calls(page, 'setPlan')).at(-1)['2027-01-01'].name, 'Fifteen Fifteen');
       await page.click('[data-g=barbell]');
-      assert.equal((await week())[3], 'Barbell Basics');
-      assert.equal((await calls(page, 'setPlan')).at(-1)['2026-12-31'].name, 'Barbell Basics', 'the alarm text follows');
+      assert.equal((await week())[3], 'Golden Six Intervals');
+      assert.equal((await calls(page, 'setPlan')).at(-1)['2026-12-31'].name, 'Golden Six Intervals', 'the alarm text follows');
       await page.click('[data-g=body]');
       await page.reload();
       assert.equal(await on(), 'Bodyweight');
@@ -215,7 +215,7 @@ test('screens', { concurrency: 6 }, async t => {
       await page.click('.hero [data-do=library]');
       assert.match(await text(page, '.pick'), /Door frame rows/);
       await page.click('.panel [data-g=barbell]');
-      assert.match(await text(page, '.pick'), /Barbell rows/);
+      assert.match(await text(page, '.pick'), /Slow Golden Six\s+Fewer reps, and you lower each one/);
       await page.click('.panel [data-g=body]');
       await page.click('.pick button:has(strong:text-is("Push and Pull"))');
       assert.equal(await text(page, '.hero h2'), 'Push and Pull');
@@ -228,21 +228,25 @@ test('screens', { concurrency: 6 }, async t => {
       await page.click('[data-do=f-save]');
       const d = await docs(page);
       assert.equal(d.session[0].w, 's6-body');
-      assert.ok(d.entry.length === 5 && d.entry.every(e => !e.kg));
+      assert.ok(d.entry.length === 6 && d.entry.every(e => !e.kg));
       assert.equal(await page.locator('.gear').count(), 0, 'no switch once the day is done');
       assert.deepEqual(page.errors, []);
     }),
 
-    t.test('barbell: one weight per workout, waits until the bar is loaded, the log keeps the weight', async t => {
+    t.test('barbell: a weight for each part, time to change the plates, and the log keeps every weight', async t => {
       const page = await open(t);
       await page.click('[data-g=barbell]');
-      assert.match(await text(page, '.hero .chips'), /30 kg barbell/);
-      await page.click('.setting [aria-label^=More]');
-      assert.match(await text(page, '.hero .chips'), /32\.5 kg barbell/);
-      await page.fill('.setting input', '0'); await page.press('.setting input', 'Enter');
-      assert.equal(await page.inputValue('.setting input'), '32.5', 'a bar without weight is ignored');
+      assert.match(await text(page, '.hero'), /The Golden Six\s+Barbell\s+Bench and rack\s+Pull-up bar/);
+      assert.deepEqual(await page.locator('.block h3').allInnerTexts(), ['Legs and core', 'Chest and back', 'Shoulders and arms']);
+      const kg = load => page.locator(`#view [data-load=${load}]`);
+      assert.deepEqual([await kg('squat').inputValue(), await kg('bench').inputValue(), await kg('curl').inputValue()], ['40', '30', '20']);
+      await page.click('#view .setting:has([data-load=bench]) [aria-label^=More]');
+      assert.deepEqual([await kg('squat').inputValue(), await kg('bench').inputValue(), await kg('curl').inputValue()], ['40', '32.5', '20'], 'only that part changes');
+      await kg('squat').fill('0'); await kg('squat').press('Enter');
+      assert.equal(await kg('squat').inputValue(), '40', 'a bar without weight is ignored');
+      await kg('squat').fill('60'); await kg('squat').press('Enter');
       await page.click('.hero [data-do=start]');
-      assert.match(await text(page, '#player'), /Get ready\s+Load the bar: 32\.5 kg/);
+      assert.match(await text(page, '#player'), /Get ready\s+Load the bar: 60 kg[\s\S]*Keep the plates for 32\.5 kg and 20 kg close/);
       await page.clock.runFor(60_000);
       assert.equal(await text(page, '#pLeft'), '20:00 left', 'loading takes as long as it takes');
       assert.deepEqual([await calls(page, 'keepAwake'), await calls(page, 'speak')], [[false], []]);
@@ -250,21 +254,44 @@ test('screens', { concurrency: 6 }, async t => {
       assert.match((await calls(page, 'speak')).at(-1), /^Get ready/);
       await page.clock.runFor(10_500);
       assert.equal(await page.getAttribute('#player', 'class'), 'warm');
+      // The last set of squats, then the plates for the bench press.
+      await page.evaluate(() => { run.pos = 180 + 270 - 11; });
+      await page.clock.runFor(2_000);
+      assert.match(await text(page, '#player'), /Legs and core, round 3 of 3\s+10 barbell squats\s+12 sit-ups\s+\d+\s+60 kg on the bar\. Rest when you are done/);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Then change the plates');
+      await page.clock.runFor(10_000);
+      assert.match(await text(page, '#player'), /Change the plates\s+Load the bar: 32\.5 kg\s+\d+\s+Next\s+10 bench presses, 5 chin-ups/);
+      assert.equal((await calls(page, 'speak')).at(-1), 'Change the bar to 32.5 kilos. Next: 10 Bench presses. 5 Chin-ups');
       await page.evaluate(() => { run.pos = 1199.9; });
       await page.clock.runFor(400);
-      await page.fill('#f-bbrow', '44'); await page.dispatchEvent('#f-bbrow', 'change');
-      await page.click('#finish .setting [aria-label^=More]');
-      assert.equal(await page.inputValue('#f-bbrow'), '44', 'changing the weight keeps the corrected reps');
+      await page.fill('#f-bench', '27'); await page.dispatchEvent('#f-bench', 'change');
+      await page.click('#finish .setting:has([data-load=curl]) [aria-label^=More]');
+      assert.equal(await page.inputValue('#f-bench'), '27', 'changing a weight keeps the corrected reps');
       await page.click('[data-do=f-save]');
-      const d = await docs(page), of = x => d.entry.find(e => d.exercise.find(o => o.id === e.ex).lib === x);
-      assert.deepEqual([d.session[0].w, of('bbrow').n, of('bbrow').kg, of('rdl').kg], ['s1-barbell', 44, 35, 35]);
-      await page.evaluate(() => { commit([kv('bar', { press: 60 })]); });
+      const d = await docs(page), of = x => { const e = d.entry.find(e => d.exercise.find(o => o.id === e.ex).lib === x); return [e.n, e.kg]; };
+      assert.equal(d.session[0].w, 's1-barbell');
+      assert.deepEqual(['bbsquat', 'bench', 'chinup', 'bnpress', 'curl', 'situp'].map(of), [[30, 60], [27, 32.5], [15, undefined], [30, 22.5], [30, 22.5], [36, undefined]]);
+      await page.evaluate(() => { commit([kv('bar', { bench: 80 })]); });
+      await go(page, 'log');
+      await page.click('.card:has-text("Bench presses") [data-n="5"]');
+      await page.click('.card:has-text("Bench presses") [data-do=amount]');
+      assert.equal(await page.inputValue('#amtKg'), '32.5', 'suggests the weight from last time');
+      await page.fill('#amt', '3'); await page.fill('#amtKg', '42.5'); await page.click('.panel .primary');
+      assert.deepEqual((await docs(page)).entry.slice(-2).map(e => [e.n, e.kg]), [[5, 32.5], [3, 42.5]]);
+      assert.deepEqual(page.errors, []);
+    }),
+
+    t.test('exercises that are no longer in a workout stay in the log, with their weight', async t => {
+      const page = await open(t);
+      await page.evaluate(() => { commit([put('exercise', { id: 'old', name: 'Barbell rows', unit: 'reps', lib: 'bbrow', at: 1 }), put('entry', { id: 'e1', ex: 'old', n: 30, kg: 35, ts: Date.now(), day: todayKey() })]); });
       await go(page, 'log');
       await page.click('.card:has-text("Barbell rows") [data-n="5"]');
       await page.click('.card:has-text("Barbell rows") [data-do=amount]');
-      assert.equal(await page.inputValue('#amtKg'), '35', 'suggests the weight from last time');
-      await page.fill('#amt', '3'); await page.fill('#amtKg', '42.5'); await page.click('.panel .primary');
-      assert.deepEqual((await docs(page)).entry.slice(-2).map(e => [e.n, e.kg]), [[5, 35], [3, 42.5]]);
+      assert.equal(await page.inputValue('#amtKg'), '35');
+      await page.fill('#amt', '8'); await page.fill('#amtKg', '40'); await page.click('.panel .primary');
+      assert.deepEqual((await docs(page)).entry.map(e => [e.n, e.kg]), [[30, 35], [5, 35], [8, 40]]);
+      await go(page, 'progress');
+      assert.deepEqual(page.errors, []);
     }),
 
     t.test('from the alarm the equipment can still be chosen while getting ready', async t => {
@@ -273,7 +300,7 @@ test('screens', { concurrency: 6 }, async t => {
       await page.click('#player [data-g=body]');
       assert.deepEqual(await page.evaluate(() => [run.wid, Math.round(run.pos), run.on]), ['s1-body', -10, true], 'the countdown starts again');
       await page.click('#player [data-g=barbell]');
-      assert.match(await text(page, '#player'), /Load the bar: 30 kg/);
+      assert.match(await text(page, '#player'), /Load the bar: 40 kg/);
       await page.click('#player [data-g=bell]');
       await page.clock.runFor(11_000);
       assert.equal(await page.evaluate(() => run.wid), 's1');
@@ -383,9 +410,9 @@ test('screens', { concurrency: 6 }, async t => {
 
     t.test('a side plank says when to change sides', async t => {
       const page = await open(t);
-      await page.evaluate(() => { startWorkout('s2-body'); const n = run.list.findIndex(s => s.items && s.items[0].x === 'sideplank'); run.pos = stepStart(n) + 18; run.idx = n; announce(); });
+      await page.evaluate(() => { startWorkout('s2-body'); const n = run.list.findIndex(s => s.items && s.items[0].x === 'sideplank'); run.pos = stepStart(n) + 13; run.idx = n; announce(); });
       await page.clock.runFor(1_000);
-      assert.match((await calls(page, 'speak')).at(-1), /^Side plank, 40 seconds/);
+      assert.match((await calls(page, 'speak')).at(-1), /^Side plank, 30 seconds/);
       await page.clock.runFor(1_500);
       assert.equal((await calls(page, 'speak')).at(-1), 'Switch sides');
     }),

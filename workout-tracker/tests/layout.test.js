@@ -11,7 +11,7 @@ test('layout', { concurrency: 5 }, async t => {
         const page = await open(t, { viewport: { width, height }, dark: zoom > 1 });
         if (zoom > 1) await page.addStyleTag({ content: `html{font-size:${16 * zoom}px} body{font-size:${16 * zoom}px}` });
         await page.evaluate(() => { document.fonts.ready; App.insets(30, 0, 24, 0); saveAlarms({ ...alarms(), on: true });
-          for (const w of ['s1', 's5', 's4-barbell', 'e8-body']) { startWorkout(w); run.on = true; run.pos = 1200; tick(); fin.sums = Object.fromEntries(P.exercisesIn(fin.w).map(x => [x, 1234])); saveFinish(); } });
+          for (const w of ['s1', 's5', 's4-barbell', 's2-body']) { startWorkout(w); run.on = true; run.pos = 1200; tick(); fin.sums = Object.fromEntries(P.exercisesIn(fin.w).map(x => [x, 1234])); saveFinish(); } });
         const wide = () => page.evaluate(() => {
           const out = [];
           for (const el of document.querySelectorAll('body *')) {
@@ -28,14 +28,16 @@ test('layout', { concurrency: 5 }, async t => {
             const d = P.fromKey(day), w = planOn(d); $('#view').innerHTML = gearSwitch(w) + `<div class="cols"><div class="stack">${workoutCard(w, d)}</div><div class="stack"></div></div>`; }, [day, g]);
           assert.deepEqual([await wide(), await tight()], [[], []], `${g} card x${zoom}`);
         }
-        await page.evaluate(() => { startWorkout('o3'); });
+        await page.evaluate(() => { startWorkout('s1-barbell'); run.on = true; run.pos = 1200; tick(); });
+        assert.deepEqual([await wide(), await tight()], [[], []], `finish with three weights x${zoom}`);
+        await page.evaluate(() => { dropRun(); startWorkout('o3'); });
         assert.deepEqual([await wide(), await tight()], [[], []], `walking x${zoom}`);
         await page.click('[data-do=walk-end]');
         assert.deepEqual([await wide(), await tight()], [[], []], `end of a walk x${zoom}`);
         await page.evaluate(() => { ui.sheet = null; commit([kv('walk')]); render(); });
         await page.evaluate(() => { ui.sheet = null; ui.tab = 'today'; render(); openSheet('exercise', { id: db.exercise.find(e => e.lib === 'swing').id }); });
         assert.deepEqual(await wide(), [], `exercise x${zoom}`);
-        for (const sheet of [['peek', { w: 'f1' }], ['peek', { w: 's5' }], ['peek', { w: 'e2-barbell' }], ['peek', { w: 'o3', day: '2026-12-29' }], ['library', { day: '2026-12-29' }], ['how', { m: 'twist' }]]) {
+        for (const sheet of [['peek', { w: 'f1' }], ['peek', { w: 's5' }], ['peek', { w: 'e2-barbell' }], ['peek', { w: 's5-barbell' }], ['peek', { w: 'o3', day: '2026-12-29' }], ['library', { day: '2026-12-29' }], ['how', { m: 'twist' }]]) {
           await page.evaluate(([name, args]) => openSheet(name, args), sheet);
           assert.deepEqual(await wide(), [], `${sheet[0]} ${JSON.stringify(sheet[1])} x${zoom}`);
         }
